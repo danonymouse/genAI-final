@@ -16,6 +16,7 @@ class Settings:
     llm_api_key: str | None  # most local servers need none
     llm_model: str
     llm_timeout: float
+    llm_api: str  # "openai" (any OpenAI-compatible server) or "ollama" (native API: thinking off, JSON mode)
     # auto: live if LLM_BASE_URL is set, else cache, else lexicon. live/cache/offline force one path.
     explain_mode: str
     retrieval_threshold: float  # below this, a span comes back uncertain
@@ -60,6 +61,7 @@ class Settings:
             llm_api_key=os.getenv("LLM_API_KEY") or None,
             llm_model=os.getenv("LLM_MODEL", "qwen3.5:9b"),
             llm_timeout=float(os.getenv("LLM_TIMEOUT", "120")),
+            llm_api=os.getenv("LLM_API", "openai").lower(),
             explain_mode=os.getenv("EXPLAIN_MODE", "auto").lower(),
             retrieval_threshold=float(os.getenv("RETRIEVAL_THRESHOLD", "0.6")),
             detector=os.getenv("DETECTOR", "lexicon").lower(),

@@ -146,6 +146,8 @@ def test_offline_lexicon_explanations(settings):
 
 
 class FakeLLM:
+    model = "fake-model"
+
     def __init__(self, reply=None, exc=None):
         self.reply, self.exc, self.calls = reply, exc, 0
 
@@ -171,17 +173,57 @@ def test_llm_explanation_is_used_and_cached(settings, monkeypatch):
     p = Pipeline(settings)
     ex = p.langs["ko"].explainer
     item = {"span_index": 0, "fits_context": True, "literal": "L", "function": "F",
-            "why_mt_misses": "W", "register": "R", "textbook_equivalent": "T"}
-    monkeypatch.setattr(ex, "llm", FakeLLM({"items": [item]}))
+            "why_mt_misses": "W", "register": "R", "textbook_equivalent": "T",
+            "chip": "left as a sound -> shock, 'OMG'", "meaning_in_translation": "OMG"}
+    reply = {"literal_translation": "Heol, this cake a little look.",
+             "natural_translation": "OMG, look at this cake.", "items": [item]}
+    monkeypatch.setattr(ex, "llm", FakeLLM(reply))
     monkeypatch.setattr(ex, "cache", {})
-    r = p.analyze("ko", ["헐, 이 케이크 좀 보세요."])
-    s = r.lines[0].spans[0]
+    ln = p.analyze("ko", ["헐, 이 케이크 좀 보세요."]).lines[0]
+    s = ln.spans[0]
     assert s.status == "explained" and s.explanation.function == "F" and s.explanation_source == "live"
-    assert len(ex.cache) == 1
-    # same line again with the LLM gone -> served from cache
+    assert ln.natural_translation == "OMG, look at this cake." and ln.translation_source == "live"
+    assert (s.translation_start, s.translation_end) == (0, 3)  # colour link into the translation
+    assert ex.cached_lines() == 1
+    # same line again with the LLM gone -> translation and span both served from cache
     monkeypatch.setattr(ex, "llm", None)
-    s2 = p.analyze("ko", ["헐, 이 케이크 좀 보세요."]).lines[0].spans[0]
-    assert s2.explanation_source == "cache" and s2.explanation.function == "F"
+    ln2 = p.analyze("ko", ["헐, 이 케이크 좀 보세요."]).lines[0]
+    assert ln2.translation_source == "cache" and ln2.spans[0].explanation_source == "cache"
+    assert ln2.spans[0].explanation.chip.startswith("left as a sound")
+
+
+def test_offline_lines_have_no_translation_but_cards_have_chips(settings):
+    ln = Pipeline(settings).analyze("ko", ["아니 진짜 여기 분위기 대박이야."]).lines[0]
+    assert ln.natural_translation is None and ln.translation_source is None
+    assert all(sp.explanation.chip and "→" in sp.explanation.chip for sp in ln.spans)
+
+
+def test_every_line_is_translated_even_without_spans(settings, monkeypatch):
+    p = Pipeline(settings)
+    fake = FakeLLM({"literal_translation": "Hello everyone", "natural_translation": "Hi everyone!", "items": []})
+    monkeypatch.setattr(p.langs["ko"].explainer, "llm", fake)
+    monkeypatch.setattr(p.langs["ko"].explainer, "cache", {})
+    ln = p.analyze("ko", ["안녕하세요 여러분."]).lines[0]
+    assert ln.spans == [] and ln.natural_translation == "Hi everyone!" and fake.calls == 1
+
+
+def test_paraphrased_meaning_drops_the_colour_link_instead_of_guessing():
+    from app.pipeline import locate
+    assert locate("This broth is honestly amazing", "amazing") == (23, 30)
+    assert locate("This broth is honestly amazing", "'Amazing'") == (23, 30)
+    assert locate("This broth is honestly amazing", "the best") == (None, None)
+
+
+def test_cache_survives_a_changed_span_set(settings, monkeypatch):
+    """A line cached under one detector setting keeps its translation under another."""
+    p = Pipeline(settings)
+    ex = p.langs["ko"].explainer
+    line = "헐, 이 케이크 좀 보세요."
+    monkeypatch.setattr(ex, "cache", {ex.line_key("ko", line): {
+        "literal_translation": "Heol...", "natural_translation": "OMG, look at this cake.",
+        "items": {"99:100": {"rejected": False, "explanation": None}}}})  # a span that no longer exists
+    ln = p.analyze("ko", [line]).lines[0]
+    assert ln.translation_source == "cache" and ln.spans[0].explanation_source == "lexicon"
 
 
 def test_llm_failure_falls_back(settings, monkeypatch):
@@ -386,3 +428,30 @@ def test_novelty_yields_to_lexicon_on_overlap(ko_lex):
     spans = _novelty_detector("ko", ko_lex).detect("와 이거 존맛탱이다 ㄹㅇ.")
     hit = next(s for s in spans if s.surface == "존맛탱")
     assert hit.type == "slang" and "lexicon" in hit.detected_by
+
+
+def test_ollama_native_client_over_http():
+    seen = []
+
+    class H(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            seen.append((self.path, body))
+            if "think" in body:
+                self.send_response(400); self.end_headers(); self.wfile.write(b'{"error":"think not supported"}'); return
+            out = json.dumps({"message": {"content": '{"natural_translation": "hi", "items": []}'}}).encode()
+            self.send_response(200); self.send_header("Content-Type", "application/json")
+            self.end_headers(); self.wfile.write(out)
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        c = OpenAICompatClient(f"http://127.0.0.1:{srv.server_port}/v1", "qwen3.5:9b", api="ollama")
+        assert c.complete_json("sys", "user") == {"natural_translation": "hi", "items": []}
+        assert seen[0][0] == "/api/chat" and seen[0][1]["think"] is False and seen[0][1]["format"] == "json"
+        assert "think" not in seen[1][1]  # retried without the switch
+    finally:
+        srv.shutdown()

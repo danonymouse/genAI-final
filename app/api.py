@@ -58,7 +58,7 @@ def health():
                 "lexicon_entries": len(c.lexicon),
                 "detector": c.detector.name,
                 "retriever": c.retriever.name,
-                "cached_explanations": len(c.explainer.cache),
+                "cached_lines": c.explainer.cached_lines(),
             }
             for lang, c in p.langs.items()
         },

@@ -57,8 +57,22 @@ def extract_json(text: str) -> dict:
 
 
 class OpenAICompatClient:
-    def __init__(self, base_url: str, model: str, api_key: str | None = None, timeout: float = 120.0):
-        self.url = base_url.rstrip("/") + "/chat/completions"
+    """OpenAI-compatible chat endpoint (`api="openai"`), or Ollama's native one (`api="ollama"`).
+
+    The native Ollama API is used for Qwen on Colab because it can switch the model's
+    "thinking" phase off (`think: false`) and constrain output to JSON (`format: "json"`);
+    thinking would multiply generation time several-fold for no benefit here.
+    """
+
+    def __init__(self, base_url: str, model: str, api_key: str | None = None, timeout: float = 120.0,
+                 api: str = "openai"):
+        self.api = api
+        if api == "ollama":
+            root = base_url.rstrip("/")
+            root = root[:-3] if root.endswith("/v1") else root
+            self.url = root + "/api/chat"
+        else:
+            self.url = base_url.rstrip("/") + "/chat/completions"
         self.model = model
         self.headers = {"Content-Type": "application/json"}
         if api_key:
@@ -67,6 +81,8 @@ class OpenAICompatClient:
         self._json_mode = True  # turned off for the session if the server rejects it
 
     def complete_json(self, system: str, user: str, max_tokens: int = 2000) -> dict:
+        if self.api == "ollama":
+            return self._ollama(system, user, max_tokens)
         body = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -85,5 +101,26 @@ class OpenAICompatClient:
         try:
             content = r.json()["choices"][0]["message"]["content"]
         except (KeyError, IndexError, ValueError) as e:
+            raise LLMError(f"unexpected response shape: {r.text[:200]}") from e
+        return extract_json(content)
+
+    def _ollama(self, system: str, user: str, max_tokens: int) -> dict:
+        body = {
+            "model": self.model,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "stream": False,
+            "think": False,
+            "format": "json",
+            "options": {"temperature": 0, "num_predict": max_tokens},
+        }
+        r = httpx.post(self.url, json=body, headers=self.headers, timeout=self.timeout)
+        if r.status_code == 400 and "think" in r.text:  # model without a thinking switch
+            body.pop("think")
+            r = httpx.post(self.url, json=body, headers=self.headers, timeout=self.timeout)
+        if r.status_code != 200:
+            raise LLMError(f"HTTP {r.status_code}: {r.text[:200]}")
+        try:
+            content = r.json()["message"]["content"]
+        except (KeyError, ValueError) as e:
             raise LLMError(f"unexpected response shape: {r.text[:200]}") from e
         return extract_json(content)

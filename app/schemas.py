@@ -79,6 +79,8 @@ class Explanation(BaseModel):
     why_mt_misses: str
     register: str
     textbook_equivalent: str
+    chip: str = ""  # one short line for the card: what translation gets wrong -> what it means
+    meaning_in_translation: str = ""  # the words in the natural translation that carry this phrase
 
 
 class AnalyzedSpan(FlaggedSpan):
@@ -87,12 +89,20 @@ class AnalyzedSpan(FlaggedSpan):
     explanation: Optional[Explanation] = None
     explanation_source: Optional[Literal["live", "cache", "lexicon"]] = None
     uncertain_reason: Optional[str] = None
+    # Character range of `explanation.meaning_in_translation` inside the line's natural
+    # translation, so the page can colour-link the phrase across both. None if not found.
+    translation_start: Optional[int] = None
+    translation_end: Optional[int] = None
 
 
 class AnalyzedLine(BaseModel):
     line_id: int
     text: str
     spans: list[AnalyzedSpan]
+    # Written by the LLM (live or cached); None when no model output exists for this line.
+    literal_translation: Optional[str] = None  # word for word, what a translation app tends to give
+    natural_translation: Optional[str] = None  # what the speaker actually meant
+    translation_source: Optional[Literal["live", "cache"]] = None
 
 
 # --------------------------------------------------------------------------- #

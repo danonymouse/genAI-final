@@ -2,7 +2,7 @@
 
 APANS5560 Applied Generative AI, final project. David Lai, Yunji Park.
 
-A learner watching a Korean vlog hears **아니 진짜** and reads "No, really" in the subtitles. The translation is accurate and still misleading: the speaker isn't disagreeing, they're opening with emphasis, closer to "honestly". This service reads a Korean or Mandarin transcript, flags the spans a translation would hide, and explains each one, grounded in a lexicon. When nothing in the lexicon fits, it says **uncertain** rather than guess.
+A learner watching a Korean vlog hears **아니 진짜** and reads "No, really" in the subtitles. The translation is accurate and still misleading: the speaker isn't disagreeing, they're opening with emphasis, closer to "honestly". This service reads a Korean or Mandarin transcript and shows, line by line, **what a word-for-word translation gives, what the speaker actually meant, and where the two part ways**: each hard phrase is highlighted in the original and in the meaning with the same colour, with a one-line note on what translation gets wrong. Translations and notes are written by an open LLM (Qwen) grounded in retrieved phrase-list entries (RAG). When nothing in the phrase list fits, the phrase is marked **not sure** rather than guessed.
 
 ## Run it (Docker)
 
@@ -52,12 +52,12 @@ Each span in the response:
 | 1 Split | `app/detector.py` | Segments the line (kiwipiepy for Korean, jieba for Mandarin) into candidate n-grams with character offsets |
 | 2 Score | `app/detector.py` | Flags spans that match a lexicon form, or whose **contrast score** `log((f_speech+1)/(f_formal+1))` (per million tokens) exceeds `CONTRAST_THRESHOLD` |
 | 3 Retrieve | `app/retrieval.py`, `app/embed.py` | Finds the lexicon entries closest to the span: FAISS over multilingual MiniLM embeddings (ONNX, no PyTorch), combined with spelling overlap. Below `RETRIEVAL_THRESHOLD` → **uncertain**, no LLM call |
-| 4 Explain | `app/explain.py`, `app/llm.py` | An open LLM (Qwen3.5-9B by default, any OpenAI-compatible server) explains the span from the retrieved entries as JSON, one call per line. It can also reject the entries as not fitting the context → uncertain |
+| 4 Translate + explain | `app/explain.py`, `app/llm.py` | One LLM call per line (Qwen3.5-9B via Ollama, or any OpenAI-compatible server), given the line, its neighbours, the flagged spans and their retrieved entries. Returns a word-for-word translation, a natural translation, and per span a chip, the words of the natural translation that carry it (for colour-linking; dropped if not found verbatim) and the full explanation. It can reject the entries as not fitting the context → uncertain |
 | 5 Show | `app/static/index.html` | Highlights plus expandable cards |
 
 Stage 2 hands stage 3 a `FlaggedSpan` (`app/schemas.py`). Its `type` is provisional: a contrast-only flag says *how unusual* a span is, not *what kind*, so stage 3 fills `type` from the best match.
 
-Explanation sources, in order (`EXPLAIN_MODE=auto`): **live** LLM if `LLM_BASE_URL` is set → **cache** (`data/cache/{lang}.json`, built by `scripts/generate_cache.py`) → **lexicon** entry fields with no LLM. If the API call fails, the request falls back to the next source and says so in `meta.warnings`.
+Explanation sources, in order (`EXPLAIN_MODE=auto`): **live** LLM if `LLM_BASE_URL` is set → **cache** (`data/cache/{lang}.json`, keyed by line, written by `scripts/generate_cache.py` on Colab with notebook 02) → **phrase list only** (no translation; cards built from the best entry; the page says so). If the API call fails, the request falls back to the next source and says so in `meta.warnings`.
 
 ## Offline assets
 
@@ -80,7 +80,19 @@ python scripts/score.py sheet  --split test               # grading sheet: corre
 python scripts/score.py grades reports/grading_test.csv   # summarise the filled-in sheet
 ```
 
+Non-programmer reviewers work in spreadsheets: `python scripts/sheets.py lexicon-export` / `labels-template` make them, `lexicon-import FILE.xlsx` / `labels-import FILE.xlsx` bring them back (the import fills `data/clips/`, `split.json` and `data/gold/`).
+
 A prediction matches a gold span on the same line if their character ranges overlap; matching is one-to-one. Uncertain spans count as detections.
+
+### Baselines
+
+```bash
+python scripts/baseline.py llm --split test          # Qwen alone: no phrase notes (Colab notebook 02 runs this)
+python scripts/baseline.py mt-template --split test  # sheet to paste Google Translate output by hand
+python scripts/baseline.py compare --split test      # translation app vs Qwen alone vs ours: reports/comparison_test.md
+```
+
+The remaining steps with exact commands are in `docs/RUNBOOK.md`.
 
 ## Configuration
 
@@ -88,6 +100,7 @@ A prediction matches a gold span on the same line if their character ranges over
 |---|---|---|
 | `LLM_BASE_URL` | unset | Any OpenAI-compatible endpoint, e.g. `http://localhost:11434/v1` (Ollama). Enables live explanations |
 | `LLM_MODEL` | `qwen3.5:9b` | Model name as the server knows it |
+| `LLM_API` | `openai` | `openai` (any OpenAI-compatible server) or `ollama` (native API: thinking off, JSON mode; used on Colab) |
 | `LLM_API_KEY` | unset | Only for hosted endpoints; local servers need none |
 | `LLM_TIMEOUT` | `120` | Seconds per call |
 | `EXPLAIN_MODE` | `auto` | `auto`, `live`, `cache`, `offline` |
@@ -113,8 +126,8 @@ uvicorn app.api:app --reload
 ```
 app/        schemas.py · config.py · lexicon.py · vocab.py · detector.py · embed.py · retrieval.py · explain.py · llm.py · pipeline.py · api.py · static/
 data/       lexicon/{ko,zh}.jsonl · wordlists/ · examples/ · clips/ · gold/ · cache/ · assets/
-scripts/    fetch_corpora.py · build_assets.py · inspect_freq.py · prepare_wordlists.py · labels.py · score.py · generate_cache.py · smoke.sh
-notebooks/  01_build_freq_tables.ipynb (Colab)
+scripts/    fetch_corpora.py · build_assets.py · inspect_freq.py · prepare_wordlists.py · labels.py · sheets.py · score.py · baseline.py · generate_cache.py · smoke.sh
+notebooks/  01_build_freq_tables.ipynb (CPU) · 02_generate_with_qwen.ipynb (GPU)
 tests/
 docs/       decision_log.md
 ```
@@ -129,4 +142,4 @@ Subtitle corpus: OPUS OpenSubtitles (http://opus.nlpl.eu/OpenSubtitles.php), fro
 
 ## Status
 
-M2 is complete: real frequency tables for both languages, the learner-vocabulary filter, FAISS retrieval over ONNX MiniLM embeddings, both languages through one code path, and the uncertain rule firing (e.g. 케이크 flagged by the contrast signal, no lexicon match, returned uncertain). The contrast signal is off by default until the tuning clips show it helps. Next: labelled clips, the explanation cache from Qwen on Colab, and `score.py`. Key decisions are in `docs/decision_log.md`.
+M1 and M2 are complete; M3 tooling is in place (novelty signal, expanded phrase list, labelling and scoring, translation-first results page, Qwen notebook, baselines). What is left, with exact commands: `docs/RUNBOOK.md`.

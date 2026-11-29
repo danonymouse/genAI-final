@@ -28,7 +28,7 @@ class Pipeline:
     def __init__(self, settings: Settings | None = None, embedder=None):
         self.settings = s = settings or Settings.from_env()
         self.langs: dict[Lang, LangComponents] = {}
-        llm = (OpenAICompatClient(s.llm_base_url, s.llm_model, s.llm_api_key, s.llm_timeout)
+        llm = (OpenAICompatClient(s.llm_base_url, s.llm_model, s.llm_api_key, s.llm_timeout, s.llm_api)
                if s.live_enabled and s.llm_base_url else None)
         self.warnings: list[str] = []
         embedder = self._embedder(s) if embedder is None else embedder
@@ -93,7 +93,7 @@ class Pipeline:
                     best = matches[0].similarity if matches else 0.0
                     analyzed[i] = AnalyzedSpan(
                         **span.model_dump(), status="uncertain", matches=matches,
-                        uncertain_reason=f"No lexicon entry matched closely enough "
+                        uncertain_reason=f"Nothing in our phrase notes matched closely enough "
                                          f"(best similarity {best:.2f} < {thr:.2f}), "
                                          f"so no explanation was generated.",
                     )
@@ -106,20 +106,29 @@ class Pipeline:
                 job_pos.append(i)
 
             context = lines[max(0, idx - CONTEXT_WINDOW): idx] + lines[idx + 1: idx + 1 + CONTEXT_WINDOW]
-            results = c.explainer.explain_line(line, context, jobs)  # stage 4
-            for pos, res in zip(job_pos, results):
+            unsure = [a for a in analyzed if a is not None and a.status == "uncertain"]
+            lr = c.explainer.explain_line(line, context, jobs, unsure)  # stage 4: every line
+            for pos, res in zip(job_pos, lr.spans):
                 a = analyzed[pos]
                 assert a is not None
                 if res.rejected:
                     a.status = "uncertain"
-                    a.uncertain_reason = "The retrieved entries do not fit how the phrase is used here."
+                    a.uncertain_reason = "The matching notes don't fit how the phrase is used here."
                 else:
                     a.explanation = res.explanation
+                    a.translation_start, a.translation_end = locate(
+                        lr.natural_translation, res.explanation.meaning_in_translation if res.explanation else "")
                 a.explanation_source = res.source  # type: ignore[assignment]
                 if res.source:
                     sources.add(res.source)
+            if lr.translation_source:
+                sources.add(lr.translation_source)
 
-            out_lines.append(AnalyzedLine(line_id=idx, text=line, spans=[a for a in analyzed if a]))
+            out_lines.append(AnalyzedLine(
+                line_id=idx, text=line, spans=[a for a in analyzed if a],
+                literal_translation=lr.literal_translation, natural_translation=lr.natural_translation,
+                translation_source=lr.translation_source,  # type: ignore[arg-type]
+            ))
 
         all_spans = [s for ln in out_lines for s in ln.spans]
         mode = "live" if "live" in sources else "cache" if "cache" in sources else "offline"
@@ -128,7 +137,7 @@ class Pipeline:
             lines=out_lines,
             meta=Meta(
                 mode=mode,
-                model=self.settings.llm_model if mode == "live" else None,
+                model=c.explainer.model_name if mode in ("live", "cache") else None,
                 detector=c.detector.name,
                 retriever=c.retriever.name,
                 retrieval_threshold=thr,
@@ -137,3 +146,16 @@ class Pipeline:
                 warnings=list(c.explainer.warnings) + self.warnings,
             ),
         )
+
+
+def locate(haystack: str | None, needle: str) -> tuple[int | None, int | None]:
+    """Character range of `needle` in `haystack` (case-insensitive), or (None, None).
+
+    The model is asked to copy the words exactly; when it paraphrases instead, the colour
+    link is dropped rather than guessed.
+    """
+    needle = (needle or "").strip().strip("\"'“”‘’")
+    if not haystack or not needle:
+        return None, None
+    i = haystack.lower().find(needle.lower())
+    return (i, i + len(needle)) if i >= 0 else (None, None)

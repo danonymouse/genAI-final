@@ -4,60 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pragmatic Gap Detector</title>
+<link rel="icon" href="data:,">
 <style>
   :root {
-    --ink: #1d1d1b; --muted: #6b6a66; --line: #d6d4cc; --bg: #fbfaf7;
-    --hl: #d7e6f7; --hl-on: #a9c9ee; --warn-bg: #fff7e6; --warn: #f0b429;
+    --ink: #1d1d1b; --ink-2: #55544f; --muted: #8a8882; --line: #e4e2da; --bg: #faf9f6; --card: #fff;
+    --amber: rgba(239,159,39,.22); --amber-b: #ba7517;
+    --teal: rgba(29,158,117,.18);  --teal-b: #1d9e75;
+    --violet: rgba(127,119,221,.20); --violet-b: #7f77dd;
+    --rose: rgba(216,90,120,.18);  --rose-b: #c0466b;
+    --blue: rgba(57,135,229,.18);  --blue-b: #2a78d6;
+    --unsure: #b98a2e;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
          font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "PingFang SC", "Noto Sans SC", sans-serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 24px; }
-  .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
-  select, button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
-  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--ink-2); margin: 0 0 20px; }
+  .bar { background: #f0efea; border-radius: 14px; padding: 12px; }
+  .bar-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  select, button { font: inherit; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); padding: 7px 18px; }
   button:disabled { opacity: .5; cursor: default; }
-  textarea { width: 100%; min-height: 150px; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
-  .meta { color: var(--muted); font-size: 13px; margin: 18px 0 8px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .badge { border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; }
-  .warn { color: #8a5a00; }
-  .line { padding: 14px 0; border-top: 1px solid #ecebe6; }
-  .line:first-child { border-top: 0; }
-  .lid { color: var(--muted); font-size: 13px; }
-  .text { font-size: 20px; margin: 4px 0 6px; line-height: 1.9; }
-  .span { background: var(--hl); border-radius: 6px; padding: 2px 6px; cursor: pointer; }
-  .span.open { background: var(--hl-on); }
-  .span.uncertain { background: var(--warn-bg); outline: 1px solid var(--warn); }
-  .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 8px 0; }
-  .card.uncertain { background: var(--warn-bg); border-color: var(--warn); }
-  .card h3 { margin: 0 0 6px; font-size: 16px; display: flex; gap: 14px; align-items: baseline; }
-  .card h3 small { color: var(--muted); font-weight: normal; font-size: 13px; }
-  .card p { margin: 2px 0; }
-  .card .k { color: var(--muted); }
-  .card .src { color: var(--muted); font-size: 12px; margin-top: 6px; }
-  .empty { color: var(--muted); }
-  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  .ex { font-size: 13px; padding: 5px 10px; color: var(--ink-2); }
+  textarea { width: 100%; min-height: 120px; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; resize: vertical; background: #fff; }
+  .note { margin: 16px 0 0; padding: 10px 14px; border-radius: 10px; background: #fbf4e4; color: #6b4e12; font-size: 14px; }
+  .note a { color: inherit; }
+  .meta { color: var(--muted); font-size: 13px; margin: 16px 2px 6px; }
+  .card { background: var(--card); border: .5px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+  .card.quiet { padding: 10px 20px; }
+  .lid { color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+  .orig { font-size: 19px; line-height: 1.65; }
+  .quiet .orig { font-size: 16px; color: var(--ink-2); }
+  .lab { font-size: 12px; color: var(--muted); margin: 12px 0 1px; }
+  .wfw { font-size: 14px; color: var(--ink-2); text-decoration: line-through; text-decoration-color: #b8b6ae; }
+  .mean { font-size: 16px; line-height: 1.6; }
+  .quiet .mean { font-size: 14px; }
+  .hl { border-radius: 4px; padding: 0 2px; cursor: pointer; }
+  .c0 { background: var(--amber); border-bottom: 2px solid var(--amber-b); }
+  .c1 { background: var(--teal); border-bottom: 2px solid var(--teal-b); }
+  .c2 { background: var(--violet); border-bottom: 2px solid var(--violet-b); }
+  .c3 { background: var(--rose); border-bottom: 2px solid var(--rose-b); }
+  .c4 { background: var(--blue); border-bottom: 2px solid var(--blue-b); }
+  .unsure { border-bottom: 2px dashed var(--unsure); background: transparent; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { font-size: 13px; padding: 5px 10px; border: .5px solid #cfcdc4; border-radius: 8px; color: var(--ink-2); background: #fff; cursor: pointer; text-align: left; }
+  .chip b { font-weight: 600; color: var(--ink); margin-right: 4px; }
+  .chip .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+  .d0 { background: var(--amber-b); } .d1 { background: var(--teal-b); } .d2 { background: var(--violet-b); }
+  .d3 { background: var(--rose-b); } .d4 { background: var(--blue-b); }
+  .chip.unsure-chip { border-style: dashed; border-color: var(--unsure); color: #7a5a17; }
+  .chip.on { box-shadow: 0 0 0 2px #1d1d1b22; }
+  .detail { margin-top: 10px; padding: 10px 14px; background: #f7f6f2; border-radius: 10px; font-size: 14px; display: none; }
+  .detail.show { display: block; }
+  .detail p { margin: 2px 0; }
+  .detail .k { color: var(--muted); }
+  .src { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .empty { color: var(--muted); font-size: 13px; }
+  footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
   footer a { color: inherit; }
 </style>
 </head>
 <body>
 <main>
   <h1>Pragmatic Gap Detector</h1>
-  <p class="sub">Paste a Korean or Mandarin transcript. We highlight what a translation would hide, and explain it. Click a highlight to open or close its card.</p>
+  <p class="sub">Paste real Korean or Mandarin speech. See what a translation app gives you, what the speaker actually meant, and exactly where the two part ways.</p>
 
-  <div class="panel">
-    <div class="controls">
+  <div class="bar">
+    <div class="bar-row">
       <select id="lang"><option value="ko">Korean</option><option value="zh">Mandarin</option></select>
       <span id="examples"></span>
       <span style="flex:1"></span>
-      <button id="go" class="primary">Analyze</button>
+      <button id="go" class="primary">Translate</button>
     </div>
-    <textarea id="text" placeholder="One utterance per line"></textarea>
+    <textarea id="text" placeholder="Paste a transcript, one line per row"></textarea>
   </div>
 
+  <div id="note"></div>
   <div id="meta" class="meta"></div>
   <div id="out"></div>
 
@@ -66,91 +89,124 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
-const TYPE_LABEL = { slang: "slang", idiom: "idiom", discourse_marker: "discourse marker",
-  register: "register", non_literal: "non-literal", wordplay: "wordplay" };
-const SRC_LABEL = { live: "generated live by the LLM from the retrieved entries", cache: "pre-generated by the LLM from the retrieved entries (cached)",
-  lexicon: "taken directly from the lexicon entry (no LLM)" };
+const COLORS = 5;
+const TYPE = { slang: "slang", idiom: "idiom", discourse_marker: "discourse marker", register: "register",
+               non_literal: "not literal", wordplay: "wordplay" };
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
+// Wrap [start,end) ranges of `text` in highlight spans. ranges: [{start,end,cls,i}]
+function paint(text, ranges) {
+  const rs = ranges.filter(r => r.start != null && r.end != null).sort((a, b) => a.start - b.start);
+  let html = "", pos = 0;
+  for (const r of rs) {
+    if (r.start < pos) continue; // overlapping ranges: keep the first
+    html += esc(text.slice(pos, r.start));
+    html += `<span class="hl ${r.cls}" data-i="${r.i}">${esc(text.slice(r.start, r.end))}</span>`;
+    pos = r.end;
+  }
+  return html + esc(text.slice(pos));
+}
+
+function chipText(s) {
+  if (s.status === "uncertain") return "not sure: no close match in our phrase notes, so no explanation";
+  return s.explanation?.chip || s.explanation?.function || "";
+}
+
+function detailHtml(s) {
+  if (s.status === "uncertain") return `<p>${esc(s.uncertain_reason)}</p>`;
+  const e = s.explanation || {};
+  return `<p><span class="k">Type:</span> ${esc(TYPE[s.type] || s.type || "")}</p>
+    <p><span class="k">Literally:</span> ${esc(e.literal)}</p>
+    <p><span class="k">What it does here:</span> ${esc(e.function)}</p>
+    <p><span class="k">Why translation misses it:</span> ${esc(e.why_mt_misses)}</p>
+    <p><span class="k">Who says it:</span> ${esc(e.register)}</p>
+    <p><span class="k">Textbook version:</span> ${esc(e.textbook_equivalent)}</p>`;
+}
+
+function renderLine(line, model) {
+  const el = document.createElement("div");
+  const spans = line.spans;
+  const quiet = spans.length === 0;
+  el.className = "card" + (quiet ? " quiet" : "");
+  let color = 0;
+  const cls = spans.map(s => s.status === "uncertain" ? "unsure" : "c" + (color++ % COLORS));
+
+  const orig = paint(line.text, spans.map((s, i) => ({ start: s.start, end: s.end, cls: cls[i], i })));
+  let html = `<div class="lid">line ${line.line_id + 1}</div><div class="orig">${orig}</div>`;
+
+  if (line.natural_translation) {
+    if (line.literal_translation && !quiet) {
+      html += `<div class="lab">Word for word</div><div class="wfw">${esc(line.literal_translation)}</div>`;
+    }
+    const mean = paint(line.natural_translation, spans.map((s, i) =>
+      ({ start: s.translation_start, end: s.translation_end, cls: cls[i], i })));
+    html += `${quiet ? "" : '<div class="lab">What they meant</div>'}<div class="mean">${mean}</div>`;
+  }
+
+  if (spans.length) {
+    html += `<div class="chips">` + spans.map((s, i) => {
+      const dot = s.status === "uncertain" ? "" : `<span class="dot d${cls[i].slice(1)}"></span>`;
+      return `<button class="chip ${s.status === "uncertain" ? "unsure-chip" : ""}" data-i="${i}">${dot}<b>${esc(s.surface)}</b>${esc(chipText(s))}</button>`;
+    }).join("") + `</div>`;
+    html += spans.map((s, i) => `<div class="detail" data-d="${i}">${detailHtml(s)}</div>`).join("");
+  }
+
+  const explained = spans.filter(s => s.status === "explained");
+  if (line.natural_translation) {
+    const entries = new Set(explained.map(s => s.matches[0]?.entry_id).filter(Boolean)).size;
+    const who = model ? `${esc(model)}` : "the AI model";
+    const how = line.translation_source === "cache" ? "pre-generated by" : "written by";
+    html += `<div class="src">✦ Translation${explained.length ? " and notes" : ""} ${how} ${who}` +
+            (entries ? `, grounded in ${entries} ${entries === 1 ? "entry" : "entries"} from our phrase notes` : "") + `</div>`;
+  } else if (explained.length) {
+    html += `<div class="src">Notes from our phrase notes (no AI translation for this line)</div>`;
+  }
+  el.innerHTML = html;
+
+  const toggle = (i) => {
+    const d = el.querySelector(`[data-d="${i}"]`), c = el.querySelector(`.chip[data-i="${i}"]`);
+    if (!d) return;
+    const show = !d.classList.contains("show");
+    d.classList.toggle("show", show); c?.classList.toggle("on", show);
+  };
+  el.querySelectorAll(".chip, .hl").forEach(n => n.onclick = () => toggle(n.dataset.i));
+  return el;
+}
+
 async function loadExamples() {
   const list = await (await fetch("/examples")).json();
-  $("examples").innerHTML = list.map(e => `<button data-id="${esc(e.id)}">Load ${esc(e.id)}</button>`).join(" ");
+  $("examples").innerHTML = list.map(e => `<button class="ex" data-id="${esc(e.id)}">${esc(e.id)}</button>`).join(" ");
   $("examples").querySelectorAll("button").forEach(b => b.onclick = async () => {
     const ex = await (await fetch(`/examples/${b.dataset.id}`)).json();
     $("lang").value = ex.lang; $("text").value = ex.text.trim();
   });
 }
 
-function renderLine(line) {
-  let html = "", pos = 0;
-  line.spans.forEach((s, i) => {
-    html += esc(line.text.slice(pos, s.start));
-    html += `<span class="span ${s.status === "uncertain" ? "uncertain" : ""}" data-i="${i}">${esc(line.text.slice(s.start, s.end))}</span>`;
-    pos = s.end;
-  });
-  html += esc(line.text.slice(pos));
-
-  const cards = line.spans.map((s, i) => {
-    if (s.status === "uncertain") {
-      return `<div class="card uncertain" data-card="${i}"><h3>${esc(s.surface)} · marked uncertain</h3>
-              <p>${esc(s.uncertain_reason)}</p></div>`;
-    }
-    const e = s.explanation || {};
-    return `<div class="card" data-card="${i}">
-      <h3>${esc(s.surface)} <small>${esc(TYPE_LABEL[s.type] || s.type || "")}</small></h3>
-      <p><span class="k">Literal:</span> ${esc(e.literal)}</p>
-      <p><span class="k">What it does:</span> ${esc(e.function)}</p>
-      <p><span class="k">Why translation misses it:</span> ${esc(e.why_mt_misses)}</p>
-      <p><span class="k">Register:</span> ${esc(e.register)}</p>
-      <p><span class="k">Textbook equivalent:</span> ${esc(e.textbook_equivalent)}</p>
-      <div class="src">Explanation ${esc(SRC_LABEL[s.explanation_source] || "")}. Matched entry: ${esc(s.matches[0]?.headword)} (similarity ${s.matches[0]?.similarity})</div>
-    </div>`;
-  }).join("");
-
-  const el = document.createElement("div");
-  el.className = "line";
-  el.innerHTML = `<div class="lid">line ${line.line_id + 1}</div><div class="text">${html}</div>
-                  ${line.spans.length ? "" : '<div class="empty">Nothing flagged.</div>'}<div class="cards">${cards}</div>`;
-  // cards start open; clicking a highlight toggles its card
-  el.querySelectorAll(".span").forEach(sp => {
-    sp.classList.add("open");
-    sp.onclick = () => {
-      const c = el.querySelector(`[data-card="${sp.dataset.i}"]`);
-      const hide = c.style.display !== "none";
-      c.style.display = hide ? "none" : "";
-      sp.classList.toggle("open", !hide);
-    };
-  });
-  return el;
-}
-
-async function analyze() {
+async function run() {
   const text = $("text").value.trim();
   if (!text) return;
-  $("go").disabled = true; $("go").textContent = "Analyzing…";
+  $("go").disabled = true; $("go").textContent = "Translating…";
   try {
     const r = await fetch("/analyze", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lang: $("lang").value, text }) });
     const data = await r.json();
     if (!r.ok) throw new Error(JSON.stringify(data.detail ?? data));
     const m = data.meta;
-    $("meta").innerHTML = `<span class="badge">explanations: ${esc(m.mode)}${m.model ? " · " + esc(m.model) : ""}</span>
-      <span class="badge">detector: ${esc(m.detector)}</span><span class="badge">retriever: ${esc(m.retriever)}</span>
-      <span>${m.n_flagged} flagged · ${m.n_uncertain} uncertain</span>
-      ${m.warnings.map(w => `<span class="warn">${esc(w)}</span>`).join("")}`;
+    const missing = data.lines.filter(l => !l.natural_translation).length;
+    $("note").innerHTML = missing ? `<div class="note">No AI translation for ${missing === data.lines.length ? "this text" : missing + " of these lines"} yet, so you see highlights and our phrase notes only. Full translations are pre-generated for the demo and test clips; to translate new text, connect a free model (see the README).</div>` : "";
+    $("meta").textContent = `${m.n_flagged} phrase${m.n_flagged === 1 ? "" : "s"} flagged · ${m.n_uncertain} not sure` +
+      (m.warnings.length ? " · " + m.warnings.join(" · ") : "");
     const out = $("out"); out.innerHTML = "";
-    const panel = document.createElement("div"); panel.className = "panel";
-    data.lines.forEach(l => panel.appendChild(renderLine(l)));
-    out.appendChild(panel);
+    data.lines.forEach(l => out.appendChild(renderLine(l, m.model)));
   } catch (e) {
-    $("meta").innerHTML = `<span class="warn">Error: ${esc(e.message)}</span>`;
+    $("note").innerHTML = `<div class="note">Error: ${esc(e.message)}</div>`;
   } finally {
-    $("go").disabled = false; $("go").textContent = "Analyze";
+    $("go").disabled = false; $("go").textContent = "Translate";
   }
 }
 
-$("go").onclick = analyze;
+$("go").onclick = run;
 loadExamples();
 </script>
 </body>

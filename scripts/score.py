@@ -164,16 +164,18 @@ def cmd_detect(a) -> None:
     print("\n".join(out))
 
 
-SHEET_COLS = ["clip_id", "line_id", "text", "surface", "status", "type", "literal", "function", "why_mt_misses",
-              "register", "textbook_equivalent", "explanation_source",
+SHEET_COLS = ["clip_id", "line_id", "text", "surface", "status", "type", "chip", "literal", "function",
+              "why_mt_misses", "register", "textbook_equivalent", "explanation_source",
               "correctness (native: correct/partial/incorrect)", "usefulness (non-speaker: 0/1/2)", "comment"]
+LINE_COLS = ["clip_id", "line_id", "text", "word_for_word", "what_they_meant", "translation_source",
+             "meaning right? (native: yes/partly/no)", "comment"]
 
 
 def cmd_sheet(a) -> None:
     split = load_split()
     REPORTS.mkdir(exist_ok=True)
     path = REPORTS / f"grading_{a.split}.csv"
-    n = 0
+    n, lines_rows = 0, []
     with path.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(SHEET_COLS)
@@ -185,11 +187,19 @@ def cmd_sheet(a) -> None:
                     if s.status != "explained":
                         continue  # uncertain spans have no explanation to grade
                     e = s.explanation
-                    w.writerow([cid, ln.line_id, ln.text, s.surface, s.status, s.type, e.literal, e.function,
+                    w.writerow([cid, ln.line_id, ln.text, s.surface, s.status, s.type, e.chip, e.literal, e.function,
                                 e.why_mt_misses, e.register, e.textbook_equivalent, s.explanation_source, "", "", ""])
                     n += 1
+                lines_rows.append([cid, ln.line_id, ln.text, ln.literal_translation or "", ln.natural_translation or "",
+                                   ln.translation_source or "none", "", ""])
+    lpath = REPORTS / f"grading_lines_{a.split}.csv"
+    with lpath.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(LINE_COLS)
+        w.writerows(lines_rows)
     print(f"wrote {path}: {n} explained spans to grade. Native speaker fills correctness; "
           f"the non-speaker fills usefulness without looking at the other column.")
+    print(f"wrote {lpath}: {len(lines_rows)} lines; native speaker marks whether 'what they meant' is right.")
 
 
 def cmd_grades(a) -> None:
@@ -197,8 +207,8 @@ def cmd_grades(a) -> None:
     by_src: dict[str, Counter] = defaultdict(Counter)
     with Path(a.sheet).open(encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
-            c = row[SHEET_COLS[12]].strip().lower()
-            u = row[SHEET_COLS[13]].strip()
+            c = row[SHEET_COLS[13]].strip().lower()
+            u = row[SHEET_COLS[14]].strip()
             if c:
                 corr[c] += 1
                 by_src[row["explanation_source"]][c] += 1
@@ -211,6 +221,17 @@ def cmd_grades(a) -> None:
         print(f"usefulness (n={n_u}): mean {mean:.2f} of 2 · " + ", ".join(f"{k}: {v}" for k, v in sorted(use.items())))
     for src, c in by_src.items():
         print(f"  {src}: " + ", ".join(f"{k} {v}" for k, v in c.most_common()))
+    lpath = Path(a.sheet).with_name(Path(a.sheet).name.replace("grading_", "grading_lines_"))
+    if lpath.exists():
+        tr = Counter()
+        with lpath.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                v = row[LINE_COLS[6]].strip().lower()
+                if v:
+                    tr[v] += 1
+        n_t = sum(tr.values())
+        if n_t:
+            print(f"translation right (n={n_t}): " + ", ".join(f"{k} {v} ({v / n_t:.0%})" for k, v in tr.most_common()))
 
 
 def main() -> None:
