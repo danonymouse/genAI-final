@@ -70,10 +70,17 @@ def test_longest_lexicon_match_wins(ko_lex):
 
 
 def test_initial_only_marker_and_word_boundaries(ko_lex):
-    d = Detector("ko", ko_lex)
-    assert d.detect("아니요, 저는 커피 안 마셔요.") == []  # 아니요 is a real "no"
-    assert all(s.surface != "아니 진짜" for s in d.detect("그건 아니 진짜야"))  # not sentence-initial
-    assert d.detect("안녕하세요 여러분, 오늘은 카페에 왔어요.") == []
+    """Uses its own entry, so reviewers can change 아니 / 아니 진짜 freely without breaking this."""
+    from app.schemas import LexiconEntry
+    e = LexiconEntry(id="ko_t01", lang="ko", headword="아니 진짜", variants=[], type="discourse_marker",
+                     literal="no, really", meaning="m", register="r", textbook_equivalent="t", mt_pitfall="p",
+                     position="initial")
+    d = Detector("ko", [e])
+    assert [s.surface for s in d.detect("아니 진짜 맛있어.")] == ["아니 진짜"]
+    assert d.detect("그건 아니 진짜야") == []  # not sentence-initial
+    short = LexiconEntry(**{**e.model_dump(), "id": "ko_t02", "headword": "아니", "position": "any"})
+    assert Detector("ko", [short]).detect("아니요, 저는 커피 안 마셔요.") == []  # 아니요 is a real "no": token boundary
+    assert Detector("ko", ko_lex).detect("안녕하세요 여러분, 오늘은 카페에 왔어요.") == []
 
 
 def test_contrast_flag_has_no_type_until_retrieval():
