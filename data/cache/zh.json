@@ -1,0 +1,133 @@
+{
+ "18ccbde448112043dd6e9df7": {
+  "items": {
+   "0:3": {
+    "entries": [
+     "zh_013"
+    ],
+    "explanation": {
+     "chip": "family members -> friendly address 'guys'",
+     "function": "addressing the audience",
+     "literal": "family members",
+     "meaning_in_translation": "Guys",
+     "register": "casual, social media style",
+     "textbook_equivalent": "大家",
+     "why_mt_misses": "It is not a literal reference to relatives but a casual way to say 'everyone'."
+    },
+    "rejected": false
+   },
+   "13:15": {
+    "entries": [
+     "zh_014"
+    ],
+    "explanation": {
+     "chip": "internet red -> trendy or popular",
+     "function": "describing the restaurant's popularity",
+     "literal": "internet red",
+     "meaning_in_translation": "viral",
+     "register": "mainstream, casual",
+     "textbook_equivalent": "网络名人",
+     "why_mt_misses": "'Internet red' is a literal translation of the characters but misses the meaning of 'trendy'."
+    },
+    "rejected": false
+   }
+  },
+  "line": "家人们，今天带你们去吃一家网红火锅。",
+  "literal_translation": "Family members, today take you to eat a internet-red hotpot.",
+  "natural_translation": "Guys, today I'm taking you to try this viral hotpot place."
+ },
+ "5050dd7e66df185b28fc16d5": {
+  "items": {
+   "10:14": {
+    "entries": [
+     "zh_002"
+    ],
+    "explanation": {
+     "chip": "initials 'yyds' left untranslated -> acronym for 'forever's god'",
+     "function": "expressing that the hotpot base is the greatest",
+     "literal": "(pinyin initials of 永远的神) forever's god",
+     "meaning_in_translation": "the best ever",
+     "register": "casual, internet slang",
+     "textbook_equivalent": "最好的",
+     "why_mt_misses": "Translators leave the pinyin initials as-is, missing the meaning 'the best' or 'GOAT'."
+    },
+    "rejected": false
+   },
+   "6:9": {
+    "entries": [
+     "zh_001",
+     "zh_053",
+     "zh_038"
+    ],
+    "explanation": {
+     "chip": "nonsense 'absolute-absolute-sub' -> slang for 'amazing'",
+     "function": "expressing strong praise for the hotpot base",
+     "literal": "absolute + absolute + (diminutive suffix)",
+     "meaning_in_translation": "amazing",
+     "register": "casual, young social media style",
+     "textbook_equivalent": "非常好",
+     "why_mt_misses": "Translators often output nonsense because this is internet slang with no standard dictionary meaning."
+    },
+    "rejected": false
+   }
+  },
+  "line": "这个锅底真的绝绝子，yyds！",
+  "literal_translation": "This pot bottom really absolute-absolute-sub, yyds!",
+  "natural_translation": "This hotpot base is amazing, it's the best ever!"
+ },
+ "_model": "qwen3.5:9b",
+ "_version": "v3",
+ "c13bc7c72a246cc3990c7c02": {
+  "items": {
+   "0:2": {
+    "entries": [
+     "zh_004",
+     "zh_022"
+    ],
+    "explanation": {
+     "chip": "literal 'I go' -> exclamation of surprise",
+     "function": "expressing shock at the situation",
+     "literal": "I go",
+     "meaning_in_translation": "Whoa",
+     "register": "Casual; mildly coarse.",
+     "textbook_equivalent": "天哪",
+     "why_mt_misses": "It translates a slang exclamation as a literal action."
+    },
+    "rejected": false
+   }
+  },
+  "line": "我去，这个排队也太长了吧！",
+  "literal_translation": "I go, this queuing is too long right!",
+  "natural_translation": "Whoa, the line here is way too long!"
+ },
+ "c1b0c5516f3523afc4fcd8c5": {
+  "items": {},
+  "line": "蜘蛛侠是什么颜色的？",
+  "literal_translation": "Spider-man is what color?",
+  "natural_translation": "What color is Spider-Man?"
+ },
+ "ce1496ff1d352eb209fae5b6": {
+  "items": {
+   "0:2": {
+    "entries": [
+     "zh_011",
+     "zh_082",
+     "zh_080"
+    ],
+    "explanation": {
+     "chip": "discourse marker 'that' -> hesitation filler 'um'",
+     "function": "Starting a sentence to pause or think.",
+     "literal": "Hesitation filler at the start of an utterance, like 'um...' or 'so...'.",
+     "meaning_in_translation": "Um",
+     "register": "Casual spoken language.",
+     "textbook_equivalent": "",
+     "why_mt_misses": "Translating it as 'that' makes the English sentence sound unnatural and grammatically wrong."
+    },
+    "rejected": false
+   }
+  },
+  "line": "那个，我们等了两个小时。",
+  "literal_translation": "That one, we waited two hours.",
+  "natural_translation": "Um, we've been waiting for two hours."
+ }
+}
