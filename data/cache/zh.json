@@ -1,55 +1,68 @@
 {
- "18ccbde448112043dd6e9df7": {
-  "items": {
-   "0:3": {
-    "entries": [
-     "zh_013"
-    ],
-    "explanation": {
-     "chip": "family members -> friendly address 'guys'",
-     "function": "addressing the audience",
-     "literal": "family members",
-     "meaning_in_translation": "Guys",
-     "register": "casual, social media style",
-     "textbook_equivalent": "大家",
-     "why_mt_misses": "It is not a literal reference to relatives but a casual way to say 'everyone'."
-    },
-    "rejected": false
-   },
-   "13:15": {
-    "entries": [
-     "zh_014"
-    ],
-    "explanation": {
-     "chip": "internet red -> trendy or popular",
-     "function": "describing the restaurant's popularity",
-     "literal": "internet red",
-     "meaning_in_translation": "viral",
-     "register": "mainstream, casual",
-     "textbook_equivalent": "网络名人",
-     "why_mt_misses": "'Internet red' is a literal translation of the characters but misses the meaning of 'trendy'."
-    },
-    "rejected": false
-   }
-  },
-  "line": "家人们，今天带你们去吃一家网红火锅。",
-  "literal_translation": "Family members, today take you to eat a internet-red hotpot.",
-  "natural_translation": "Guys, today I'm taking you to try this viral hotpot place."
+ "00417e9c383cb756e0d3ce55": {
+  "extras": [],
+  "items": {},
+  "line": "这次是和我的朋友第一次线下见面",
+  "literal_translation": "This time is and my friend first offline meet",
+  "natural_translation": "This is the first time I'm meeting my friend in person."
  },
- "5050dd7e66df185b28fc16d5": {
+ "016a7b5d6c89ee62ebf57cde": {
+  "extras": [],
+  "items": {},
+  "line": "我们这里没有零钱了",
+  "literal_translation": "We here no zero money have",
+  "natural_translation": "We don't have any small change here."
+ },
+ "0497f81894f78fd793df1c80": {
+  "extras": [],
+  "items": {},
+  "line": "这里有一些储物柜",
+  "literal_translation": "Here some storage cabinet",
+  "natural_translation": "There are some lockers here."
+ },
+ "05cec641596070a5ded836f7": {
+  "extras": [],
+  "items": {},
+  "line": "好吃吗？一般",
+  "literal_translation": "Eat delicious? Average",
+  "natural_translation": "Is it tasty? It's just average."
+ },
+ "06b257becadd35c1a7fe33f8": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "hard exploded -> slang for 'awesome'",
+     "function": "expressing strong approval",
+     "literal": "hard exploded",
+     "meaning_in_translation": "awesome",
+     "register": "casual, peer-to-peer",
+     "textbook_equivalent": "很棒",
+     "why_mt_misses": "it treats the slang as literal words instead of an intensifier"
+    },
+    "surface": "夯爆了",
+    "type": "slang"
+   }
+  ],
+  "items": {},
+  "line": "我觉得它夯爆了",
+  "literal_translation": "I think it hard exploded",
+  "natural_translation": "I think it's awesome."
+ },
+ "0e4c9a637c0b5f04c7458f6c": {
+  "extras": [],
   "items": {
    "10:14": {
     "entries": [
      "zh_002"
     ],
     "explanation": {
-     "chip": "initials 'yyds' left untranslated -> acronym for 'forever's god'",
-     "function": "expressing that the hotpot base is the greatest",
+     "chip": "initials 'yyds' left untranslated -> acronym for 'greatest of all time'",
+     "function": "expressing strong praise",
      "literal": "(pinyin initials of 永远的神) forever's god",
-     "meaning_in_translation": "the best ever",
+     "meaning_in_translation": "the GOAT",
      "register": "casual, internet slang",
      "textbook_equivalent": "最好的",
-     "why_mt_misses": "Translators leave the pinyin initials as-is, missing the meaning 'the best' or 'GOAT'."
+     "why_mt_misses": "Leaving the pinyin initials as is makes no sense to English speakers without knowing the slang."
     },
     "rejected": false
    },
@@ -61,23 +74,662 @@
     ],
     "explanation": {
      "chip": "nonsense 'absolute-absolute-sub' -> slang for 'amazing'",
-     "function": "expressing strong praise for the hotpot base",
+     "function": "expressing strong praise",
      "literal": "absolute + absolute + (diminutive suffix)",
-     "meaning_in_translation": "amazing",
-     "register": "casual, young social media style",
+     "meaning_in_translation": "absolutely amazing",
+     "register": "casual, internet slang",
      "textbook_equivalent": "非常好",
-     "why_mt_misses": "Translators often output nonsense because this is internet slang with no standard dictionary meaning."
+     "why_mt_misses": "Translating the characters literally creates a confusing string of words that loses the meaning."
     },
     "rejected": false
    }
   },
   "line": "这个锅底真的绝绝子，yyds！",
   "literal_translation": "This pot bottom really absolute-absolute-sub, yyds!",
-  "natural_translation": "This hotpot base is amazing, it's the best ever!"
+  "natural_translation": "This hotpot base is absolutely amazing, the GOAT!"
+ },
+ "152d17819e323899b682cf30": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literally 'come out film' -> slang for 'photos turn out well'",
+     "function": "describing a successful photo shoot result",
+     "literal": "come out film",
+     "meaning_in_translation": "taking photos that look good in the final picture",
+     "register": "casual internet slang",
+     "textbook_equivalent": "拍得好",
+     "why_mt_misses": "It is not about physically coming out of a film, but about the quality of the resulting photos."
+    },
+    "surface": "出片",
+    "type": "slang"
+   }
+  ],
+  "items": {
+   "3:5": {
+    "entries": [
+     "zh_070",
+     "zh_036",
+     "zh_026"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "比如说出片",
+  "literal_translation": "For example come out film",
+  "natural_translation": "For example, taking photos that look good in the final picture."
+ },
+ "1916c172c610cda1abd8b2ab": {
+  "extras": [],
+  "items": {},
+  "line": "北海离越南很近，所以这里有很多越南风味",
+  "literal_translation": "North Sea leave Vietnam very close, so here have many Vietnam flavor",
+  "natural_translation": "Beihai is very close to Vietnam, so there are many Vietnamese-style dishes here."
+ },
+ "232e5d33a45c93e256ff70db": {
+  "extras": [],
+  "items": {},
+  "line": "这个是不能砍价的",
+  "literal_translation": "This is cannot bargain price",
+  "natural_translation": "This item is non-negotiable."
+ },
+ "25079baf744cbfd1690ffa47": {
+  "extras": [],
+  "items": {},
+  "line": "那今天我们就讲到这",
+  "literal_translation": "That today we just speak to this",
+  "natural_translation": "So that's all for today."
+ },
+ "2560c51e953a5ef8d4d49647": {
+  "extras": [],
+  "items": {
+   "6:8": {
+    "entries": [
+     "zh_075",
+     "zh_038"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "反义词可以说社恐",
+  "literal_translation": "Antonym can say society fear",
+  "natural_translation": "The opposite term is 'socially anxious' (or 'shy in social situations')."
+ },
+ "2af7a1805c9132d679c59de1": {
+  "extras": [],
+  "items": {
+   "14:16": {
+    "entries": [
+     "zh_070",
+     "zh_053",
+     "zh_080"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "结果一说完就遇到了卖糖葫芦的档口",
+  "literal_translation": "Result one say finish then met sell sugar hawthorn berry stall counter",
+  "natural_translation": "As soon as I finished speaking, I ran into a stall selling candied hawthorn."
+ },
+ "2d14419a2d9e700267e4055d": {
+  "extras": [],
+  "items": {},
+  "line": "而且他们的虾滑很好吃，直接一个光盘行动",
+  "literal_translation": "And their shrimp paste is very delicious, directly a plate-clearing action",
+  "natural_translation": "Also, their shrimp paste is delicious; we cleared the whole plates."
+ },
+ "309ab9cf8d4341aeecd7bb3e": {
+  "extras": [],
+  "items": {},
+  "line": "这个你要打包吗？",
+  "literal_translation": "This you want pack?",
+  "natural_translation": "Do you want this packed to go?"
+ },
+ "3ad3f73f414f0d5d69b23c3c": {
+  "extras": [],
+  "items": {},
+  "line": "可是我到的第一天就出大太阳",
+  "literal_translation": "but is I arrive's first day just out big sun",
+  "natural_translation": "But on the very first day I arrived, it was scorching hot."
+ },
+ "3c60102db8726b89dbc6e2fc": {
+  "extras": [],
+  "items": {
+   "0:2": {
+    "entries": [
+     "zh_061",
+     "zh_046",
+     "zh_032"
+    ],
+    "explanation": null,
+    "rejected": true
+   },
+   "4:6": {
+    "entries": [
+     "zh_075",
+     "zh_047",
+     "zh_084"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "大杯的比中杯的更划算",
+  "literal_translation": "Big cup's than medium cup's more cost-effective",
+  "natural_translation": "The large size is a better deal than the medium size."
+ },
+ "3dc9c6ebf2c2e99ab3a0c29b": {
+  "extras": [],
+  "items": {},
+  "line": "这里可以设置你的坡度，还有速度",
+  "literal_translation": "Here can set your slope, also have speed",
+  "natural_translation": "You can set the incline and speed here."
+ },
+ "412d6c7bea49c0c90d14cbf5": {
+  "extras": [],
+  "items": {},
+  "line": "一起去吃午饭",
+  "literal_translation": "together go eat lunch",
+  "natural_translation": "Let's go have lunch together."
+ },
+ "430a327e156a2b001ea5ee92": {
+  "extras": [],
+  "items": {},
+  "line": "我希望这次我能坚持下去",
+  "literal_translation": "I hope this time I can persist down",
+  "natural_translation": "I hope I can stick with it this time."
+ },
+ "434a69b89ea9681355af512c": {
+  "extras": [],
+  "items": {
+   "4:6": {
+    "entries": [
+     "zh_008"
+    ],
+    "explanation": null,
+    "rejected": true
+   },
+   "7:10": {
+    "entries": [
+     "zh_014"
+    ],
+    "explanation": {
+     "chip": "internet celebrity shop -> trendy place everyone talks about",
+     "function": "describing a popular business",
+     "literal": "internet red person shop",
+     "meaning_in_translation": "viral shops",
+     "register": "casual, modern",
+     "textbook_equivalent": "网络红人",
+     "why_mt_misses": "A literal translation misses the cultural meaning of 'wanghong' as something famous online."
+    },
+    "rejected": false
+   }
+  },
+  "line": "这种很多人排的网红店",
+  "literal_translation": "This kind many people line internet celebrity shop",
+  "natural_translation": "This is one of those viral shops where lots of people queue up."
+ },
+ "43e9826f07965d94a9c8ec94": {
+  "extras": [],
+  "items": {},
+  "line": "这里的人普通话很不标准",
+  "literal_translation": "here people Mandarin very not standard",
+  "natural_translation": "People here don't speak Mandarin properly."
+ },
+ "47fbf6207cc2ca84f08d8131": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literally 'fame' -> actually means 'level of fame' or 'popularity'",
+     "function": "describing the attraction's popularity",
+     "literal": "fame level",
+     "meaning_in_translation": "how famous it is",
+     "register": "neutral",
+     "textbook_equivalent": "知名度",
+     "why_mt_misses": "A literal translation suggests people know the abstract concept of 'fame', not that they recognize the place."
+    },
+    "surface": "知名度",
+    "type": "non_literal"
+   }
+  ],
+  "items": {},
+  "line": "越来越多人知道那个景点的知名度",
+  "literal_translation": "more and more people know that scenic spot's fame",
+  "natural_translation": "More and more people are aware of how famous that attraction is."
+ },
+ "4879b57eed73754235924d8e": {
+  "extras": [],
+  "items": {},
+  "line": "这个是我的动力之一",
+  "literal_translation": "This is my motivation one of",
+  "natural_translation": "This is one of my motivations."
+ },
+ "48af297ebb152ed9cbcfab57": {
+  "extras": [],
+  "items": {},
+  "line": "和朋友约好是下午碰的面",
+  "literal_translation": "and with friend agreed is afternoon meet surface",
+  "natural_translation": "I had arranged to meet a friend in the afternoon."
+ },
+ "4e6ee6e80550b946f9ff6221": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "prevention needle -> warning given in advance",
+     "function": "metaphor for a warning or preparation",
+     "literal": "prevention needle",
+     "meaning_in_translation": "heads-up",
+     "register": "casual, conversational",
+     "textbook_equivalent": "打预防针",
+     "why_mt_misses": "A literal translation misses the metaphorical meaning of preparing someone mentally."
+    },
+    "surface": "预防针",
+    "type": "idiom"
+   }
+  ],
+  "items": {},
+  "line": "前台刚才还提早给我的预防针说我房间比较小",
+  "literal_translation": "front desk just early give my prevention needle say my room relatively small",
+  "natural_translation": "The front desk gave me a heads-up earlier that my room is quite small."
+ },
+ "50127061679016c301cadf8e": {
+  "extras": [],
+  "items": {},
+  "line": "买咖啡只能买价格整数的",
+  "literal_translation": "buy coffee only can buy price integer's",
+  "natural_translation": "You can only buy coffee priced at whole numbers here."
+ },
+ "50462daa2cdf614445d7f4f9": {
+  "extras": [],
+  "items": {},
+  "line": "欢迎收看这一期我是去成都找朋友玩的vlog",
+  "literal_translation": "Welcome watch this episode I am go Chengdu find friend play vlog",
+  "natural_translation": "Welcome to this episode, my vlog about going to Chengdu to hang out with a friend."
+ },
+ "537e142b13bc02c4333ba0a8": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literally 'jump out' -> sudden appearance of a car",
+     "function": "describing a car appearing unexpectedly",
+     "literal": "jump out",
+     "meaning_in_translation": "suddenly come out from nowhere",
+     "register": "casual",
+     "textbook_equivalent": "突然出现",
+     "why_mt_misses": "A literal translation misses the sense of sudden, unexpected appearance."
+    },
+    "surface": "蹦出来",
+    "type": "non_literal"
+   }
+  ],
+  "items": {
+   "7:10": {
+    "entries": [
+     "zh_070",
+     "zh_083",
+     "zh_023"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "因为可能会有车蹦出来",
+  "literal_translation": "Because might have car jump out",
+  "natural_translation": "Because a car might suddenly come out from nowhere."
+ },
+ "5dac00f0d97db8d5169c9588": {
+  "extras": [],
+  "items": {},
+  "line": "然后根据上下文猜他们说什么",
+  "literal_translation": "then according to context guess they say what",
+  "natural_translation": "Then guess what they're saying based on the context."
+ },
+ "5e20ea5f0637009cb4605819": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "accumulate money -> save up for later",
+     "function": "asking about financial habits",
+     "literal": "accumulate money",
+     "meaning_in_translation": "saving up",
+     "register": "casual, friendly inquiry",
+     "textbook_equivalent": "存钱",
+     "why_mt_misses": "it implies a specific cultural habit of setting aside money, not just adding numbers"
+    },
+    "surface": "攒钱",
+    "type": "non_literal"
+   }
+  ],
+  "items": {},
+  "line": "老板娘你要攒钱吗",
+  "literal_translation": "Boss lady you want accumulate money right",
+  "natural_translation": "Are you saving up for a rainy day, boss?"
+ },
+ "68804c0c5cc2a07b26ebe604": {
+  "extras": [],
+  "items": {},
+  "line": "现在是热身",
+  "literal_translation": "Now is warm-up",
+  "natural_translation": "It's time for the warm-up."
+ },
+ "6b7615a4bafa76fbd874e30c": {
+  "extras": [],
+  "items": {},
+  "line": "我看你今天的打扮像高中生",
+  "literal_translation": "I look you today's dress like high school student",
+  "natural_translation": "You're dressed like a high school student today."
+ },
+ "766c429eeb0eb13df12e7e59": {
+  "extras": [],
+  "items": {},
+  "line": "所以整个人的心情就是很漂亮",
+  "literal_translation": "so whole person's mood is just very beautiful",
+  "natural_translation": "So, the overall feeling is just lovely."
+ },
+ "7a89471cc0487adc05944bfd": {
+  "extras": [],
+  "items": {},
+  "line": "今天我跟我妈妈一起去探索一下北海的美食",
+  "literal_translation": "Today I and my mom together go explore a bit Beihai's delicious food",
+  "natural_translation": "Today, my mom and I are going to explore the local food in Beihai."
+ },
+ "839c5b0a9e0b1ac81f3ccd24": {
+  "extras": [],
+  "items": {
+   "5:8": {
+    "entries": [
+     "zh_080",
+     "zh_075",
+     "zh_066"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "你可以把它缩写成",
+  "literal_translation": "You can it abbreviate into",
+  "natural_translation": "You can shorten it to..."
+ },
+ "878f4cec45bf229f2eba2172": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literally 'sister-in-law' -> term for close female friend",
+     "function": "addressing a close female friend",
+     "literal": "sister-in-law",
+     "meaning_in_translation": "bestie",
+     "register": "casual, intimate",
+     "textbook_equivalent": "好朋友",
+     "why_mt_misses": "A literal translation misses the casual, affectionate tone of friendship."
+    },
+    "surface": "闺蜜",
+    "type": "register"
+   }
+  ],
+  "items": {},
+  "line": "帮我拍照一下嘛闺蜜",
+  "literal_translation": "help me take photo one particle bestie",
+  "natural_translation": "Could you take a picture for me, bestie?"
+ },
+ "8f0efdfee88b3a966a0622d9": {
+  "extras": [],
+  "items": {},
+  "line": "它的空间没有特别大，但还是蛮温馨的",
+  "literal_translation": "Its space not especially big, but still quite warm and cozy",
+  "natural_translation": "The space isn't particularly large, but it's still very cozy."
+ },
+ "9051b727f88f5dc1d07af2a4": {
+  "extras": [],
+  "items": {},
+  "line": "很多人在这里排队",
+  "literal_translation": "Many people here queue up",
+  "natural_translation": "Lots of people are queuing here."
+ },
+ "91a7c165580efd72bb299b2d": {
+  "extras": [],
+  "items": {},
+  "line": "自己一个人的话就不至于这么狼狈",
+  "literal_translation": "self one person's talk then not so embarrassed",
+  "natural_translation": "If I were alone, I wouldn't be in such a sorry state."
+ },
+ "91a99c656040eb65737cc265": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "water bar counter -> small area with a sink and drinks",
+     "function": "identifying a specific room feature",
+     "literal": "small water bar counter",
+     "meaning_in_translation": "little wet bar",
+     "register": "casual description to a guest or viewer",
+     "textbook_equivalent": "吧台",
+     "why_mt_misses": "it treats 'water' as the main noun instead of part of a compound word for a kitchenette"
+    },
+    "surface": "小水吧台",
+    "type": "non_literal"
+   }
+  ],
+  "items": {},
+  "line": "左边呢就是一个非常可爱的小水吧台",
+  "literal_translation": "left side than is a very cute small water bar counter",
+  "natural_translation": "On the left is a very cute little wet bar."
+ },
+ "928f30fecb1690b0f88a3459": {
+  "extras": [],
+  "items": {},
+  "line": "推了一家成都很好吃的火锅",
+  "literal_translation": "pushed a family Chengdu very delicious hot pot",
+  "natural_translation": "I recommended a really tasty hot pot place in Chengdu."
+ },
+ "96adacb594cbd6ca8ce833c1": {
+  "extras": [],
+  "items": {},
+  "line": "很有成就感",
+  "literal_translation": "very have achievement feeling",
+  "natural_translation": "It feels very rewarding."
+ },
+ "98d9782dcc65d37cd67fcffe": {
+  "extras": [],
+  "items": {
+   "0:3": {
+    "entries": [
+     "zh_013"
+    ],
+    "explanation": {
+     "chip": "family members -> friendly address 'fam'",
+     "function": "addressing the audience",
+     "literal": "family members",
+     "meaning_in_translation": "Fam",
+     "register": "casual, social media style",
+     "textbook_equivalent": "大家",
+     "why_mt_misses": "It is not a literal reference to relatives but a casual term of endearment."
+    },
+    "rejected": false
+   },
+   "13:15": {
+    "entries": [
+     "zh_014"
+    ],
+    "explanation": {
+     "chip": "internet red -> trendy or popular",
+     "function": "describing the hotpot place's popularity",
+     "literal": "internet red",
+     "meaning_in_translation": "viral",
+     "register": "mainstream slang",
+     "textbook_equivalent": "网络名人",
+     "why_mt_misses": "The term refers to something famous online, not a person who is red."
+    },
+    "rejected": false
+   }
+  },
+  "line": "家人们，今天带你们去吃一家网红火锅。",
+  "literal_translation": "Family members, today take you to eat a internet-red hotpot.",
+  "natural_translation": "Fam, today I'm taking you guys to try this viral hotpot place."
+ },
+ "993c20927be028d27f26bcc0": {
+  "extras": [],
+  "items": {
+   "12:16": {
+    "entries": [
+     "zh_063",
+     "zh_024",
+     "zh_041"
+    ],
+    "explanation": {
+     "chip": "can't hold taut -> slang '绷不住了' (can't hold back)",
+     "function": "expressing an inability to suppress emotions or reactions",
+     "literal": "can't hold taut",
+     "meaning_in_translation": "'I can't hold it in'",
+     "register": "Internet slang.",
+     "textbook_equivalent": "忍不住了",
+     "why_mt_misses": "A literal translation misses the idiomatic meaning of losing composure."
+    },
+    "rejected": false
+   },
+   "2:6": {
+    "entries": [
+     "zh_043"
+    ],
+    "explanation": {
+     "chip": "laugh to death -> slang 'xswl' (LOL)",
+     "function": "expressing laughter or amusement",
+     "literal": "laugh to death",
+     "meaning_in_translation": "'xswl'",
+     "register": "Casual and online.",
+     "textbook_equivalent": "太好笑了",
+     "why_mt_misses": "A literal translation misses the internet slang meaning."
+    },
+    "rejected": false
+   }
+  },
+  "line": "除了xswl 我们还会说绷不住了",
+  "literal_translation": "Besides xswl we also say can't hold taut",
+  "natural_translation": "Besides 'xswl', we also say 'I can't hold it in'."
+ },
+ "9a0ec0fa1383d6cf86955ab5": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "particle left untranslated -> adds excitement to the announcement",
+     "function": "expressing anticipation or calling attention",
+     "literal": "lou (particle)",
+     "meaning_in_translation": "excited announcement",
+     "register": "casual, friendly",
+     "textbook_equivalent": "我要吃饭了",
+     "why_mt_misses": "A literal translation misses the enthusiastic tone and social function of the particle."
+    },
+    "surface": "喽",
+    "type": "discourse_marker"
+   }
+  ],
+  "items": {},
+  "line": "我要开饭喽",
+  "literal_translation": "I want open meal lou",
+  "natural_translation": "It's time to eat!"
+ },
+ "9e82d06f7fde1d8efeb246a4": {
+  "extras": [],
+  "items": {
+   "0:2": {
+    "entries": [
+     "zh_011",
+     "zh_082",
+     "zh_080"
+    ],
+    "explanation": {
+     "chip": "discourse marker translated as pronoun -> hesitation filler 'um'",
+     "function": "filling silence before speaking",
+     "literal": "that (one)",
+     "meaning_in_translation": "Um",
+     "register": "Casual spoken Chinese",
+     "textbook_equivalent": "",
+     "why_mt_misses": "Translating it as 'that' makes the sentence grammatically incorrect in English."
+    },
+    "rejected": false
+   }
+  },
+  "line": "那个，我们等了两个小时。",
+  "literal_translation": "That one, we waited two hours.",
+  "natural_translation": "Um, we waited for two hours."
  },
  "_model": "qwen3.5:9b",
- "_version": "v3",
- "c13bc7c72a246cc3990c7c02": {
+ "_version": "v4",
+ "a09c4fe5183438095fcbc69b": {
+  "extras": [],
+  "items": {
+   "11:13": {
+    "entries": [
+     "zh_028",
+     "zh_014"
+    ],
+    "explanation": {
+     "chip": "punch the clock -> social media check-in",
+     "function": "explaining a slang term for visiting a place and posting about it",
+     "literal": "punch the clock",
+     "meaning_in_translation": "checking in",
+     "register": "casual, social media context",
+     "textbook_equivalent": "去某地并拍照分享",
+     "why_mt_misses": "It misses the social media meaning of visiting a trendy spot."
+    },
+    "rejected": false
+   }
+  },
+  "line": "你能不能给我解释什么是打卡",
+  "literal_translation": "Can you give me explain what is punch the clock",
+  "natural_translation": "Can you explain what 'checking in' means?"
+ },
+ "a0e245d2e02a0141ccc3e9c4": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literally 'sesame paste head' -> slang for someone who loves sesame paste",
+     "function": "describing personal preference",
+     "literal": "sesame paste brain/head",
+     "meaning_in_translation": "a fan of sesame paste sauce",
+     "register": "casual",
+     "textbook_equivalent": "我是麻酱爱好者",
+     "why_mt_misses": "It is not a physical head made of paste, but a metaphor for a strong preference."
+    },
+    "surface": "麻酱脑袋",
+    "type": "slang"
+   },
+   {
+    "explanation": {
+     "chip": "literally 'oil dish' -> specific hot pot dipping sauce with oil and garlic",
+     "function": "referring to a specific condiment",
+     "literal": "oil dish",
+     "meaning_in_translation": "oil-based dipping sauce",
+     "register": "casual",
+     "textbook_equivalent": "油碟",
+     "why_mt_misses": "'Oil dish' sounds like a plate of oil, but it refers to the signature Sichuan-style dip."
+    },
+    "surface": "油碟",
+    "type": "non_literal"
+   }
+  ],
+  "items": {
+   "6:8": {
+    "entries": [
+     "zh_070"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "虽然平时我是麻酱脑袋，但是吃牛油锅必须吃油碟",
+  "literal_translation": "Although usually I am sesame paste head, but eat beef oil pot must eat oil dish",
+  "natural_translation": "Even though I'm a fan of sesame paste sauce normally, when eating beef hot pot, I must use the oil-based dipping sauce."
+ },
+ "a23f326d9223bcf6addf817d": {
+  "extras": [],
+  "items": {},
+  "line": "很多中国人吃不惯这个水果",
+  "literal_translation": "Many Chinese people eat not used to this fruit",
+  "natural_translation": "Many Chinese people aren't used to eating this fruit."
+ },
+ "a383d1641e8e91c4a69ff578": {
+  "extras": [],
   "items": {
    "0:2": {
     "entries": [
@@ -91,43 +743,439 @@
      "meaning_in_translation": "Whoa",
      "register": "Casual; mildly coarse.",
      "textbook_equivalent": "天哪",
-     "why_mt_misses": "It translates a slang exclamation as a literal action."
+     "why_mt_misses": "Translating it literally misses the emotional reaction."
     },
     "rejected": false
    }
   },
   "line": "我去，这个排队也太长了吧！",
-  "literal_translation": "I go, this queuing is too long right!",
-  "natural_translation": "Whoa, the line here is way too long!"
+  "literal_translation": "I go, this queue is too long right?",
+  "natural_translation": "Whoa, this line is way too long!"
  },
- "c1b0c5516f3523afc4fcd8c5": {
+ "a476b632c1e8599b03a5ff9c": {
+  "extras": [],
+  "items": {},
+  "line": "如果你没有零钱，这里买东西还是不太方便的",
+  "literal_translation": "If you do not have change, here buy things still is not too convenient",
+  "natural_translation": "If you don't have small change, it's a bit inconvenient to buy things here."
+ },
+ "a70eb8c2cb90b34c7adbbc67": {
+  "extras": [],
+  "items": {},
+  "line": "下个视频见吧",
+  "literal_translation": "next video see bye",
+  "natural_translation": "See you in the next video."
+ },
+ "a7ca83482e7c80f1ed863bf4": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "touching fish -> slacking off at work",
+     "function": "describing the action of doing nothing while pretending to work",
+     "literal": "touching fish",
+     "meaning_in_translation": "slacking off",
+     "register": "casual, workplace slang",
+     "textbook_equivalent": "偷懒",
+     "why_mt_misses": "A literal translation misses the cultural meaning of 'slacking off' or 'killing time'."
+    },
+    "surface": "摸鱼",
+    "type": "slang"
+   }
+  ],
+  "items": {},
+  "line": "老板今天不在视察，我一直在摸鱼",
+  "literal_translation": "Boss today not in inspect, I always have been touching fish",
+  "natural_translation": "The boss isn't here to check on us today, so I've been slacking off."
+ },
+ "acf73b24549a1ec15f3eb53c": {
+  "extras": [],
+  "items": {},
+  "line": "你就掌握了它",
+  "literal_translation": "You just mastered it",
+  "natural_translation": "Then you've got the hang of it."
+ },
+ "ad51530a62297a8682e06f40": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "clear code real price -> fixed prices without discounts",
+     "function": "describing a business policy of no negotiation",
+     "literal": "clear code real price",
+     "meaning_in_translation": "fixed prices with no haggling",
+     "register": "neutral, common in commerce",
+     "textbook_equivalent": "明码标价",
+     "why_mt_misses": "It is an idiom meaning 'transparent pricing' or 'no haggling', not literally about codes."
+    },
+    "surface": "明码实价",
+    "type": "idiom"
+   }
+  ],
+  "items": {},
+  "line": "我们都是明码实价 不打折的",
+  "literal_translation": "We all are clear code real price not discount",
+  "natural_translation": "We all sell at fixed prices with no discounts."
+ },
+ "af0d51466b227aa73007665b": {
+  "extras": [],
+  "items": {},
+  "line": "有些房子看起来很破旧",
+  "literal_translation": "Some houses look very old and dilapidated",
+  "natural_translation": "Some houses look quite run-down."
+ },
+ "b1c19cf340ed4187a9b684cf": {
+  "extras": [],
+  "items": {},
+  "line": "欢迎你一起跟我在生活里学习中文",
+  "literal_translation": "Welcome you together with me in life learn Chinese",
+  "natural_translation": "Welcome! Let's learn Chinese together in real life."
+ },
+ "b83dbe2d9dde2f38dcdaaf33": {
+  "extras": [],
+  "items": {},
+  "line": "这里有一个特色的饮料",
+  "literal_translation": "Here there is a characteristic drink",
+  "natural_translation": "There's a signature drink here."
+ },
+ "b871af5b9a508bb1ee371be9": {
+  "extras": [],
+  "items": {},
+  "line": "开车过去也就是几分钟",
+  "literal_translation": "drive car go past also just several minutes",
+  "natural_translation": "It only takes a few minutes to drive there."
+ },
+ "bf40da75bbbdc60bec58a98f": {
+  "extras": [],
   "items": {},
   "line": "蜘蛛侠是什么颜色的？",
   "literal_translation": "Spider-man is what color?",
   "natural_translation": "What color is Spider-Man?"
  },
- "ce1496ff1d352eb209fae5b6": {
+ "c0d8b0e8effba117c0a567ed": {
+  "extras": [],
+  "items": {},
+  "line": "话说这是我第一次吃",
+  "literal_translation": "Speak words this is my first time eat",
+  "natural_translation": "By the way, this is my first time eating."
+ },
+ "c163c631dde0d95be0940047": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literally 'old heaven' -> means fate or luck",
+     "function": "metaphor for fate",
+     "literal": "old heaven",
+     "meaning_in_translation": "fate / luck",
+     "register": "casual, reflective",
+     "textbook_equivalent": "命运",
+     "why_mt_misses": "A literal translation misses the cultural concept of 'Heaven' as a personified force of luck."
+    },
+    "surface": "老天",
+    "type": "non_literal"
+   },
+   {
+    "explanation": {
+     "chip": "literally 'is still relatively good' -> implies a sense of relief or gratitude",
+     "function": "expressing contentment with current circumstances",
+     "literal": "is still relatively good of the already",
+     "meaning_in_translation": "has been kind to me already",
+     "register": "casual, reflective",
+     "textbook_equivalent": "算是不错的了",
+     "why_mt_misses": "The phrase conveys a nuanced feeling of 'at least this is good enough' which a word-for-word translation fails to capture."
+    },
+    "surface": "还是比较好的了",
+    "type": "discourse_marker"
+   }
+  ],
+  "items": {},
+  "line": "我觉得老天对我还是比较好的了",
+  "literal_translation": "I feel old heaven to me is still relatively good of the already",
+  "natural_translation": "I feel lucky that fate has been kind to me."
+ },
+ "c6b7b25b5d8d6e850a116d4b": {
+  "extras": [],
+  "items": {},
+  "line": "我的脂肪在燃烧",
+  "literal_translation": "My fat is burning",
+  "natural_translation": "My fat is melting away."
+ },
+ "c8f8c4ac9912646f92c240f4": {
+  "extras": [],
+  "items": {},
+  "line": "去比较近的地方，我会选择骑电动",
+  "literal_translation": "go compare near place, I will choose ride electric",
+  "natural_translation": "I'll choose to ride an e-bike to a nearby place."
+ },
+ "c9ba6cbba96984f16fa41f30": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "sigh filler -> expression of relief or agreement",
+     "function": "expressing mild surprise or relief",
+     "literal": "sigh",
+     "meaning_in_translation": "Oh",
+     "register": "casual, spoken",
+     "textbook_equivalent": "啊",
+     "why_mt_misses": "A literal 'sigh' misses the casual conversational tone used to acknowledge good news."
+    },
+    "surface": "唉",
+    "type": "discourse_marker"
+   },
+   {
+    "explanation": {
+     "chip": "sigh filler -> expression of agreement or enthusiasm",
+     "function": "expressing agreement or enthusiasm",
+     "literal": "hey/sigh",
+     "meaning_in_translation": "great",
+     "register": "casual, spoken",
+     "textbook_equivalent": "呀",
+     "why_mt_misses": "A literal 'hey' or 'sigh' misses the function as a conversational marker for 'that's good'."
+    },
+    "surface": "哎",
+    "type": "discourse_marker"
+   }
+  ],
+  "items": {},
+  "line": "唉很好哎",
+  "literal_translation": "Sigh very good sigh",
+  "natural_translation": "Oh, that's great."
+ },
+ "cb1d19f063b9e4ca4cd92e1a": {
+  "extras": [],
+  "items": {},
+  "line": "你是喜欢怎么样旅游的，像特种兵旅游吗？",
+  "literal_translation": "You are like how travel, like special forces travel?",
+  "natural_translation": "Do you prefer a certain style of traveling, like the 'special forces' style?"
+ },
+ "cd14b3389899ebbb61cd6967": {
+  "extras": [],
+  "items": {},
+  "line": "我上个月报了健身房",
+  "literal_translation": "I last month signed up gym",
+  "natural_translation": "I joined a gym last month."
+ },
+ "d0fda377506e78d50498a59f": {
+  "extras": [],
+  "items": {},
+  "line": "一般是口头用语或者微信上都可以",
+  "literal_translation": "generally is oral language or WeChat on all can",
+  "natural_translation": "It's usually spoken language, or you can use it on WeChat."
+ },
+ "d23169cd097216850eac6a2c": {
+  "extras": [],
+  "items": {},
+  "line": "就是很有知识的感觉",
+  "literal_translation": "just very have knowledge feeling",
+  "natural_translation": "It feels like you are very knowledgeable."
+ },
+ "d38b295d6d3f05e339c71d25": {
+  "extras": [],
   "items": {
-   "0:2": {
+   "8:10": {
     "entries": [
-     "zh_011",
-     "zh_082",
-     "zh_080"
+     "zh_005",
+     "zh_023"
     ],
     "explanation": {
-     "chip": "discourse marker 'that' -> hesitation filler 'um'",
-     "function": "Starting a sentence to pause or think.",
-     "literal": "Hesitation filler at the start of an utterance, like 'um...' or 'so...'.",
-     "meaning_in_translation": "Um",
-     "register": "Casual spoken language.",
-     "textbook_equivalent": "",
-     "why_mt_misses": "Translating it as 'that' makes the English sentence sound unnatural and grammatically wrong."
+     "chip": "literal 'cow' -> slang for a very outgoing person",
+     "function": "describing a type of person who is very social",
+     "literal": "society cow",
+     "meaning_in_translation": "social butterfly",
+     "register": "Casual internet slang",
+     "textbook_equivalent": "社交达人",
+     "why_mt_misses": "A literal translation suggests the person is related to cattle, missing the slang meaning."
     },
     "rejected": false
    }
   },
-  "line": "那个，我们等了两个小时。",
-  "literal_translation": "That one, we waited two hours.",
-  "natural_translation": "Um, we've been waiting for two hours."
+  "line": "我们中国人常说的社牛",
+  "literal_translation": "We Chinese people often say she-niu",
+  "natural_translation": "The term 'social butterfly' that we Chinese people often use"
+ },
+ "d8da7ed37e0b6d96f5d05075": {
+  "extras": [],
+  "items": {
+   "13:15": {
+    "entries": [
+     "zh_083",
+     "zh_039",
+     "zh_026"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "还给我的我的朋友拍了一张拍立得",
+  "literal_translation": "still give my my friend take a Polaroid",
+  "natural_translation": "I just took a Polaroid picture of my friend."
+ },
+ "d9588398e4157dd11ac5e0bc": {
+  "extras": [],
+  "items": {
+   "13:16": {
+    "entries": [
+     "zh_070",
+     "zh_008",
+     "zh_001"
+    ],
+    "explanation": {
+     "chip": "literal 'rice partner' -> slang 'meal buddy'",
+     "function": "identifying a specific type of casual companion for eating",
+     "literal": "rice partner",
+     "meaning_in_translation": "meal buddies",
+     "register": "casual, internet slang",
+     "textbook_equivalent": "饭友",
+     "why_mt_misses": "It translates the literal characters but misses the slang meaning of a specific activity partner."
+    },
+    "rejected": false
+   }
+  },
+  "line": "我们一起吃饭就可以称我们为饭搭子",
+  "literal_translation": "We together eat rice can call us as rice partner",
+  "natural_translation": "If we eat together, you can call us meal buddies."
+ },
+ "dcdc22a2183a79f7dfd455f2": {
+  "extras": [],
+  "items": {
+   "14:16": {
+    "entries": [
+     "zh_075",
+     "zh_047",
+     "zh_070"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "我们现在不说ok了， 我们说欧坤",
+  "literal_translation": "We now do not speak ok, we speak Ou Kun",
+  "natural_translation": "We don't say 'OK' anymore; we say 'Ou Kun'."
+ },
+ "de8bde7afad71b651c44508e": {
+  "extras": [],
+  "items": {},
+  "line": "但只买了一个汉堡因为感觉有点拎不动",
+  "literal_translation": "but only bought a hamburger because feel a bit carry not able to move",
+  "natural_translation": "But I only bought one hamburger because it felt too heavy to carry."
+ },
+ "e0083ddea9d531fcb7cbde4a": {
+  "extras": [],
+  "items": {},
+  "line": "鼓励你大胆开口",
+  "literal_translation": "encourage you boldly open mouth",
+  "natural_translation": "Encourage you to speak up boldly."
+ },
+ "e21d5aefc5bc012755be214f": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literal 'popular word' -> specific 'internet slang'",
+     "function": "requesting a specific type of vocabulary",
+     "literal": "internet popular word",
+     "meaning_in_translation": "internet slang term",
+     "register": "casual, conversational",
+     "textbook_equivalent": "网络用语",
+     "why_mt_misses": "A literal translation misses the cultural context of 'wangluo liuxingci' as a distinct category of modern Chinese slang."
+    },
+    "surface": "网络流行词",
+    "type": "slang"
+   }
+  ],
+  "items": {},
+  "line": "你能不能教我一个网络流行词",
+  "literal_translation": "You can not can teach me a internet popular word",
+  "natural_translation": "Can you teach me an internet slang term?"
+ },
+ "e913eecccd5d3282062d5b32": {
+  "extras": [],
+  "items": {},
+  "line": "中间是夹着鸡腿的小汉堡",
+  "literal_translation": "middle is sandwiching chicken leg's small hamburger",
+  "natural_translation": "In the middle is a mini burger with a drumstick stuffed inside."
+ },
+ "edc9ba1d2127f6263fd59601": {
+  "extras": [],
+  "items": {},
+  "line": "但是可能没有这么广泛的使用",
+  "literal_translation": "But maybe not so widely use",
+  "natural_translation": "But it might not be used that widely."
+ },
+ "f2593daae9493ea76f3e2fae": {
+  "extras": [],
+  "items": {},
+  "line": "对我来说，运动就是为了吃更多的美食",
+  "literal_translation": "to me, sports is just for eating more delicious food",
+  "natural_translation": "For me, exercise is all about enjoying a bigger meal."
+ },
+ "f6153d0357307fbce28b8cc8": {
+  "extras": [],
+  "items": {},
+  "line": "这整趟旅程其实也是安排的满匆忙的",
+  "literal_translation": "This whole trip actually also is arranged full hurriedly",
+  "natural_translation": "The entire journey was actually packed with a rush."
+ },
+ "f6ab2c4fb77acafa90bfc897": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literally 'blow cold wind' -> describes uncomfortable weather outside",
+     "function": "describing the weather condition outside",
+     "literal": "blow cold wind",
+     "meaning_in_translation": "blowing cold winds",
+     "register": "casual description of weather",
+     "textbook_equivalent": "外面很冷",
+     "why_mt_misses": "A literal translation misses that this implies an unpleasant environment prompting people to stay inside."
+    },
+    "surface": "吹冷风",
+    "type": "non_literal"
+   },
+   {
+    "explanation": {
+     "chip": "literally 'brush meat' -> means cooking raw meat in boiling soup",
+     "function": "describing the action of cooking meat in hot pot",
+     "literal": "brush meat",
+     "meaning_in_translation": "cooking meat at the table",
+     "register": "casual dining term",
+     "textbook_equivalent": "涮肉",
+     "why_mt_misses": "A literal translation suggests using a brush on meat, missing the specific hot pot context."
+    },
+    "surface": "刷肉",
+    "type": "slang"
+   }
+  ],
+  "items": {},
+  "line": "外面一直在吹冷风，我们就在里面一直刷肉吃就很爽",
+  "literal_translation": "Outside always blows cold wind, we inside always brush meat eat is very cool",
+  "natural_translation": "It's been blowing cold winds outside, so eating hot pot inside has been really enjoyable."
+ },
+ "f96f576a0311881458c46149": {
+  "extras": [],
+  "items": {},
+  "line": "但是我的经验告诉我",
+  "literal_translation": "But my experience tells me",
+  "natural_translation": "But my experience has taught me that..."
+ },
+ "fb9053ae02752fb6cac73037": {
+  "extras": [],
+  "items": {
+   "4:7": {
+    "entries": [
+     "zh_070",
+     "zh_047",
+     "zh_075"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "第二天就慢悠悠去了",
+  "literal_translation": "Second day then slow leisurely went",
+  "natural_translation": "The next day, I went at a leisurely pace."
+ },
+ "fd676b91a4f68a4f7d502080": {
+  "extras": [],
+  "items": {},
+  "line": "中国人已经习惯了只用手机付钱",
+  "literal_translation": "Chinese people already used to only use mobile phone pay money",
+  "natural_translation": "Chinese people are already used to paying with their mobile phones."
  }
 }

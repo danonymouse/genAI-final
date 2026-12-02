@@ -1,63 +1,331 @@
 {
- "20ef9e32a41c6d972b17019f": {
+ "040a38efab922eb96e528c44": {
+  "extras": [],
+  "items": {},
+  "line": "내가 생각한 것은 엄청 많이 흘러야되는데",
+  "literal_translation": "I thought thing is extremely much flow must but",
+  "natural_translation": "I think there's a lot of water to go through before I can do this."
+ },
+ "048e4c03c7c2f44ecb998c59": {
+  "extras": [],
   "items": {
-   "10:12": {
+   "0:2": {
     "entries": [
-     "ko_087",
-     "ko_016",
-     "ko_061"
+     "ko_017"
     ],
     "explanation": {
-     "chip": "boyfriend -> ex-boyfriend",
-     "function": "referring to a past romantic partner",
-     "literal": "ex-boyfriend",
-     "meaning_in_translation": "my ex",
-     "register": "casual",
-     "textbook_equivalent": "전 남자친구",
-     "why_mt_misses": "The term implies a past relationship, not a current one."
-    },
-    "rejected": false
-   },
-   "21:24": {
-    "entries": [
-     "ko_009",
-     "ko_048",
-     "ko_016"
-    ],
-    "explanation": {
-     "chip": "sudden awkwardness -> sudden awkward silence",
-     "function": "describing an uncomfortable social moment",
-     "literal": "sudden awkward silence",
-     "meaning_in_translation": "the mood instantly turned awkward",
-     "register": "internet slang",
-     "textbook_equivalent": "갑자기 분위기가 어색해졌다",
-     "why_mt_misses": "This is a specific slang acronym for an awkward pause, not just 'awkward'."
-    },
-    "rejected": false
-   },
-   "29:31": {
-    "entries": [
-     "ko_038",
-     "ko_010",
-     "ko_039"
-    ],
-    "explanation": {
-     "chip": "ㅋㅋ -> LOL",
-     "function": "expressing amusement at the situation",
-     "literal": "laughter sound",
-     "meaning_in_translation": "LOL",
-     "register": "texting",
-     "textbook_equivalent": "(웃음)",
-     "why_mt_misses": "Translating letters as 'kk' confuses English speakers who expect 'lol'."
+     "chip": "filler 'slightly' -> intensifier 'bit of a'",
+     "function": "intensifying the following noun phrase to express shock or extreme state",
+     "literal": "slightly",
+     "meaning_in_translation": "a bit of a",
+     "register": "Casual speech, especially among younger speakers.",
+     "textbook_equivalent": "(omitted)",
+     "why_mt_misses": "Translating it as 'slightly' makes the sentence sound like a medical diagnosis instead of an emotional reaction."
     },
     "rejected": false
    }
   },
-  "line": "친구가 갑자기 전 남친 얘기를 꺼내서 갑분싸 됐어요 ㅋㅋ",
-  "literal_translation": "friend suddenly ex-boyfriend talk brought out became sudden awkwardness lol",
-  "natural_translation": "My friend suddenly started talking about my ex, and the mood instantly turned awkward. LOL."
+  "line": "약간 고혈압이",
+  "literal_translation": "slightly high blood pressure",
+  "natural_translation": "He seems to be having a bit of a heart attack."
  },
- "2f385c8f7d8c176d6d0c8698": {
+ "0640e4ae37de4ef257a0211c": {
+  "extras": [],
+  "items": {},
+  "line": "여기서 아무거나의 의미는?",
+  "literal_translation": "here any-thing-of meaning is?",
+  "natural_translation": "What does 'any' mean here?"
+ },
+ "07827e9a9adfc94a723c6fa7": {
+  "extras": [],
+  "items": {
+   "19:21": {
+    "entries": [
+     "ko_092",
+     "ko_069",
+     "ko_065"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "솔직히 오늘 타블로 옷을 보면 좀 유난인 것 같긴해",
+  "literal_translation": "Honestly today Tablo clothes look a bit unusual thing seems like",
+  "natural_translation": "To be honest, looking at Tablo's outfit today, it feels a bit out of the ordinary."
+ },
+ "07b4fb48a7856c0512d41007": {
+  "extras": [],
+  "items": {},
+  "line": "와 더위 한국 여름 쎄다 진짜",
+  "literal_translation": "Wow heat Korea summer strong really",
+  "natural_translation": "Wow, the Korean summer is so hot!"
+ },
+ "082c4c5f9f10aecb2d94bf36": {
+  "extras": [],
+  "items": {},
+  "line": "여러분들의 추구미도 꼭 댓글에 알려주세요",
+  "literal_translation": "everyone's pursue-beauty also must comment-in tell-please-give",
+  "natural_translation": "Please let us know in the comments what kind of beauty you are pursuing."
+ },
+ "0b629d5d98ca6cb369ae8d5d": {
+  "extras": [],
+  "items": {
+   "18:20": {
+    "entries": [
+     "ko_002",
+     "ko_044",
+     "ko_001"
+    ],
+    "explanation": {
+     "chip": "filler 'no' -> rhetorical question tag 'do you'",
+     "function": "turns the statement into a gentle question seeking confirmation",
+     "literal": "no",
+     "meaning_in_translation": "do you",
+     "register": "Casual spoken Korean between friends or acquaintances.",
+     "textbook_equivalent": "아니요",
+     "why_mt_misses": "Translating it as 'no' makes it sound like a refusal instead of a question."
+    },
+    "rejected": false
+   }
+  },
+  "line": "그냥 누나 젤리곰 먹고 싶은 것 아니야?",
+  "literal_translation": "Just sister jelly bear eat want not right?",
+  "natural_translation": "You don't just want to eat Jelly Gummy, do you?"
+ },
+ "0c1a20653abfc3861e6c8300": {
+  "extras": [],
+  "items": {},
+  "line": "근데 배달음식은 맛이 너무 자극적이에요",
+  "literal_translation": "but delivery food taste too stimulating is",
+  "natural_translation": "But the taste of takeout food is way too strong."
+ },
+ "0ca4324ff064a14d674564b4": {
+  "extras": [],
+  "items": {
+   "8:10": {
+    "entries": [
+     "ko_017"
+    ],
+    "explanation": {
+     "chip": "filler 'kind of' -> translated as 'slightly'",
+     "function": "hedge to soften the statement about differences",
+     "literal": "slightly, a little",
+     "meaning_in_translation": "a bit",
+     "register": "Casual speech, especially among younger speakers.",
+     "textbook_equivalent": "(omitted)",
+     "why_mt_misses": "It acts as a casual filler like 'kind of', not indicating a small degree."
+    },
+    "rejected": false
+   }
+  },
+  "line": "아 진짜 이게 약간 특징들이 다른데",
+  "literal_translation": "Ah really this slightly features different",
+  "natural_translation": "Oh, actually, these characteristics are a bit different here."
+ },
+ "0e822e64754c8ca18ada7264": {
+  "extras": [],
+  "items": {},
+  "line": "이제는 거의 유행을 넘어서 앞으로도 계속 이 단어를 쓸 것 같아요",
+  "literal_translation": "now almost trend beyond also future continue this word use will think",
+  "natural_translation": "I think we'll keep using this word in the future, as it has already become more than just a trend."
+ },
+ "0f2006344ae990db1eb06ff2": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "bag strap short -> humble family background",
+     "function": "metaphor for social class",
+     "literal": "bag-string short",
+     "meaning_in_translation": "humble background / low social status",
+     "register": "casual, self-deprecating",
+     "textbook_equivalent": "가난한 집안 출신",
+     "why_mt_misses": "It uses a metaphor about bag straps to mean family background, which a literal translation misses."
+    },
+    "surface": "가방끈 짧은",
+    "type": "idiom"
+   }
+  ],
+  "items": {},
+  "line": "나같이 가방끈 짧은 애들은",
+  "literal_translation": "I-like short-bag-string short people are",
+  "natural_translation": "People like me, who come from humble backgrounds,"
+ },
+ "1337b234ef8181fdf93a7753": {
+  "extras": [],
+  "items": {},
+  "line": "여러분은 추구미라는 말을 들어봤어요?",
+  "literal_translation": "everyone is pursue-beauty-saying heard saw?",
+  "natural_translation": "Have any of you heard the term 'chugumi'?"
+ },
+ "136e11faf1c974ce6af69938": {
+  "extras": [],
+  "items": {},
+  "line": "제발 갖다 버리고 그만 좀 입어",
+  "literal_translation": "Please take and throw away and stop wearing a bit more",
+  "natural_translation": "Please get rid of it and stop wearing that."
+ },
+ "140e81c3acf03bc3acaaf75a": {
+  "extras": [],
+  "items": {},
+  "line": "도로 이름이 이렇게 귀여운거 말이 되요?",
+  "literal_translation": "road name is like this cute thing speak possible?",
+  "natural_translation": "Is it normal for a road to have such a cute name?"
+ },
+ "171f9ee4d73785f0bd8095ee": {
+  "extras": [],
+  "items": {},
+  "line": "사람은 원래 반대한테 끌린다",
+  "literal_translation": "people are originally attracted to the opposite side",
+  "natural_translation": "People are naturally drawn to the opposite side."
+ },
+ "1ad42a3ba3a6e7b9a9e358ac": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "lift-eat -> dip and eat",
+     "function": "describes the action of eating chicken with sauce",
+     "literal": "lift-eat must do",
+     "meaning_in_translation": "eat by lifting/dipping",
+     "register": "casual, spoken advice or instruction",
+     "textbook_equivalent": "소스에 찍어 먹어야 해",
+     "why_mt_misses": "literally 'lift-eat' misses the meaning of dipping food in sauce."
+    },
+    "surface": "떠먹어야해",
+    "type": "non_literal"
+   }
+  ],
+  "items": {},
+  "line": "치킨을 좀 떠먹어야해",
+  "literal_translation": "chicken some lift-eat must do",
+  "natural_translation": "I have to eat the chicken by dipping it in the sauce."
+ },
+ "1c9169d7ca1e7dd13bcff7da": {
+  "extras": [],
+  "items": {},
+  "line": "그래서 그냥 어떻게든 위로받고 싶은데 무슨 답변을 원하는지 자기도 몰라",
+  "literal_translation": "So just how to be comforted want but what answer wanting self also don't know",
+  "natural_translation": "I just want some comfort, but I don't even know what kind of answer you're expecting."
+ },
+ "1e496d264280179266877dce": {
+  "extras": [],
+  "items": {},
+  "line": "여자로서도 여자어를 알아요?",
+  "literal_translation": "woman-as woman-language know?",
+  "natural_translation": "Do you know 'women's language' as a woman?"
+ },
+ "2094fc3f8159ed67557f4ea1": {
+  "extras": [],
+  "items": {},
+  "line": "미국 돌아가서 날라다니는 것 아닌지 몰라",
+  "literal_translation": "America return after fly around thing not know",
+  "natural_translation": "I don't know if you're flying back to the US."
+ },
+ "22bc28dad0ec2ffbadb79cfc": {
+  "extras": [],
+  "items": {
+   "3:6": {
+    "entries": [
+     "ko_084",
+     "ko_076",
+     "ko_039"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "이거 졸귀탱인데?",
+  "literal_translation": "This is sleep-dead-tank-in?",
+  "natural_translation": "Is this 'Jolgu-tang' (awesome)?"
+ },
+ "29f92a603acb27340ef57628": {
+  "extras": [],
+  "items": {},
+  "line": "한 번 읽고 끝나",
+  "literal_translation": "one time read and finish",
+  "natural_translation": "Read it once and you're done."
+ },
+ "2ecc5ae06071f47ded5326ae": {
+  "extras": [],
+  "items": {
+   "4:6": {
+    "entries": [
+     "ko_038",
+     "ko_100",
+     "ko_085"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "스티브 짭스",
+  "literal_translation": "Steve Jjam-s",
+  "natural_translation": "Steve Jams"
+ },
+ "35f81a80c2de742754888fe2": {
+  "extras": [],
+  "items": {
+   "3:5": {
+    "entries": [
+     "ko_017"
+    ],
+    "explanation": {
+     "chip": "filler 'slightly' -> sets up a playful tone",
+     "function": "sets the mood for a casual activity",
+     "literal": "a little bit",
+     "meaning_in_translation": "for fun",
+     "register": "Casual, playful conversation between friends.",
+     "textbook_equivalent": "약간",
+     "why_mt_misses": "Translating it as 'a little' makes the sentence sound like the speaker is unsure or minimizing the fun."
+    },
+    "rejected": false
+   }
+  },
+  "line": "이거 약간 재미로 한번 봅시다",
+  "literal_translation": "This slightly fun once look",
+  "natural_translation": "Let's try this for fun."
+ },
+ "364b2f29d3147f714d528078": {
+  "extras": [],
+  "items": {},
+  "line": "오늘의 OOTD",
+  "literal_translation": "today's OOTD",
+  "natural_translation": "Today's Outfit of the Day"
+ },
+ "377443c80ad9437fdef663b9": {
+  "extras": [],
+  "items": {
+   "12:14": {
+    "entries": [
+     "ko_024",
+     "ko_016",
+     "ko_022"
+    ],
+    "explanation": null,
+    "rejected": true
+   },
+   "4:7": {
+    "entries": [
+     "ko_092",
+     "ko_049",
+     "ko_048"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "여기가 건더기가 크고 걸쭉한 정도가 나랑 맞긴해",
+  "literal_translation": "here is solid part big and thick degree match with me right",
+  "natural_translation": "This soup has a lot of solids and is quite thick, which suits my taste."
+ },
+ "396f2adc7250e711f4ae9898": {
+  "extras": [],
+  "items": {},
+  "line": "멀쩡하구만 왜",
+  "literal_translation": "whole healthy and why",
+  "natural_translation": "What's up? (implying: 'You look great, but what are you talking about?' or simply a casual greeting like 'Hey!')"
+ },
+ "39d6ffa57eeb7903beb07ff1": {
+  "extras": [],
   "items": {
    "0:3": {
     "entries": [
@@ -66,13 +334,13 @@
      "ko_049"
     ],
     "explanation": {
-     "chip": "literal question -> hedge for finding words",
-     "function": "introducing a description after struggling to find the right words",
+     "chip": "literal question -> hedge expressing difficulty finding words",
+     "function": "discourse marker to introduce a description",
      "literal": "what should I say",
      "meaning_in_translation": "How do I put it?",
-     "register": "Casual speech",
+     "register": "casual",
      "textbook_equivalent": "말하자면",
-     "why_mt_misses": "It turns a hesitation into a direct question, implying the speaker is asking something."
+     "why_mt_misses": "A literal translation makes it sound like the speaker is asking a real question."
     },
     "rejected": false
    },
@@ -82,22 +350,90 @@
      "ko_021"
     ],
     "explanation": {
-     "chip": "literal madness -> strong praise",
-     "function": "expressing extreme admiration for the interior design",
+     "chip": "literal madness -> strong praise for quality",
+     "function": "intensifier expressing extreme positive quality",
      "literal": "went crazy / is insane",
-     "meaning_in_translation": "is insane",
-     "register": "Casual; common in reviews",
+     "meaning_in_translation": "absolutely insane",
+     "register": "casual",
      "textbook_equivalent": "정말 대단하다",
-     "why_mt_misses": "Translating it as 'crazy' makes it sound like an insult rather than a compliment."
+     "why_mt_misses": "A literal translation suggests the interior design is actually crazy or mentally ill."
     },
     "rejected": false
    }
   },
   "line": "뭐랄까, 인테리어가 미쳤어요.",
-  "literal_translation": "What should I say, interior went crazy.",
-  "natural_translation": "How do I put it? The decor is insane."
+  "literal_translation": "What to say, interior went crazy.",
+  "natural_translation": "How do I put it? The decor is absolutely insane."
  },
- "358f4ea4435791675a340fdb": {
+ "3bb293ebeaedd43f3cf6a919": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literally 'to be stuck' -> means being lazy or unmotivated",
+     "function": "describing a past state of laziness",
+     "literal": "stuck-like-ed",
+     "meaning_in_translation": "slacker",
+     "register": "casual, self-deprecating",
+     "textbook_equivalent": "게으르다",
+     "why_mt_misses": "A literal translation misses the cultural nuance of being unproductive or slacking off."
+    },
+    "surface": "찌들었어요",
+    "type": "non_literal"
+   }
+  ],
+  "items": {},
+  "line": "찌들었어요",
+  "literal_translation": "chideul-eoss-eoyo",
+  "natural_translation": "I was a bit of a slacker."
+ },
+ "3c5a5ed073b2b706876b1100": {
+  "extras": [],
+  "items": {},
+  "line": "한국에 돌아가면 다시 헬스장을 등록할거에요",
+  "literal_translation": "Korea return then again gym register will do",
+  "natural_translation": "When I go back to Korea, I'll sign up for the gym again."
+ },
+ "46fe8394c1baef2dd707d9b1": {
+  "extras": [],
+  "items": {
+   "0:1": {
+    "entries": [
+     "ko_004",
+     "ko_102",
+     "ko_096"
+    ],
+    "explanation": {
+     "chip": "interjection left untranslated -> expression of surprise 'wow'",
+     "function": "expressing surprise at the cake",
+     "literal": "Shock or disbelief, like 'OMG', 'what?!' or 'no way'.",
+     "meaning_in_translation": "Wow",
+     "register": "Very casual; youth speech and texting.",
+     "textbook_equivalent": "정말 놀랍다",
+     "why_mt_misses": "A literal translation loses the emotional reaction entirely."
+    },
+    "rejected": false
+   }
+  },
+  "line": "헐, 이 케이크 좀 보세요.",
+  "literal_translation": "Hul, this cake a little look see.",
+  "natural_translation": "Wow, take a look at this cake."
+ },
+ "48524db057dc231ebb826133": {
+  "extras": [],
+  "items": {},
+  "line": "관광객 많이 오나봐",
+  "literal_translation": "tourist many come seem",
+  "natural_translation": "It looks like a lot of tourists are coming."
+ },
+ "4aed148ce3ab9b42964846f8": {
+  "extras": [],
+  "items": {},
+  "line": "기가 막히지",
+  "literal_translation": "Giga ma-ghi-jin",
+  "natural_translation": "It's amazing."
+ },
+ "4d0a19b63ce6045c524e2ac4": {
+  "extras": [],
   "items": {
    "11:13": {
     "entries": [
@@ -106,13 +442,13 @@
      "ko_011"
     ],
     "explanation": {
-     "chip": "consonant initials -> slang 'for real'",
-     "function": "emphasizing that the statement is absolutely true",
+     "chip": "letters 'rl' -> slang 'for real'",
+     "function": "emphasizing the truth or intensity of the previous statement",
      "literal": "(initials of 리얼, English 'real')",
      "meaning_in_translation": "for real",
      "register": "Texting and very casual speech.",
      "textbook_equivalent": "정말",
-     "why_mt_misses": "Translation tools often leave the consonant-only abbreviation as-is without translating it."
+     "why_mt_misses": "Translation tools often leave consonant-only abbreviations as-is without translating."
     },
     "rejected": false
    },
@@ -123,133 +459,72 @@
      "ko_049"
     ],
     "explanation": {
-     "chip": "nonsense abbreviation -> slang 'insanely delicious'",
+     "chip": "nonsense 'taste-bang' -> slang 'insanely delicious'",
      "function": "expressing extreme approval of food quality",
      "literal": "extremely + taste",
      "meaning_in_translation": "insanely delicious",
      "register": "Very casual and mildly crude; friends and food vlogs, not polite company.",
      "textbook_equivalent": "정말 맛있다",
-     "why_mt_misses": "Machine translation fails to parse the abbreviated slang and outputs literal nonsense."
+     "why_mt_misses": "Machine translation fails to parse the abbreviation and outputs literal nonsense."
     },
     "rejected": false
    }
   },
   "line": "와 이거 존맛탱이다 ㄹㅇ.",
-  "literal_translation": "Wow this thing is real-taste-bang for-real.",
-  "natural_translation": "Wow, this is insanely delicious, for real."
+  "literal_translation": "Wow this thing real-taste-bang is real.",
+  "natural_translation": "Wow, this is insanely delicious for real."
  },
- "553fc6b9b1f9a18428eed3c0": {
-  "items": {
-   "0:3": {
-    "entries": [
-     "ko_018",
-     "ko_014"
-    ],
+ "5046667dd5f05eea762e449b": {
+  "extras": [
+   {
     "explanation": {
-     "chip": "literal question 'what do I do' -> expression of being overwhelmed by cuteness",
-     "function": "expressing delight or being overwhelmed by something cute",
-     "literal": "what do I do?",
-     "meaning_in_translation": "Oh my gosh",
-     "register": "Casual; very common in vlogs.",
-     "textbook_equivalent": "정말 놀랍다",
-     "why_mt_misses": "A literal translation suggests the speaker is asking for advice instead of reacting emotionally."
+     "chip": "repetition of 'kkiri' -> name of a specific road, not a description of people",
+     "function": "proper noun (road name)",
+     "literal": "clique clique",
+     "meaning_in_translation": "clique-clique",
+     "register": "casual, street sign context",
+     "textbook_equivalent": "끼리끼리",
+     "why_mt_misses": "dictionary defines it as 'close-knit group', but here it is part of a proper name."
     },
-    "rejected": false
+    "surface": "끼리끼리",
+    "type": "slang"
    }
-  },
-  "line": "어떡해, 너무 귀엽다.",
-  "literal_translation": "What do I do, too cute.",
-  "natural_translation": "Oh my gosh, you're so cute."
- },
- "9a81cc011e1a6c1339c854a0": {
-  "items": {
-   "0:3": {
-    "entries": [
-     "ko_016",
-     "ko_077",
-     "ko_045"
-    ],
-    "explanation": {
-     "chip": "so/therefore -> emphatic agreement 'Exactly!'",
-     "function": "expressing strong agreement with the previous statement",
-     "literal": "so / therefore",
-     "meaning_in_translation": "Exactly",
-     "register": "Casual speech",
-     "textbook_equivalent": "맞아요",
-     "why_mt_misses": "Translating it as 'so' or 'therefore' misses the speaker's intent to agree."
-    },
-    "rejected": false
-   },
-   "4:8": {
-    "entries": [
-     "ko_098",
-     "ko_085",
-     "ko_101"
-    ],
-    "explanation": {
-     "chip": "my words -> phrase for agreement 'Exactly what I mean'",
-     "function": "reinforcing the speaker's point to show total agreement",
-     "literal": "my words",
-     "meaning_in_translation": "what I'm saying",
-     "register": "Casual",
-     "textbook_equivalent": "맞아",
-     "why_mt_misses": "A literal translation of 'my words' makes no sense in English without context."
-    },
-    "rejected": false
-   }
-  },
-  "line": "그니까 내 말이.",
-  "literal_translation": "That-cause my words.",
-  "natural_translation": "Exactly what I'm saying."
- },
- "9f52424490251eeeddff03f7": {
+  ],
   "items": {},
-  "line": "안녕하세요 여러분, 오늘은 성수동에 있는 카페에 왔어요.",
-  "literal_translation": "Hello everyone, today came to cafe in Seongsu-dong.",
-  "natural_translation": "Hello everyone. Today I'm at a cafe in Seongsu-dong."
+  "line": "끼리끼리 로드",
+  "literal_translation": "clique-clique road",
+  "natural_translation": "Road named 'Kkiri-kkiri' (Clique-Clique)"
  },
- "_model": "qwen3.5:9b",
- "_version": "v3",
- "a01f073ed36bf0e40199eef5": {
-  "items": {
-   "10:17": {
-    "entries": [
-     "ko_019",
-     "ko_048",
-     "ko_049"
-    ],
-    "explanation": {
-     "chip": "literal 'not a joke' -> idiom 'insane/expensive'",
-     "function": "expressing that something is extreme or intense",
-     "literal": "it is not a joke",
-     "meaning_in_translation": "seriously high",
-     "register": "Casual speech.",
-     "textbook_equivalent": "정말 대단하다",
-     "why_mt_misses": "A literal translation sounds like a warning rather than an expression of amazement at the cost."
-    },
-    "rejected": false
-   },
-   "7:9": {
-    "entries": [
-     "ko_017"
-    ],
-    "explanation": {
-     "chip": "filler 'slightly' -> intensifier 'really'",
-     "function": "intensifying the following phrase",
-     "literal": "a little",
-     "meaning_in_translation": "seriously",
-     "register": "Casual speech, especially among younger speakers.",
-     "textbook_equivalent": "(omitted)",
-     "why_mt_misses": "Translating it as 'a little' makes the price sound cheap instead of expensive."
-    },
-    "rejected": false
-   }
-  },
-  "line": "근데 가격이 약간 장난 아니에요.",
-  "literal_translation": "But price slightly not joke is.",
-  "natural_translation": "But the price is seriously high."
+ "52a274e1d2aa60f2122957c5": {
+  "extras": [],
+  "items": {},
+  "line": "또 그 옷 입었네?",
+  "literal_translation": "again that clothes wore right?",
+  "natural_translation": "You're wearing that outfit again?"
  },
- "a5cf4b337038aed981bf748f": {
+ "5d2162369b7f1d6e60f35284": {
+  "extras": [],
+  "items": {},
+  "line": "우산을 쓰지 않고는 못 베기는 날씨긴 해",
+  "literal_translation": "umbrella not using and is not cut weather indeed is",
+  "natural_translation": "It's truly a day when you can't get anything done without an umbrella."
+ },
+ "5deb9a7f694a211c5efd9753": {
+  "extras": [],
+  "items": {},
+  "line": "동창회는 제일 위험해",
+  "literal_translation": "Alumni meeting is the most dangerous",
+  "natural_translation": "Reunions are the worst."
+ },
+ "5fcea7385112ffea5ad89d48": {
+  "extras": [],
+  "items": {},
+  "line": "그래서 언젠가는 이런 곳에서 살아보고 싶어요",
+  "literal_translation": "So someday want live see such place and want live",
+  "natural_translation": "That's why I'd like to live in a place like this someday."
+ },
+ "700f0a4cef2ba132ff2cbda7": {
+  "extras": [],
   "items": {
    "0:5": {
     "entries": [
@@ -258,7 +533,7 @@
      "ko_085"
     ],
     "explanation": {
-     "chip": "negation 'no' -> emphasis 'honestly'",
+     "chip": "negation 'no' -> emphasis marker 'honestly'",
      "function": "emphasizing the following statement",
      "literal": "no, really",
      "meaning_in_translation": "Honestly",
@@ -276,48 +551,900 @@
     ],
     "explanation": {
      "chip": "literal 'jackpot' -> slang for 'awesome'",
-     "function": "expressing strong positive surprise",
+     "function": "expressing strong positive surprise about the atmosphere",
      "literal": "jackpot; a big hit",
-     "meaning_in_translation": "amazing",
+     "meaning_in_translation": "awesome",
      "register": "Very casual; common among young speakers and in vlogs.",
      "textbook_equivalent": "정말 굉장하다",
-     "why_mt_misses": "Using 'jackpot' misses the general sense of amazement at an experience."
+     "why_mt_misses": "A literal translation of 'jackpot' misses the casual exclamation of amazement."
     },
     "rejected": false
    }
   },
   "line": "아니 진짜 여기 분위기 대박이야.",
   "literal_translation": "No really here atmosphere jackpot is.",
-  "natural_translation": "Honestly, the vibe here is amazing."
+  "natural_translation": "Honestly, the vibe here is awesome."
  },
- "c9c5ed0b632374b6a9bd3de5": {
+ "71342426a6706f3f194d9593": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "intention -> underlying meaning or subtext",
+     "function": "refers to hidden meaning rather than just intent",
+     "literal": "intention weight",
+     "meaning_in_translation": "what someone really means",
+     "register": "casual conversation about social cues",
+     "textbook_equivalent": "의도",
+     "why_mt_misses": "a dictionary defines it as 'intent' but here it implies reading between the lines."
+    },
+    "surface": "의중",
+    "type": "non_literal"
+   }
+  ],
+  "items": {},
+  "line": "상대방의 진짜 의중을 알아내는 방법으로 쓴대",
+  "literal_translation": "other party's real intention meaning finding method used say",
+  "natural_translation": "They say this is a way to figure out what the other person really means."
+ },
+ "732c5bb25f22f2536ea4ff53": {
+  "extras": [],
+  "items": {},
+  "line": "따라따라따",
+  "literal_translation": "follow follow follow",
+  "natural_translation": "Follow, follow, follow."
+ },
+ "75ee5a3e4e9c1304634c5d3d": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "filler + question -> hesitation while naming something",
+     "function": "expressing hesitation and asking for the right word",
+     "literal": "sound what say should",
+     "meaning_in_translation": "Um, what do I call it?",
+     "register": "casual, conversational",
+     "textbook_equivalent": "음, 뭐라고 해야 할까요?",
+     "why_mt_misses": "A literal translation misses the speaker's intent to name a hobby or topic."
+    },
+    "surface": "음 뭐라고 해야하죠",
+    "type": "discourse_marker"
+   }
+  ],
+  "items": {},
+  "line": "음 뭐라고 해야하죠",
+  "literal_translation": "sound what say should",
+  "natural_translation": "Um, what do I call it?"
+ },
+ "797bd26ebec6654debd4a161": {
+  "extras": [],
+  "items": {},
+  "line": "제가 몇 달 전에 새로 시작한 취미에요",
+  "literal_translation": "I that few months before new started hobby is",
+  "natural_translation": "This is a hobby I recently started a few months ago."
+ },
+ "7bd0b2e5bfbfe7eb46f8ed6a": {
+  "extras": [],
+  "items": {},
+  "line": "영어로 진짜 길게 설명해야 되는데 한국어로 두 글자 가지고 팍 하는 거",
+  "literal_translation": "English really long explain must but Korean two characters holding bang doing the thing",
+  "natural_translation": "I have to explain this in English at length, but in Korean I can just say it with two words and 'bang' (instantly)."
+ },
+ "7d70d0662766eab47a3f9fa7": {
+  "extras": [],
+  "items": {
+   "0:3": {
+    "entries": [
+     "ko_018",
+     "ko_014"
+    ],
+    "explanation": {
+     "chip": "literal question 'what do I do' -> expression of being overwhelmed by cuteness",
+     "function": "expressing sympathy or being overwhelmed by something cute",
+     "literal": "what do I do?",
+     "meaning_in_translation": "Oh no",
+     "register": "Casual; very common in vlogs.",
+     "textbook_equivalent": "정말 놀랍다 / 안됐다",
+     "why_mt_misses": "A literal translation suggests the speaker is asking for advice instead of reacting emotionally."
+    },
+    "rejected": false
+   }
+  },
+  "line": "어떡해, 너무 귀엽다.",
+  "literal_translation": "What do I do, too cute.",
+  "natural_translation": "Oh no, you're so cute."
+ },
+ "7e165c4daf53757c3beac9cb": {
+  "extras": [],
+  "items": {
+   "5:7": {
+    "entries": [
+     "ko_091",
+     "ko_016",
+     "ko_022"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "품격있게 에그 베네딕트부터 가도록 하겠습니다",
+  "literal_translation": "taste-fully egg Benedict from do will make",
+  "natural_translation": "We'll start with an elegant Eggs Benedict."
+ },
+ "804eeb41a9cd98ae3e97932b": {
+  "extras": [],
+  "items": {},
+  "line": "키즈 픽 1위래",
+  "literal_translation": "kids pick number one come",
+  "natural_translation": "It's the top choice for kids."
+ },
+ "870fb1301c8c0904ff802db9": {
+  "extras": [],
+  "items": {},
+  "line": "먹기는 편하니까",
+  "literal_translation": "eating is comfortable so",
+  "natural_translation": "It's easy to eat."
+ },
+ "8b394951a5656f807deeeb70": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "literally 'have you' -> softens the statement as common knowledge",
+     "function": "softening the assertion and inviting agreement",
+     "literal": "have you know",
+     "meaning_in_translation": "you know / implying it's obvious",
+     "register": "casual, friendly conversation between peers or friends",
+     "textbook_equivalent": "있죠",
+     "why_mt_misses": "a literal translation misses the conversational nuance of seeking shared understanding."
+    },
+    "surface": "있잖아요",
+    "type": "discourse_marker"
+   }
+  ],
+  "items": {},
+  "line": "좀 조용해질 수 있잖아요",
+  "literal_translation": "a little quiet become can have you know",
+  "natural_translation": "It's possible to get a bit quieter."
+ },
+ "8b965967546898ca379c1510": {
+  "extras": [],
+  "items": {},
+  "line": "이렇게 만들기가 어렵더라고 집에서",
+  "literal_translation": "like this make difficult said at home from",
+  "natural_translation": "It was hard to make it like this, so I'm making it at home."
+ },
+ "8c45e782c7db882e39df6a87": {
+  "extras": [],
+  "items": {
+   "1:3": {
+    "entries": [
+     "ko_002",
+     "ko_044",
+     "ko_001"
+    ],
+    "explanation": {
+     "chip": "filler 'no' -> spilling secrets",
+     "function": "discourse marker indicating the speaker is about to explain or contradict a previous assumption.",
+     "literal": "not",
+     "meaning_in_translation": "spilling his guts",
+     "register": "Casual spoken Korean, often used in storytelling or gossip.",
+     "textbook_equivalent": "그런데",
+     "why_mt_misses": "Translating it as 'not' makes it sound like a denial rather than a conversational filler."
+    },
+    "rejected": false
+   }
+  },
+  "line": "\"아니거든요\"하면서 속에 있는 얘기를 다 한대",
+  "literal_translation": "\"Not\" while saying all the things inside are done",
+  "natural_translation": "They say he's spilling his guts while saying 'no' (as a filler)."
+ },
+ "8d3aeae152b29519528428b7": {
+  "extras": [],
+  "items": {},
+  "line": "알람 맞출 때 특징이 있어요",
+  "literal_translation": "alarm match at time characteristic have there is",
+  "natural_translation": "When setting the alarm, there's a specific feature."
+ },
+ "8f947ce16125ba342d5d521e": {
+  "extras": [],
+  "items": {
+   "2:6": {
+    "entries": [
+     "ko_086",
+     "ko_026",
+     "ko_037"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "뭐 찍먹부먹 같은거야?",
+  "literal_translation": "What is it like to click-eat-bu-meat?",
+  "natural_translation": "Is this just a random thing?"
+ },
+ "8f994e2a6ac0537946abcd76": {
+  "extras": [],
+  "items": {},
+  "line": "사진 찍었으니까 반납할게요",
+  "literal_translation": "photo took so return will do",
+  "natural_translation": "Since I've taken the photo, I'll return it."
+ },
+ "9244b42fe7dd92fabad2be6b": {
+  "extras": [],
+  "items": {},
+  "line": "이거는 어떤 말투로 하는지에 따라서",
+  "literal_translation": "this is what tone to do depending on",
+  "natural_translation": "It depends on the tone of voice used here."
+ },
+ "977d9dad73e87c99ad44cbd3": {
+  "extras": [],
+  "items": {
+   "28:31": {
+    "entries": [
+     "ko_016",
+     "ko_091",
+     "ko_078"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "놀이동산 갔는데 줄 설 때 저는 그냥 계속 뒤에서 백허그하고 한국에서 하는데 와이프가 조금 꺼리켰어요",
+  "literal_translation": "Amusement park went but line stand time I just continue behind white hug and in Korea doing wife a little disliked",
+  "natural_translation": "We went to an amusement park, and while waiting in line, I kept hugging her from behind. My wife thought it was a bit weird."
+ },
+ "981fe2ac1387ecb1d023e5d7": {
+  "extras": [],
+  "items": {},
+  "line": "너튜브를 키겠죠",
+  "literal_translation": "you tube will turn on right?",
+  "natural_translation": "You'll probably watch YouTube, right?"
+ },
+ "9893538cd2c1b9538a256e2c": {
+  "extras": [],
+  "items": {},
+  "line": "맛의 깊이 자체가 달라집니다",
+  "literal_translation": "taste depth itself different becomes",
+  "natural_translation": "The depth of the flavor changes completely."
+ },
+ "_model": "qwen3.5:9b",
+ "_version": "v4",
+ "a364bfac00bbadda0991f4ba": {
+  "extras": [],
+  "items": {},
+  "line": "근데 인터넷 기사에서도 아직까지 많이 쓰더라고요",
+  "literal_translation": "but internet article in also until now many used said",
+  "natural_translation": "But I've seen this word used a lot in online articles too."
+ },
+ "a7358873d34d8b83aa641b5c": {
+  "extras": [],
+  "items": {},
+  "line": "그래야지 이 모든 면이 소스에 묻으면서 적셔지면서 맛있어져요",
+  "literal_translation": "should like this all sides sauce on while soaking while delicious become",
+  "natural_translation": "This way, every part gets coated in the sauce and soaked up, making it delicious."
+ },
+ "a7b0cccb77b7f8423856a07f": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "concept literally -> refers to clothing style or theme",
+     "function": "referring to one's current attire or look",
+     "literal": "concept what",
+     "meaning_in_translation": "what my outfit is like",
+     "register": "casual, peer-to-peer conversation",
+     "textbook_equivalent": "오늘 입은 옷이 어떤지",
+     "why_mt_misses": "A literal translation misses the cultural usage of 'concept' to mean a planned outfit or aesthetic."
+    },
+    "surface": "컨셉이 뭔지",
+    "type": "non_literal"
+   }
+  ],
+  "items": {},
+  "line": "나 오늘 컨셉이 뭔지 알아?",
+  "literal_translation": "I today concept what know?",
+  "natural_translation": "Do you know what my outfit is like today?"
+ },
+ "a8c583c53eed684c9724c6f4": {
+  "extras": [],
+  "items": {},
+  "line": "저는 평생 도시에 살았어서 이런 조용한 곳에 가면 마음이 편해져요",
+  "literal_translation": "I am life-long city lived so such quiet place go heart comfortable become",
+  "natural_translation": "I've lived in the city my whole life, so I feel much more at peace when I come to a quiet place like this."
+ },
+ "a9f07940327000add44aa69c": {
+  "extras": [],
+  "items": {
+   "0:5": {
+    "entries": [
+     "ko_022",
+     "ko_103",
+     "ko_082"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "핀터레스트에서 이렇게 간단하게 비전보드를 만들 수 있어요",
+  "literal_translation": "Pinterest from very much board vision make can have",
+  "natural_translation": "You can create a vision board this easily on Pinterest."
+ },
+ "abca957fb6dc6b7a14605a0f": {
+  "extras": [],
+  "items": {},
+  "line": "보스톤 이제 시작지점이니까 껴주고",
+  "literal_translation": "Boston now start point so include and give",
+  "natural_translation": "Since Boston is the starting point, let's include it."
+ },
+ "ac23fdfc64da039c40741acb": {
+  "extras": [],
+  "items": {},
+  "line": "저희 그래도 나쁘지 않은 것 같아요",
+  "literal_translation": "we still not bad thing think seem",
+  "natural_translation": "I think we're doing okay, despite everything."
+ },
+ "ae0822fac2f0f5a090f27e74": {
+  "extras": [],
+  "items": {},
+  "line": "웬일이니",
+  "literal_translation": "what day is it",
+  "natural_translation": "What's going on?"
+ },
+ "b6d9adc87c600203258b7b04": {
+  "extras": [],
+  "items": {},
+  "line": "쟤네들 다 한국 산지 오래됐나봐",
+  "literal_translation": "They-they all Korea live long seem like",
+  "natural_translation": "It seems they've all been living in Korea for a long time."
+ },
+ "b9c3b322c48a1252d5a8063a": {
+  "extras": [],
+  "items": {
+   "10:17": {
+    "entries": [
+     "ko_019",
+     "ko_048",
+     "ko_049"
+    ],
+    "explanation": {
+     "chip": "literal 'not a joke' -> idiom 'insane/expensive'",
+     "function": "expressing that something is extreme (here, expensive)",
+     "literal": "it is not a joke",
+     "meaning_in_translation": "seriously high",
+     "register": "Casual speech",
+     "textbook_equivalent": "정말 비싸다",
+     "why_mt_misses": "A literal translation sounds like a warning about danger rather than an opinion on cost."
+    },
+    "rejected": false
+   },
+   "7:9": {
+    "entries": [
+     "ko_017"
+    ],
+    "explanation": {
+     "chip": "filler 'a little' -> intensifier 'seriously'",
+     "function": "intensifying the following adjective",
+     "literal": "slightly, a little",
+     "meaning_in_translation": "seriously",
+     "register": "Casual speech",
+     "textbook_equivalent": "조금",
+     "why_mt_misses": "Translating it as 'a little' makes the price sound cheap instead of expensive."
+    },
+    "rejected": false
+   }
+  },
+  "line": "근데 가격이 약간 장난 아니에요.",
+  "literal_translation": "But price slightly joke not is.",
+  "natural_translation": "But the price is seriously high."
+ },
+ "bc94da21a227fd183911c7da": {
+  "extras": [],
+  "items": {
+   "0:2": {
+    "entries": [
+     "ko_082",
+     "ko_009",
+     "ko_053"
+    ],
+    "explanation": null,
+    "rejected": true
+   },
+   "11:13": {
+    "entries": [
+     "ko_002",
+     "ko_044",
+     "ko_001"
+    ],
+    "explanation": {
+     "chip": "no -> filler indicating correction or emphasis",
+     "function": "discourse marker to correct a misconception",
+     "literal": "no",
+     "meaning_in_translation": "isn't",
+     "register": "casual spoken Korean",
+     "textbook_equivalent": "그런데",
+     "why_mt_misses": "Translating it as 'no' makes the speaker sound like they are refusing something instead of correcting a fact."
+    },
+    "rejected": false
+   }
+  },
+  "line": "엽떡은 90칼로리가 아니잖아요 아저씨",
+  "literal_translation": "Yop-tteok is not 90 calories ah-ssi",
+  "natural_translation": "Yop-tteok isn't 90 calories, you old man."
+ },
+ "bdc41dc29f7ddbe8d4df791c": {
+  "extras": [],
+  "items": {
+   "20:22": {
+    "entries": [
+     "ko_017"
+    ],
+    "explanation": {
+     "chip": "filler 'a little' -> discourse marker indicating surprise or casual flow",
+     "function": "hedge to soften the statement and add conversational tone",
+     "literal": "slightly, a little",
+     "meaning_in_translation": "some new features",
+     "register": "Casual speech, especially among younger speakers.",
+     "textbook_equivalent": "(omitted)",
+     "why_mt_misses": "Translating it as 'a little' implies smallness rather than casual emphasis."
+    },
+    "rejected": false
+   },
+   "5:7": {
+    "entries": [
+     "ko_017"
+    ],
+    "explanation": {
+     "chip": "filler 'a little' -> discourse marker indicating surprise or casual flow",
+     "function": "hedge to soften the statement and add conversational tone",
+     "literal": "slightly, a little",
+     "meaning_in_translation": "new aspects",
+     "register": "Casual speech, especially among younger speakers.",
+     "textbook_equivalent": "(omitted)",
+     "why_mt_misses": "Translating it as 'a little' implies smallness rather than casual emphasis."
+    },
+    "rejected": false
+   }
+  },
+  "line": "알다가도 약간 새로운 모습도 나오고 약간 새로운 특징들도 나오는데",
+  "literal_translation": "knowing-but-a-little-also-new-appearance-and-a-little-new-features-also-come-out",
+  "natural_translation": "Even though I know it, new aspects keep appearing, along with some new features."
+ },
+ "bdeefd58a730df73502e7e1a": {
+  "extras": [],
+  "items": {},
+  "line": "하나도 모르겠습니다",
+  "literal_translation": "one thing also not know I do",
+  "natural_translation": "I don't know anything."
+ },
+ "c21b8476e36c1025b53af62f": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "loanword 'over' -> slang for being exaggerated or dramatic",
+     "function": "describing behavior as excessive",
+     "literal": "over",
+     "meaning_in_translation": "dramatic",
+     "register": "casual, peer-to-peer",
+     "textbook_equivalent": "과하다",
+     "why_mt_misses": "A literal translation misses the slang meaning of 'exaggerated'."
+    },
+    "surface": "오버",
+    "type": "slang"
+   }
+  ],
+  "items": {},
+  "line": "좀 오버를 많이해요",
+  "literal_translation": "a bit over do much do",
+  "natural_translation": "You're being a bit too dramatic."
+ },
+ "c29bd872633c4cdd02023ca1": {
+  "extras": [],
+  "items": {
+   "10:12": {
+    "entries": [
+     "ko_087",
+     "ko_016",
+     "ko_061"
+    ],
+    "explanation": {
+     "chip": "boyfriend -> ex-boyfriend",
+     "function": "referring to a past romantic partner",
+     "literal": "male friend",
+     "meaning_in_translation": "ex-boyfriend",
+     "register": "casual",
+     "textbook_equivalent": "전남친",
+     "why_mt_misses": "The word implies a current relationship, but the context shows it is no longer true."
+    },
+    "rejected": false
+   },
+   "21:24": {
+    "entries": [
+     "ko_009",
+     "ko_048",
+     "ko_016"
+    ],
+    "explanation": {
+     "chip": "sudden awkwardness -> sudden awkward silence",
+     "function": "describing a sudden shift in social atmosphere",
+     "literal": "abrupt atmosphere became cold",
+     "meaning_in_translation": "the mood instantly turned awkward",
+     "register": "slang",
+     "textbook_equivalent": "분위기가 갑자기 어색해졌다",
+     "why_mt_misses": "A literal translation of the acronym is confusing and does not convey the feeling of awkward silence."
+    },
+    "rejected": false
+   },
+   "29:31": {
+    "entries": [
+     "ko_038",
+     "ko_010",
+     "ko_039"
+    ],
+    "explanation": {
+     "chip": "kk -> lol",
+     "function": "indicating laughter at the situation",
+     "literal": "laughter sound",
+     "meaning_in_translation": "LOL",
+     "register": "texting",
+     "textbook_equivalent": "(웃음)",
+     "why_mt_misses": "Translating letters as a sound misses the cultural equivalent of 'lol'."
+    },
+    "rejected": false
+   }
+  },
+  "line": "친구가 갑자기 전 남친 얘기를 꺼내서 갑분싸 됐어요 ㅋㅋ",
+  "literal_translation": "friend suddenly ex-boyfriend talk brought out became sudden awkwardness lol",
+  "natural_translation": "My friend suddenly brought up my ex, and the mood instantly turned awkward. LOL."
+ },
+ "c3e1a86994b10c7d567fe6f8": {
+  "extras": [],
+  "items": {},
+  "line": "냥이?",
+  "literal_translation": "kitty?",
+  "natural_translation": "Kitty?"
+ },
+ "c560539e0bafa19a938a1536": {
+  "extras": [],
+  "items": {
+   "4:6": {
+    "entries": [
+     "ko_016",
+     "ko_059",
+     "ko_048"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "코리안 써머 쉽지 않다",
+  "literal_translation": "Korean summer not easy",
+  "natural_translation": "The Korean summer is no joke."
+ },
+ "c87eaa5f013ca6ebb79cb149": {
+  "extras": [],
+  "items": {
+   "4:9": {
+    "entries": [
+     "ko_103",
+     "ko_022"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "이거  동심파괸디?",
+  "literal_translation": "This is concentric circle broken di?",
+  "natural_translation": "Is this the 'Dongsim-pagun-di' thing?"
+ },
+ "ca605147154afe0283cf561d": {
+  "extras": [],
+  "items": {
+   "0:2": {
+    "entries": [
+     "ko_022",
+     "ko_091",
+     "ko_078"
+    ],
+    "explanation": null,
+    "rejected": true
+   },
+   "4:6": {
+    "entries": [
+     "ko_017"
+    ],
+    "explanation": {
+     "chip": "literally 'slightly' -> filler 'a bit'",
+     "function": "hedge/filler",
+     "literal": "slightly",
+     "meaning_in_translation": "a bit",
+     "register": "casual speech",
+     "textbook_equivalent": "",
+     "why_mt_misses": "Translating it as 'slightly' makes the sentence sound too precise instead of casual."
+    },
+    "rejected": false
+   },
+   "7:9": {
+    "entries": [
+     "ko_074",
+     "ko_024",
+     "ko_069"
+    ],
+    "explanation": {
+     "chip": "literal 'mental collapse' -> slang 'freaking out'",
+     "function": "express shock or confusion",
+     "literal": "mental collapse",
+     "meaning_in_translation": "freaking out",
+     "register": "casual",
+     "textbook_equivalent": "당황하다",
+     "why_mt_misses": "A literal translation implies a serious medical emergency rather than mild embarrassment."
+    },
+    "rejected": false
+   }
+  },
+  "line": "챔보는 약간 멘붕 온 것 같고",
+  "literal_translation": "Champbo is a little mental collapse came seem like and",
+  "natural_translation": "Champbo looks like he's freaking out a bit."
+ },
+ "ccdc27044eac9adbd4c8c803": {
+  "extras": [],
+  "items": {},
+  "line": "저도 두마리 키워가지고",
+  "literal_translation": "I also two-pairs raise-and-holding",
+  "natural_translation": "I raised two of them too."
+ },
+ "d05b9c6b3add2641413d025b": {
+  "extras": [],
+  "items": {
+   "0:2": {
+    "entries": [
+     "ko_002",
+     "ko_044",
+     "ko_001"
+    ],
+    "explanation": {
+     "chip": "discourse marker 'no' -> filler 'actually'",
+     "function": "introducing a correction or new topic",
+     "literal": "no",
+     "meaning_in_translation": "Actually",
+     "register": "Casual spoken Korean",
+     "textbook_equivalent": "그런데",
+     "why_mt_misses": "Translating it as 'no' implies disagreement instead of shifting the topic."
+    },
+    "rejected": false
+   }
+  },
+  "line": "아니 내가 모르는 데가 잔뜩 나와",
+  "literal_translation": "no I know not place of lots come out",
+  "natural_translation": "Actually, there are plenty of things I don't know about this."
+ },
+ "d1c78205af8b55e8e8b7f91d": {
+  "extras": [],
+  "items": {},
+  "line": "사실 저는 한국인이니까 당연히 한국어가 쉬워요",
+  "literal_translation": "fact I am Korean so naturally Korean is easy",
+  "natural_translation": "Actually, since I'm Korean, it's natural that Korean is easy for me."
+ },
+ "d4999e254584952923d28038": {
+  "extras": [],
+  "items": {
+   "3:7": {
+    "entries": [
+     "ko_091",
+     "ko_016",
+     "ko_103"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "사람 지이인짜 많다",
+  "literal_translation": "people zii-in-jja many",
+  "natural_translation": "There are so many people here."
+ },
+ "d60bb701cbae8e872993bef8": {
+  "extras": [],
+  "items": {},
+  "line": "게임 한 판 더 하고 자려고",
+  "literal_translation": "game one board more and sleep try to",
+  "natural_translation": "I want to play one more game before going to sleep."
+ },
+ "d61dfc2c0d7dd763525789ae": {
+  "extras": [],
+  "items": {},
+  "line": "저는 체스의 이런 분위기, 명언들을 좋아해요",
+  "literal_translation": "I am chess's this atmosphere, sayings like them like.",
+  "natural_translation": "I really like the atmosphere of chess and its famous quotes."
+ },
+ "d8d920e9ca413f8ae9e79c71": {
+  "extras": [],
+  "items": {},
+  "line": "그 때 고양이를 부르는 별명이 있었죠?",
+  "literal_translation": "That time cat calling nickname was existed right?",
+  "natural_translation": "Back then, there was a nickname for the cat, right?"
+ },
+ "da043835865e0b68b1e09150": {
+  "extras": [],
+  "items": {},
+  "line": "저기 이모티콘도 없네?",
+  "literal_translation": "There this emoji also not exist?",
+  "natural_translation": "There's no emoji here either?"
+ },
+ "dab1a4c49aca06901bfe2fa9": {
+  "extras": [
+   {
+    "explanation": {
+     "chip": "wearing-feeling -> comfort and sensation of wearing",
+     "function": "describing product quality",
+     "literal": "wearing feeling",
+     "meaning_in_translation": "feels great to wear",
+     "register": "casual, consumer review",
+     "textbook_equivalent": "착용이 편하다",
+     "why_mt_misses": "It treats '착용감' as a physical object rather than the sensation of wearing."
+    },
+    "surface": "착용감",
+    "type": "non_literal"
+   }
+  ],
+  "items": {},
+  "line": "되게 가볍고 착용감이 좋아가지고",
+  "literal_translation": "very light and wearing-feeling good so",
+  "natural_translation": "It's very light and feels great to wear."
+ },
+ "dd5ace38b63c10ecce110163": {
+  "extras": [],
+  "items": {
+   "4:6": {
+    "entries": [
+     "ko_098",
+     "ko_048",
+     "ko_086"
+    ],
+    "explanation": null,
+    "rejected": true
+   }
+  },
+  "line": "그래서 읽씹 그 단어가 한국 와서 알게 됐는데",
+  "literal_translation": "So read-sip that word Korea come know became",
+  "natural_translation": "That's where I learned the term 'read-sip' after coming to Korea."
+ },
+ "de541ab6a1833f0f42ddfcb8": {
+  "extras": [],
+  "items": {
+   "0:3": {
+    "entries": [
+     "ko_016",
+     "ko_077",
+     "ko_045"
+    ],
+    "explanation": {
+     "chip": "so -> exactly",
+     "function": "expressing strong agreement with the previous statement",
+     "literal": "therefore / so",
+     "meaning_in_translation": "Exactly",
+     "register": "Casual speech",
+     "textbook_equivalent": "맞아요",
+     "why_mt_misses": "Translating it as 'so' misses the emphatic agreement meaning."
+    },
+    "rejected": false
+   },
+   "4:8": {
+    "entries": [
+     "ko_098",
+     "ko_085",
+     "ko_101"
+    ],
+    "explanation": {
+     "chip": "my words -> that's what I'm saying",
+     "function": "emphasizing agreement with the listener",
+     "literal": "my words",
+     "meaning_in_translation": "that's what I'm saying",
+     "register": "Casual speech",
+     "textbook_equivalent": "맞아",
+     "why_mt_misses": "A literal 'my words' sounds like a possessive noun phrase rather than an idiom of agreement."
+    },
+    "rejected": false
+   }
+  },
+  "line": "그니까 내 말이.",
+  "literal_translation": "That-cause my words.",
+  "natural_translation": "Exactly, that's what I'm saying."
+ },
+ "e4f520aa85aaed6b51882743": {
+  "extras": [],
   "items": {},
   "line": "아니요, 저는 커피 안 마셔요.",
   "literal_translation": "No, I coffee not drink.",
   "natural_translation": "No, I don't drink coffee."
  },
- "e338553bc35db0a8c3ae13fa": {
-  "items": {
-   "0:1": {
-    "entries": [
-     "ko_004",
-     "ko_102",
-     "ko_096"
-    ],
+ "e521624506122638ee00f3df": {
+  "extras": [],
+  "items": {},
+  "line": "한국은 단일 문화였기 때문에 오랫동안 그리고 한국 사람이 구십 몇 퍼센트니까",
+  "literal_translation": "Korea was single culture so long time and Korean person ninety-something percent because",
+  "natural_translation": "Since Korea has been a monoculture for a long time, about 90% of the population is Korean."
+ },
+ "e9aff132559bb3a617876e35": {
+  "extras": [
+   {
     "explanation": {
-     "chip": "interjection 'hul' -> English exclamation 'wow'",
-     "function": "Expressing surprise at the cake.",
-     "literal": "Shock or disbelief, like 'OMG', 'what?!' or 'no way'.",
-     "meaning_in_translation": "Wow",
-     "register": "Very casual; youth speech and texting.",
-     "textbook_equivalent": "정말 놀랍다",
-     "why_mt_misses": "A literal translation of an interjection often sounds nonsensical in English."
+     "chip": "stiffened -> always late",
+     "function": "describing a person known for being chronically late",
+     "literal": "hardened college student",
+     "meaning_in_translation": "a college student who is always late",
+     "register": "casual, used among friends or peers",
+     "textbook_equivalent": "항상 늦는 대학생",
+     "why_mt_misses": "it uses 'stiffened' literally instead of the slang meaning for someone who is habitually late"
     },
-    "rejected": false
+    "surface": "찌든 대학생",
+    "type": "slang"
+   }
+  ],
+  "items": {},
+  "line": "찌든 대학생",
+  "literal_translation": "stiffened college student",
+  "natural_translation": "a college student who is always late"
+ },
+ "ea14d573834172fa766df894": {
+  "extras": [],
+  "items": {},
+  "line": "또 한국은 배달문화가 엄청 발달했어요",
+  "literal_translation": "also Korea is delivery culture very developed was",
+  "natural_translation": "Korea also has a very well-developed food delivery culture."
+ },
+ "eae7f31fa884d3ccc31f59a4": {
+  "extras": [],
+  "items": {},
+  "line": "안녕하세요 여러분, 오늘은 성수동에 있는 카페에 왔어요.",
+  "literal_translation": "Hello everyone, today came to cafe in Seongsu-dong.",
+  "natural_translation": "Hello everyone. Today I'm at a cafe in Seongsu-dong."
+ },
+ "ec1ec0bdd9cede8f16435201": {
+  "extras": [],
+  "items": {
+   "0:3": {
+    "entries": [
+     "ko_092",
+     "ko_101",
+     "ko_045"
+    ],
+    "explanation": null,
+    "rejected": true
    }
   },
-  "line": "헐, 이 케이크 좀 보세요.",
-  "literal_translation": "Hul, this cake look a bit see.",
-  "natural_translation": "Wow, check out this cake."
+  "line": "어떻게 정이 쌓일 수 있어요?",
+  "literal_translation": "How affection can pile up is there?",
+  "natural_translation": "How could friendship develop like that?"
+ },
+ "f446df32bef68b3d32c80a27": {
+  "extras": [],
+  "items": {},
+  "line": "소시지가 너무 좋아",
+  "literal_translation": "Sausage is too like good",
+  "natural_translation": "I really love sausage."
+ },
+ "f5138a9f90a4941bd65a87c8": {
+  "extras": [],
+  "items": {},
+  "line": "나 국물에 빠진 계란 못 먹어",
+  "literal_translation": "I egg-liquid fallen into can't eat",
+  "natural_translation": "I can't eat the egg that's been boiled in this broth."
+ },
+ "f9b71c05a49dcdebffaeee0d": {
+  "extras": [],
+  "items": {},
+  "line": "되게 유명한 셰프 한 분이 있었어요",
+  "literal_translation": "very famous chef one person was there",
+  "natural_translation": "There was a very famous chef."
+ },
+ "fe408e61e5fc7862fdca0a1d": {
+  "extras": [],
+  "items": {},
+  "line": "특히 스무디볼, 아사이볼 같은 것 너무 좋아해요",
+  "literal_translation": "especially smoothie ball, acai ball such things too like",
+  "natural_translation": "I really love things like smoothie bowls and acai bowls."
+ },
+ "ffe20b697e4c2eb928a5804c": {
+  "extras": [],
+  "items": {},
+  "line": "성수동은 매번 올 때마다 바뀐다",
+  "literal_translation": "Seongsu-dong is every time come always changes",
+  "natural_translation": "Seongsu-dong changes every time I visit."
  }
 }
