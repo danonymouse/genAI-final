@@ -199,8 +199,10 @@ def test_llm_explanation_is_used_and_cached(settings, monkeypatch):
     assert ln2.spans[0].explanation.chip.startswith("left as a sound")
 
 
-def test_offline_lines_have_no_translation_but_cards_have_chips(settings):
-    ln = Pipeline(settings).analyze("ko", ["아니 진짜 여기 분위기 대박이야."]).lines[0]
+def test_offline_lines_have_no_translation_but_cards_have_chips(settings, monkeypatch):
+    p = Pipeline(settings)
+    monkeypatch.setattr(p.langs["ko"].explainer, "cache", {})  # pretend nothing was generated
+    ln = p.analyze("ko", ["아니 진짜 여기 분위기 대박이야."]).lines[0]
     assert ln.natural_translation is None and ln.translation_source is None
     assert all(sp.explanation.chip and "→" in sp.explanation.chip for sp in ln.spans)
 
@@ -462,3 +464,50 @@ def test_ollama_native_client_over_http():
         assert "think" not in seen[1][1]  # retried without the switch
     finally:
         srv.shutdown()
+
+
+# --------------------------------------------------------------------------- llm signal
+def _with_detector(settings, det):
+    import dataclasses
+    return Pipeline(dataclasses.replace(settings, detector=det))
+
+
+EXTRA_REPLY = {
+    "literal_translation": "Hul, this cake a bit look.", "natural_translation": "Wow, take a look at this cake.",
+    "items": [],
+    "extra_phrases": [
+        {"surface": "좀", "type": "discourse_marker", "meaning_in_translation": "take a look",
+         "chip": "'a little' -> softener", "literal": "a little", "function": "softens the request",
+         "why_mt_misses": "x", "register": "x", "textbook_equivalent": "x"},
+        {"surface": "헐", "type": "slang", "chip": "overlaps the lexicon span", "function": "x"},
+        {"surface": "없는말", "type": "slang", "chip": "not in the line", "function": "x"},
+    ],
+}
+
+
+def test_llm_signal_adds_suggested_spans(settings, monkeypatch):
+    p = _with_detector(settings, "lexicon+llm")
+    monkeypatch.setattr(p.langs["ko"].explainer, "llm", FakeLLM(EXTRA_REPLY))
+    monkeypatch.setattr(p.langs["ko"].explainer, "cache", {})
+    r = p.analyze("ko", ["헐, 이 케이크 좀 보세요."])
+    spans = r.lines[0].spans
+    assert [s.surface for s in spans] == ["헐", "좀"]  # sorted by position; overlap + invented phrase dropped
+    sug = spans[1]
+    assert sug.status == "suggested" and sug.detected_by == ["llm"] and sug.type == "discourse_marker"
+    assert sug.explanation.chip.startswith("'a little'") and sug.translation_start is not None
+    assert r.meta.n_suggested == 1 and r.meta.detector.endswith("+llm")
+
+
+def test_llm_extras_ignored_without_the_signal_but_cached(settings, monkeypatch):
+    p = _with_detector(settings, "lexicon")
+    ex = p.langs["ko"].explainer
+    monkeypatch.setattr(ex, "llm", FakeLLM(EXTRA_REPLY))
+    monkeypatch.setattr(ex, "cache", {})
+    monkeypatch.setattr(ex, "save_cache", lambda: None)
+    assert [s.surface for s in p.analyze("ko", ["헐, 이 케이크 좀 보세요."]).lines[0].spans] == ["헐"]
+    # the extras were cached anyway: a pipeline with the llm signal serves them offline
+    p2 = _with_detector(settings, "lexicon+llm")
+    monkeypatch.setattr(p2.langs["ko"].explainer, "cache", ex.cache)
+    ln = p2.analyze("ko", ["헐, 이 케이크 좀 보세요."]).lines[0]
+    assert [s.status for s in ln.spans] == ["explained", "suggested"]
+    assert ln.spans[1].explanation_source == "cache"

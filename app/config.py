@@ -64,7 +64,7 @@ class Settings:
             llm_api=os.getenv("LLM_API", "openai").lower(),
             explain_mode=os.getenv("EXPLAIN_MODE", "auto").lower(),
             retrieval_threshold=float(os.getenv("RETRIEVAL_THRESHOLD", "0.6")),
-            detector=os.getenv("DETECTOR", "lexicon").lower(),
+            detector=os.getenv("DETECTOR", "lexicon+novelty+llm").lower(),
             novelty_max_zipf={"ko": float(os.getenv("NOVELTY_MAX_ZIPF_KO", "3.0")),
                               "zh": float(os.getenv("NOVELTY_MAX_ZIPF_ZH", "2.5"))},
             contrast_threshold=float(os.getenv("CONTRAST_THRESHOLD", "2.0")),

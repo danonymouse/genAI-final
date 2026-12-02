@@ -12,6 +12,8 @@ from .vocab import GeneralFreq, LearnerVocab
 from .retrieval import HybridRetriever, KeywordRetriever, Retriever
 from .schemas import AnalyzedLine, AnalyzedSpan, AnalyzeResponse, Lang, LexiconEntry, Meta
 
+LLM_SUGGESTED = "Suggested by the AI model itself: not in our checked phrase notes, so treat the explanation with care."
+
 LANGS: tuple[Lang, ...] = ("ko", "zh")
 CONTEXT_WINDOW = 2  # lines before and after sent as context
 
@@ -124,8 +126,23 @@ class Pipeline:
             if lr.translation_source:
                 sources.add(lr.translation_source)
 
+            spans = [a for a in analyzed if a]
+            if "llm" in c.detector.signals:  # 4th signal: phrases the model found that nothing else did
+                for x in lr.extras:
+                    start = _free_position(line, x.surface, spans)
+                    if start is None:
+                        continue
+                    a = AnalyzedSpan(start=start, end=start + len(x.surface), surface=x.surface, type=x.type,
+                                     score=0.0, detected_by=["llm"], status="suggested",
+                                     explanation=x.explanation, explanation_source=lr.translation_source,
+                                     uncertain_reason=LLM_SUGGESTED)
+                    a.translation_start, a.translation_end = locate(
+                        lr.natural_translation, x.explanation.meaning_in_translation)
+                    spans.append(a)
+                spans.sort(key=lambda s: s.start)
+
             out_lines.append(AnalyzedLine(
-                line_id=idx, text=line, spans=[a for a in analyzed if a],
+                line_id=idx, text=line, spans=spans,
                 literal_translation=lr.literal_translation, natural_translation=lr.natural_translation,
                 translation_source=lr.translation_source,  # type: ignore[arg-type]
             ))
@@ -143,9 +160,20 @@ class Pipeline:
                 retrieval_threshold=thr,
                 n_flagged=len(all_spans),
                 n_uncertain=sum(s.status == "uncertain" for s in all_spans),
+                n_suggested=sum(s.status == "suggested" for s in all_spans),
                 warnings=list(c.explainer.warnings) + self.warnings,
             ),
         )
+
+
+def _free_position(line: str, surface: str, taken: list[AnalyzedSpan]) -> int | None:
+    """First occurrence of `surface` in `line` that overlaps no existing span, or None."""
+    i = line.find(surface)
+    while i >= 0:
+        if all(i >= s.end or i + len(surface) <= s.start for s in taken):
+            return i
+        i = line.find(surface, i + 1)
+    return None
 
 
 def locate(haystack: str | None, needle: str) -> tuple[int | None, int | None]:

@@ -16,7 +16,7 @@ Commands run from the repo folder with the virtual environment active (`source .
    ```
    python scripts/score.py detect --split dev
    ```
-   Pick the row with the best F1 per language (or the simplest setting if they tie). If it isn't `lexicon`, set it as the default: in `app/config.py`, change `os.getenv("DETECTOR", "lexicon")` to the chosen value.
+   Before notebook 02 has run on the clips, the `+llm` rows equal their non-llm rows (the model's extra phrases come from the cache). Final pick after step 4 (L23): rerun this and keep `+llm` only if it beats `lexicon+novelty` on dev. The default is in `app/config.py`, `os.getenv("DETECTOR", ...)`.
 3. 👤 **Commit and push = freeze:**
    ```
    git add -A && git commit -m "M3: reviewed phrase list, 8 labelled clips, detector setting" && git push

@@ -107,7 +107,7 @@ The remaining steps with exact commands are in `docs/RUNBOOK.md`.
 | `RETRIEVAL_THRESHOLD` | `0.6` | Below this similarity a span is uncertain |
 | `RETRIEVER` | `auto` | `hybrid` (FAISS + spelling) when the embedding model is present, else `keyword` |
 | `SEMANTIC_FLOOR_KO` / `SEMANTIC_FLOOR_ZH` | `0.75` / `0.5` | Cosine similarity mapped to 0 in the hybrid score; higher = stricter semantic matches. Korean is stricter because unrelated short Korean phrases already reach cosine ≈ 0.73 in MiniLM (selftest: related 0.92 vs unrelated 0.73; Mandarin 0.88 vs 0.23). Provisional, to tune on the dev clips |
-| `DETECTOR` | `lexicon` | Signals joined by `+`: `lexicon`, `contrast` (frequency contrast, filtered by the learner word lists), `novelty` (words in no learner list and rare in wordfreq, e.g. 중꺽마, 알잘딱깔센). Example: `lexicon+novelty` |
+| `DETECTOR` | `lexicon+novelty+llm` | Signals joined by `+`: `lexicon`, `contrast` (frequency contrast, filtered by the learner word lists), `novelty` (words in no learner list and rare in wordfreq, e.g. 중꺽마, 알잘딱깔센), `llm` (phrases the model itself finds in the per-line call, shown as "AI-suggested"; from the cache when no model is connected) |
 | `NOVELTY_MAX_ZIPF_KO` / `_ZH` | `3.0` / `2.5` | A word at or above this wordfreq Zipf frequency is established, not novel |
 | `LEARNER_LEVEL_KO` / `LEARNER_LEVEL_ZH` | `3` / `4` | Contrast candidates known at this level are dropped |
 | `CONTRAST_THRESHOLD` | `2.0` | Contrast score needed to flag a span |

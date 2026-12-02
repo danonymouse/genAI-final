@@ -30,7 +30,7 @@ class FlaggedSpan(BaseModel):
     # type=None and stage 3 fills it from the best lexicon match.
     type: Optional[SpanType] = None
     score: float  # contrast score (smoothed log ratio); 1.0 for a lexicon hit when no table exists
-    detected_by: list[Literal["lexicon", "contrast", "novelty"]] = Field(default_factory=list)
+    detected_by: list[Literal["lexicon", "contrast", "novelty", "llm"]] = Field(default_factory=list)
 
 
 # --------------------------------------------------------------------------- #
@@ -84,7 +84,11 @@ class Explanation(BaseModel):
 
 
 class AnalyzedSpan(FlaggedSpan):
-    status: Literal["explained", "uncertain"]
+    # explained: matched our phrase notes, explanation grounded in them
+    # uncertain: flagged, but no note fits, so no explanation
+    # suggested: proposed by the LLM itself (DETECTOR includes "llm"); not in our notes, so its
+    #            explanation is the model's own and the page marks it as such
+    status: Literal["explained", "uncertain", "suggested"]
     matches: list[RetrievalMatch] = Field(default_factory=list)
     explanation: Optional[Explanation] = None
     explanation_source: Optional[Literal["live", "cache", "lexicon"]] = None
@@ -140,6 +144,7 @@ class Meta(BaseModel):
     retrieval_threshold: float
     n_flagged: int
     n_uncertain: int
+    n_suggested: int = 0
     warnings: list[str] = Field(default_factory=list)
 
 

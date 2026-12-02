@@ -1,0 +1,1320 @@
+{
+ "lexicon": {
+  "ko_01": {
+   "misses": [
+    [
+     0,
+     "추구미",
+     "slang"
+    ],
+    [
+     2,
+     "냥이",
+     "slang"
+    ],
+    [
+     3,
+     "찌든",
+     "non_literal"
+    ],
+    [
+     4,
+     "찌들었어요",
+     "non_literal"
+    ],
+    [
+     7,
+     "유행을 넘어서",
+     "idiom"
+    ],
+    [
+     11,
+     "자극적",
+     "non_literal"
+    ],
+    [
+     16,
+     "음 뭐라고 해야하죠",
+     "discourse_marker"
+    ]
+   ],
+   "false_positives": [],
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "ko_02": {
+   "misses": [
+    [
+     0,
+     "읽씹",
+     "slang"
+    ],
+    [
+     2,
+     "팍 하는 거",
+     "non_literal"
+    ],
+    [
+     6,
+     "여자어",
+     "slang"
+    ],
+    [
+     11,
+     "갖다 버리고",
+     "idiom"
+    ],
+    [
+     17,
+     "고혈압",
+     "non_literal"
+    ],
+    [
+     18,
+     "너튜브",
+     "wordplay"
+    ]
+   ],
+   "false_positives": [
+    [
+     5,
+     "약간"
+    ],
+    [
+     5,
+     "약간"
+    ],
+    [
+     7,
+     "약간"
+    ],
+    [
+     16,
+     "약간"
+    ],
+    [
+     17,
+     "약간"
+    ]
+   ],
+   "precision": 0.16666666666666666,
+   "recall": 0.14285714285714285
+  },
+  "zh_01": {
+   "misses": [
+    [
+     0,
+     "夯爆",
+     "slang"
+    ],
+    [
+     4,
+     "老天",
+     "non_literal"
+    ],
+    [
+     5,
+     "电动",
+     "slang"
+    ],
+    [
+     6,
+     "报了",
+     "slang"
+    ],
+    [
+     7,
+     "也就是",
+     "discourse_marker"
+    ],
+    [
+     9,
+     "蹦出来",
+     "non_literal"
+    ],
+    [
+     18,
+     "开饭",
+     "idiom"
+    ]
+   ],
+   "false_positives": [],
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "zh_02": {
+   "misses": [
+    [
+     1,
+     "出片",
+     "slang"
+    ],
+    [
+     2,
+     "就是",
+     "discourse_marker"
+    ],
+    [
+     3,
+     "摸鱼",
+     "slang"
+    ],
+    [
+     5,
+     "特种兵旅游",
+     "slang"
+    ],
+    [
+     9,
+     "社牛",
+     "slang"
+    ],
+    [
+     10,
+     "社恐",
+     "slang"
+    ],
+    [
+     13,
+     "欧坤",
+     "wordplay"
+    ]
+   ],
+   "false_positives": [],
+   "precision": 1.0,
+   "recall": 0.36363636363636365
+  },
+  "_ko_recall_by_type": {
+   "slang": "1/5",
+   "non_literal": "0/5",
+   "idiom": "0/2",
+   "discourse_marker": "0/1",
+   "wordplay": "0/1"
+  },
+  "_zh_recall_by_type": {
+   "slang": "4/12",
+   "non_literal": "0/2",
+   "discourse_marker": "0/2",
+   "idiom": "0/1",
+   "wordplay": "0/1"
+  }
+ },
+ "lexicon+novelty": {
+  "ko_01": {
+   "misses": [
+    [
+     0,
+     "추구미",
+     "slang"
+    ],
+    [
+     2,
+     "냥이",
+     "slang"
+    ],
+    [
+     3,
+     "찌든",
+     "non_literal"
+    ],
+    [
+     4,
+     "찌들었어요",
+     "non_literal"
+    ],
+    [
+     7,
+     "유행을 넘어서",
+     "idiom"
+    ],
+    [
+     11,
+     "자극적",
+     "non_literal"
+    ],
+    [
+     16,
+     "음 뭐라고 해야하죠",
+     "discourse_marker"
+    ]
+   ],
+   "false_positives": [
+    [
+     9,
+     "핀터레스트"
+    ],
+    [
+     12,
+     "스무디볼"
+    ],
+    [
+     12,
+     "아사이"
+    ],
+    [
+     13,
+     "헬스장"
+    ]
+   ],
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "ko_02": {
+   "misses": [
+    [
+     2,
+     "팍 하는 거",
+     "non_literal"
+    ],
+    [
+     6,
+     "여자어",
+     "slang"
+    ],
+    [
+     11,
+     "갖다 버리고",
+     "idiom"
+    ],
+    [
+     17,
+     "고혈압",
+     "non_literal"
+    ],
+    [
+     18,
+     "너튜브",
+     "wordplay"
+    ]
+   ],
+   "false_positives": [
+    [
+     3,
+     "백허그"
+    ],
+    [
+     5,
+     "약간"
+    ],
+    [
+     5,
+     "약간"
+    ],
+    [
+     7,
+     "약간"
+    ],
+    [
+     16,
+     "챔보"
+    ],
+    [
+     16,
+     "약간"
+    ],
+    [
+     17,
+     "약간"
+    ],
+    [
+     20,
+     "어떻게"
+    ]
+   ],
+   "precision": 0.2,
+   "recall": 0.2857142857142857
+  },
+  "zh_01": {
+   "misses": [
+    [
+     0,
+     "夯爆",
+     "slang"
+    ],
+    [
+     4,
+     "老天",
+     "non_literal"
+    ],
+    [
+     5,
+     "电动",
+     "slang"
+    ],
+    [
+     6,
+     "报了",
+     "slang"
+    ],
+    [
+     7,
+     "也就是",
+     "discourse_marker"
+    ],
+    [
+     18,
+     "开饭",
+     "idiom"
+    ]
+   ],
+   "false_positives": [],
+   "precision": 1.0,
+   "recall": 0.14285714285714285
+  },
+  "zh_02": {
+   "misses": [
+    [
+     2,
+     "就是",
+     "discourse_marker"
+    ],
+    [
+     3,
+     "摸鱼",
+     "slang"
+    ],
+    [
+     5,
+     "特种兵旅游",
+     "slang"
+    ]
+   ],
+   "false_positives": [
+    [
+     6,
+     "慢悠悠"
+    ],
+    [
+     12,
+     "缩写成"
+    ]
+   ],
+   "precision": 0.8,
+   "recall": 0.7272727272727273
+  },
+  "_ko_recall_by_type": {
+   "slang": "2/5",
+   "non_literal": "0/5",
+   "idiom": "0/2",
+   "discourse_marker": "0/1",
+   "wordplay": "0/1"
+  },
+  "_zh_recall_by_type": {
+   "slang": "7/12",
+   "non_literal": "1/2",
+   "discourse_marker": "0/2",
+   "idiom": "0/1",
+   "wordplay": "1/1"
+  }
+ },
+ "lexicon+contrast": {
+  "ko_01": {
+   "misses": [
+    [
+     0,
+     "추구미",
+     "slang"
+    ],
+    [
+     2,
+     "냥이",
+     "slang"
+    ],
+    [
+     3,
+     "찌든",
+     "non_literal"
+    ],
+    [
+     4,
+     "찌들었어요",
+     "non_literal"
+    ],
+    [
+     7,
+     "유행을 넘어서",
+     "idiom"
+    ],
+    [
+     11,
+     "자극적",
+     "non_literal"
+    ],
+    [
+     16,
+     "음 뭐라고 해야하죠",
+     "discourse_marker"
+    ]
+   ],
+   "false_positives": [
+    [
+     10,
+     "엄청"
+    ]
+   ],
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "ko_02": {
+   "misses": [
+    [
+     0,
+     "읽씹",
+     "slang"
+    ],
+    [
+     2,
+     "팍 하는 거",
+     "non_literal"
+    ],
+    [
+     6,
+     "여자어",
+     "slang"
+    ],
+    [
+     11,
+     "갖다 버리고",
+     "idiom"
+    ],
+    [
+     17,
+     "고혈압",
+     "non_literal"
+    ],
+    [
+     18,
+     "너튜브",
+     "wordplay"
+    ]
+   ],
+   "false_positives": [
+    [
+     5,
+     "약간"
+    ],
+    [
+     5,
+     "약간"
+    ],
+    [
+     7,
+     "약간"
+    ],
+    [
+     16,
+     "약간"
+    ],
+    [
+     17,
+     "약간"
+    ],
+    [
+     20,
+     "어떻게"
+    ]
+   ],
+   "precision": 0.14285714285714285,
+   "recall": 0.14285714285714285
+  },
+  "zh_01": {
+   "misses": [
+    [
+     0,
+     "夯爆",
+     "slang"
+    ],
+    [
+     5,
+     "电动",
+     "slang"
+    ],
+    [
+     6,
+     "报了",
+     "slang"
+    ],
+    [
+     7,
+     "也就是",
+     "discourse_marker"
+    ],
+    [
+     9,
+     "蹦出来",
+     "non_literal"
+    ],
+    [
+     18,
+     "开饭",
+     "idiom"
+    ]
+   ],
+   "false_positives": [
+    [
+     3,
+     "这个是"
+    ],
+    [
+     5,
+     "我会"
+    ],
+    [
+     7,
+     "几分钟"
+    ],
+    [
+     8,
+     "我能"
+    ],
+    [
+     17,
+     "我来说"
+    ],
+    [
+     18,
+     "我要"
+    ],
+    [
+     18,
+     "喽"
+    ]
+   ],
+   "precision": 0.125,
+   "recall": 0.14285714285714285
+  },
+  "zh_02": {
+   "misses": [
+    [
+     1,
+     "出片",
+     "slang"
+    ],
+    [
+     2,
+     "就是",
+     "discourse_marker"
+    ],
+    [
+     3,
+     "摸鱼",
+     "slang"
+    ],
+    [
+     5,
+     "特种兵旅游",
+     "slang"
+    ],
+    [
+     9,
+     "社牛",
+     "slang"
+    ],
+    [
+     10,
+     "社恐",
+     "slang"
+    ],
+    [
+     13,
+     "欧坤",
+     "wordplay"
+    ]
+   ],
+   "false_positives": [
+    [
+     0,
+     "你能不能"
+    ],
+    [
+     17,
+     "你能不能"
+    ],
+    [
+     17,
+     "我一个"
+    ],
+    [
+     18,
+     "那个"
+    ]
+   ],
+   "precision": 0.5,
+   "recall": 0.36363636363636365
+  },
+  "_ko_recall_by_type": {
+   "slang": "1/5",
+   "non_literal": "0/5",
+   "idiom": "0/2",
+   "discourse_marker": "0/1",
+   "wordplay": "0/1"
+  },
+  "_zh_recall_by_type": {
+   "slang": "4/12",
+   "non_literal": "1/2",
+   "discourse_marker": "0/2",
+   "idiom": "0/1",
+   "wordplay": "0/1"
+  }
+ },
+ "lexicon+contrast+novelty": {
+  "ko_01": {
+   "misses": [
+    [
+     0,
+     "추구미",
+     "slang"
+    ],
+    [
+     2,
+     "냥이",
+     "slang"
+    ],
+    [
+     3,
+     "찌든",
+     "non_literal"
+    ],
+    [
+     4,
+     "찌들었어요",
+     "non_literal"
+    ],
+    [
+     7,
+     "유행을 넘어서",
+     "idiom"
+    ],
+    [
+     11,
+     "자극적",
+     "non_literal"
+    ],
+    [
+     16,
+     "음 뭐라고 해야하죠",
+     "discourse_marker"
+    ]
+   ],
+   "false_positives": [
+    [
+     9,
+     "핀터레스트"
+    ],
+    [
+     10,
+     "엄청"
+    ],
+    [
+     12,
+     "스무디볼"
+    ],
+    [
+     12,
+     "아사이"
+    ],
+    [
+     13,
+     "헬스장"
+    ]
+   ],
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "ko_02": {
+   "misses": [
+    [
+     2,
+     "팍 하는 거",
+     "non_literal"
+    ],
+    [
+     6,
+     "여자어",
+     "slang"
+    ],
+    [
+     11,
+     "갖다 버리고",
+     "idiom"
+    ],
+    [
+     17,
+     "고혈압",
+     "non_literal"
+    ],
+    [
+     18,
+     "너튜브",
+     "wordplay"
+    ]
+   ],
+   "false_positives": [
+    [
+     3,
+     "백허그"
+    ],
+    [
+     5,
+     "약간"
+    ],
+    [
+     5,
+     "약간"
+    ],
+    [
+     7,
+     "약간"
+    ],
+    [
+     16,
+     "챔보"
+    ],
+    [
+     16,
+     "약간"
+    ],
+    [
+     17,
+     "약간"
+    ],
+    [
+     20,
+     "어떻게"
+    ]
+   ],
+   "precision": 0.2,
+   "recall": 0.2857142857142857
+  },
+  "zh_01": {
+   "misses": [
+    [
+     0,
+     "夯爆",
+     "slang"
+    ],
+    [
+     5,
+     "电动",
+     "slang"
+    ],
+    [
+     6,
+     "报了",
+     "slang"
+    ],
+    [
+     7,
+     "也就是",
+     "discourse_marker"
+    ],
+    [
+     18,
+     "开饭",
+     "idiom"
+    ]
+   ],
+   "false_positives": [
+    [
+     3,
+     "这个是"
+    ],
+    [
+     5,
+     "我会"
+    ],
+    [
+     7,
+     "几分钟"
+    ],
+    [
+     8,
+     "我能"
+    ],
+    [
+     17,
+     "我来说"
+    ],
+    [
+     18,
+     "我要"
+    ],
+    [
+     18,
+     "喽"
+    ]
+   ],
+   "precision": 0.2222222222222222,
+   "recall": 0.2857142857142857
+  },
+  "zh_02": {
+   "misses": [
+    [
+     2,
+     "就是",
+     "discourse_marker"
+    ],
+    [
+     3,
+     "摸鱼",
+     "slang"
+    ],
+    [
+     5,
+     "特种兵旅游",
+     "slang"
+    ]
+   ],
+   "false_positives": [
+    [
+     0,
+     "你能不能"
+    ],
+    [
+     6,
+     "慢悠悠"
+    ],
+    [
+     12,
+     "缩写成"
+    ],
+    [
+     17,
+     "你能不能"
+    ],
+    [
+     17,
+     "我一个"
+    ],
+    [
+     18,
+     "那个"
+    ]
+   ],
+   "precision": 0.5714285714285714,
+   "recall": 0.7272727272727273
+  },
+  "_ko_recall_by_type": {
+   "slang": "2/5",
+   "non_literal": "0/5",
+   "idiom": "0/2",
+   "discourse_marker": "0/1",
+   "wordplay": "0/1"
+  },
+  "_zh_recall_by_type": {
+   "slang": "7/12",
+   "non_literal": "2/2",
+   "discourse_marker": "0/2",
+   "idiom": "0/1",
+   "wordplay": "1/1"
+  }
+ },
+ "lexicon+llm": {
+  "ko_01": {
+   "misses": [
+    [
+     0,
+     "추구미",
+     "slang"
+    ],
+    [
+     2,
+     "냥이",
+     "slang"
+    ],
+    [
+     3,
+     "찌든",
+     "non_literal"
+    ],
+    [
+     4,
+     "찌들었어요",
+     "non_literal"
+    ],
+    [
+     7,
+     "유행을 넘어서",
+     "idiom"
+    ],
+    [
+     11,
+     "자극적",
+     "non_literal"
+    ],
+    [
+     16,
+     "음 뭐라고 해야하죠",
+     "discourse_marker"
+    ]
+   ],
+   "false_positives": [],
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "ko_02": {
+   "misses": [
+    [
+     0,
+     "읽씹",
+     "slang"
+    ],
+    [
+     2,
+     "팍 하는 거",
+     "non_literal"
+    ],
+    [
+     6,
+     "여자어",
+     "slang"
+    ],
+    [
+     11,
+     "갖다 버리고",
+     "idiom"
+    ],
+    [
+     17,
+     "고혈압",
+     "non_literal"
+    ],
+    [
+     18,
+     "너튜브",
+     "wordplay"
+    ]
+   ],
+   "false_positives": [
+    [
+     5,
+     "약간"
+    ],
+    [
+     5,
+     "약간"
+    ],
+    [
+     7,
+     "약간"
+    ],
+    [
+     16,
+     "약간"
+    ],
+    [
+     17,
+     "약간"
+    ]
+   ],
+   "precision": 0.16666666666666666,
+   "recall": 0.14285714285714285
+  },
+  "zh_01": {
+   "misses": [
+    [
+     0,
+     "夯爆",
+     "slang"
+    ],
+    [
+     4,
+     "老天",
+     "non_literal"
+    ],
+    [
+     5,
+     "电动",
+     "slang"
+    ],
+    [
+     6,
+     "报了",
+     "slang"
+    ],
+    [
+     7,
+     "也就是",
+     "discourse_marker"
+    ],
+    [
+     9,
+     "蹦出来",
+     "non_literal"
+    ],
+    [
+     18,
+     "开饭",
+     "idiom"
+    ]
+   ],
+   "false_positives": [],
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "zh_02": {
+   "misses": [
+    [
+     1,
+     "出片",
+     "slang"
+    ],
+    [
+     2,
+     "就是",
+     "discourse_marker"
+    ],
+    [
+     3,
+     "摸鱼",
+     "slang"
+    ],
+    [
+     5,
+     "特种兵旅游",
+     "slang"
+    ],
+    [
+     9,
+     "社牛",
+     "slang"
+    ],
+    [
+     10,
+     "社恐",
+     "slang"
+    ],
+    [
+     13,
+     "欧坤",
+     "wordplay"
+    ]
+   ],
+   "false_positives": [],
+   "precision": 1.0,
+   "recall": 0.36363636363636365
+  },
+  "_ko_recall_by_type": {
+   "slang": "1/5",
+   "non_literal": "0/5",
+   "idiom": "0/2",
+   "discourse_marker": "0/1",
+   "wordplay": "0/1"
+  },
+  "_zh_recall_by_type": {
+   "slang": "4/12",
+   "non_literal": "0/2",
+   "discourse_marker": "0/2",
+   "idiom": "0/1",
+   "wordplay": "0/1"
+  }
+ },
+ "lexicon+novelty+llm": {
+  "ko_01": {
+   "misses": [
+    [
+     0,
+     "추구미",
+     "slang"
+    ],
+    [
+     2,
+     "냥이",
+     "slang"
+    ],
+    [
+     3,
+     "찌든",
+     "non_literal"
+    ],
+    [
+     4,
+     "찌들었어요",
+     "non_literal"
+    ],
+    [
+     7,
+     "유행을 넘어서",
+     "idiom"
+    ],
+    [
+     11,
+     "자극적",
+     "non_literal"
+    ],
+    [
+     16,
+     "음 뭐라고 해야하죠",
+     "discourse_marker"
+    ]
+   ],
+   "false_positives": [
+    [
+     9,
+     "핀터레스트"
+    ],
+    [
+     12,
+     "스무디볼"
+    ],
+    [
+     12,
+     "아사이"
+    ],
+    [
+     13,
+     "헬스장"
+    ]
+   ],
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "ko_02": {
+   "misses": [
+    [
+     2,
+     "팍 하는 거",
+     "non_literal"
+    ],
+    [
+     6,
+     "여자어",
+     "slang"
+    ],
+    [
+     11,
+     "갖다 버리고",
+     "idiom"
+    ],
+    [
+     17,
+     "고혈압",
+     "non_literal"
+    ],
+    [
+     18,
+     "너튜브",
+     "wordplay"
+    ]
+   ],
+   "false_positives": [
+    [
+     3,
+     "백허그"
+    ],
+    [
+     5,
+     "약간"
+    ],
+    [
+     5,
+     "약간"
+    ],
+    [
+     7,
+     "약간"
+    ],
+    [
+     16,
+     "챔보"
+    ],
+    [
+     16,
+     "약간"
+    ],
+    [
+     17,
+     "약간"
+    ],
+    [
+     20,
+     "어떻게"
+    ]
+   ],
+   "precision": 0.2,
+   "recall": 0.2857142857142857
+  },
+  "zh_01": {
+   "misses": [
+    [
+     0,
+     "夯爆",
+     "slang"
+    ],
+    [
+     4,
+     "老天",
+     "non_literal"
+    ],
+    [
+     5,
+     "电动",
+     "slang"
+    ],
+    [
+     6,
+     "报了",
+     "slang"
+    ],
+    [
+     7,
+     "也就是",
+     "discourse_marker"
+    ],
+    [
+     18,
+     "开饭",
+     "idiom"
+    ]
+   ],
+   "false_positives": [],
+   "precision": 1.0,
+   "recall": 0.14285714285714285
+  },
+  "zh_02": {
+   "misses": [
+    [
+     2,
+     "就是",
+     "discourse_marker"
+    ],
+    [
+     3,
+     "摸鱼",
+     "slang"
+    ],
+    [
+     5,
+     "特种兵旅游",
+     "slang"
+    ]
+   ],
+   "false_positives": [
+    [
+     6,
+     "慢悠悠"
+    ],
+    [
+     12,
+     "缩写成"
+    ]
+   ],
+   "precision": 0.8,
+   "recall": 0.7272727272727273
+  },
+  "_ko_recall_by_type": {
+   "slang": "2/5",
+   "non_literal": "0/5",
+   "idiom": "0/2",
+   "discourse_marker": "0/1",
+   "wordplay": "0/1"
+  },
+  "_zh_recall_by_type": {
+   "slang": "7/12",
+   "non_literal": "1/2",
+   "discourse_marker": "0/2",
+   "idiom": "0/1",
+   "wordplay": "1/1"
+  }
+ }
+}

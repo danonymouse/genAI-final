@@ -35,7 +35,9 @@ from labels import load_gold, read_clip  # noqa: E402
 CLIPS = ROOT / "data" / "clips"
 GOLD = ROOT / "data" / "gold"
 REPORTS = ROOT / "reports"
-DETECTOR_GRID = ["lexicon", "lexicon+novelty", "lexicon+contrast", "lexicon+contrast+novelty"]
+DETECTOR_GRID = ["lexicon", "lexicon+novelty", "lexicon+contrast", "lexicon+contrast+novelty",
+                 # "llm" reads the model's extra phrases from the cache (notebook 02); without a cache it adds nothing
+                 "lexicon+llm", "lexicon+novelty+llm"]
 
 
 # --------------------------------------------------------------------------- matching
@@ -114,6 +116,12 @@ def gold_for(clip_id: str) -> list[dict]:
     raise SystemExit(f"no labels for {clip_id} in {GOLD}")
 
 
+def default_detector() -> str:
+    from app.config import Settings
+
+    return Settings.from_env().detector
+
+
 def run_pipeline(detector: str, clip_id: str, lines: list[str]):
     os.environ["DETECTOR"] = detector
     from app.config import Settings
@@ -181,11 +189,11 @@ def cmd_sheet(a) -> None:
         w.writerow(SHEET_COLS)
         for cid in split[a.split]:
             lines = read_clip(CLIPS / f"{cid}.txt")
-            resp = run_pipeline(a.detector or os.getenv("DETECTOR", "lexicon"), cid, lines)
+            resp = run_pipeline(a.detector or default_detector(), cid, lines)
             for ln in resp.lines:
                 for s in ln.spans:
-                    if s.status != "explained":
-                        continue  # uncertain spans have no explanation to grade
+                    if s.status == "uncertain":
+                        continue  # no explanation to grade (suggested ones are graded: status column says which)
                     e = s.explanation
                     w.writerow([cid, ln.line_id, ln.text, s.surface, s.status, s.type, e.chip, e.literal, e.function,
                                 e.why_mt_misses, e.register, e.textbook_equivalent, s.explanation_source, "", "", ""])

@@ -13,6 +13,8 @@ Two signals flag a span:
                 surface forms, not stems).
 
 Which signals run is set by DETECTOR ("lexicon", "lexicon+contrast", "lexicon+novelty", ...).
+A fourth signal, "llm", is not computed here: the per-line LLM call also proposes phrases,
+and the pipeline adds those that no other signal caught (status "suggested").
 Contrast and novelty read `data/assets/{lang}_freq.json.gz` (built by scripts/build_assets.py).
 
 `ngram_keys` is the single definition of how an n-gram is keyed. build_assets.py imports
@@ -212,6 +214,8 @@ class Detector:
             parts.append("contrast" + (f"(learner L{self.vocab.max_level})" if self.vocab else ""))
         if self.novel_vocab is not None and "novelty" in self.signals:
             parts.append("novelty")
+        if "llm" in self.signals:  # applied in the pipeline, from the explain call
+            parts.append("llm")
         return "+".join(parts)
 
     def detect(self, line: str) -> list[FlaggedSpan]:

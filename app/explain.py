@@ -9,6 +9,9 @@ One LLM call per line returns:
   * per span `fits_context`: the model may reject the retrieved entries (e.g. 미친 used
     literally), which turns the span `uncertain`: the second gate against hallucination,
     after the similarity threshold.
+  * `extra_phrases`: other phrases in the line a learner would misread, which nothing flagged.
+    Always requested and cached; the pipeline uses them only when DETECTOR includes "llm"
+    (status "suggested": the explanation is the model's own, not grounded in our notes).
 
 Sources, in order (EXPLAIN_MODE=auto):
   live    - the LLM (Qwen on Colab, or any OpenAI-compatible / Ollama server).
@@ -32,7 +35,7 @@ from .schemas import Explanation, FlaggedSpan, Lang, LexiconEntry
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = "v3"  # bump when the prompt changes, so stale cache entries are not reused
+PROMPT_VERSION = "v4"  # bump when the prompt changes, so stale cache entries are not reused
 LANG_NAME = {"ko": "Korean", "zh": "Mandarin Chinese"}
 FIELDS = ("literal", "function", "why_mt_misses", "register", "textbook_equivalent")
 
@@ -43,7 +46,7 @@ You receive one transcript line, the neighbouring lines for context, and a list 
 Return:
 1. literal_translation: a word-for-word English rendering of the line, the way a literal translation tool would produce it. Translate slang and fixed expressions word by word too, even if the result sounds odd; this shows what learners get from a translation app.
 2. natural_translation: fluent, natural English that conveys what the speaker actually meant, using the dictionary entries that fit.
-3. For every span, one item:
+3. For every flagged span, one item:
    - fits_context: does any retrieved entry match how the span is used in THIS line? If none does (for example the words are used literally), set false and leave the other fields empty. Never explain a span from your own knowledge when the entries do not fit.
    - meaning_in_translation: the exact words of YOUR natural_translation that carry this span's meaning, copied character for character.
    - chip: one short line, at most 12 words, in the form "what translation gets wrong -> what it means", e.g. "acronym left untranslated -> catchphrase 'never give up'".
@@ -53,9 +56,14 @@ Return:
    - register: who says this to whom, how casual or crude.
    - textbook_equivalent: what a textbook would write instead, in {lang_name}.
 
+4. extra_phrases: other phrases in this line, not already flagged, that a learner who knows textbook {lang_name} would still misread even after looking each word up in a dictionary: slang, idioms, fillers and discourse markers, shifts in politeness or rudeness, words not meant literally, wordplay. Do NOT list ordinary vocabulary that a dictionary or a translation app gets right, or words that mean exactly what they say. Most lines have none; never more than three. For each:
+   - surface: the phrase copied character for character from the line.
+   - type: one of slang, idiom, discourse_marker, register, non_literal, wordplay.
+   - the same fields as an item above: meaning_in_translation, chip, literal, function, why_mt_misses, register, textbook_equivalent.
+
 Plain English, short sentences, no jargon. Reply with one JSON object and nothing else:
-{{"literal_translation": "...", "natural_translation": "...", "items": [{{"span_index": 0, "fits_context": true, "meaning_in_translation": "...", "chip": "...", "literal": "...", "function": "...", "why_mt_misses": "...", "register": "...", "textbook_equivalent": "..."}}]}}
-If there are no spans, return "items": []."""
+{{"literal_translation": "...", "natural_translation": "...", "items": [{{"span_index": 0, "fits_context": true, "meaning_in_translation": "...", "chip": "...", "literal": "...", "function": "...", "why_mt_misses": "...", "register": "...", "textbook_equivalent": "..."}}], "extra_phrases": [{{"surface": "...", "type": "slang", "meaning_in_translation": "...", "chip": "...", "literal": "...", "function": "...", "why_mt_misses": "...", "register": "...", "textbook_equivalent": "..."}}]}}
+If there are no flagged spans, return "items": []. If there are no other phrases, return "extra_phrases": []."""
 
 
 @dataclass
@@ -73,11 +81,20 @@ class SpanResult:
 
 
 @dataclass
+class Extra:
+    """A phrase the LLM proposed on its own (not flagged by the detector)."""
+    surface: str
+    type: str | None
+    explanation: Explanation
+
+
+@dataclass
 class LineResult:
     spans: list[SpanResult]
     literal_translation: str | None = None
     natural_translation: str | None = None
     translation_source: str | None = None  # live | cache | None
+    extras: list[Extra] = field(default_factory=list)
 
 
 @dataclass
@@ -132,6 +149,7 @@ class Explainer:
                 res.translation_source = "live" if res.natural_translation else None
                 for i, r in enumerate(parse_items(reply, len(jobs))):
                     res.spans[i] = r
+                res.extras = parse_extras(reply, line)
                 self._store(line, res, jobs)
             except Exception as e:  # network, timeout, bad JSON: degrade, don't fail the request
                 msg = f"live explanation failed ({type(e).__name__}); fell back to cache/notes"
@@ -144,6 +162,7 @@ class Explainer:
             res.literal_translation = hit.get("literal_translation")
             res.natural_translation = hit.get("natural_translation")
             res.translation_source = "cache" if res.natural_translation else None
+            res.extras = [_extra_from_cache(d) for d in hit.get("extras", [])]
         for i, job in enumerate(jobs):
             if res.spans[i] is not None:
                 continue
@@ -165,6 +184,8 @@ class Explainer:
             "natural_translation": res.natural_translation,
             "items": {self.span_key(j.span): _to_cache(r, [e.id for e in j.entries])
                       for j, r in zip(jobs, res.spans) if r is not None},
+            "extras": [{"surface": x.surface, "type": x.type, "explanation": x.explanation.model_dump()}
+                       for x in res.extras],
         }
 
     # ------------------------------------------------------------------ #
@@ -191,7 +212,7 @@ class Explainer:
         return self.llm.complete_json(  # type: ignore[union-attr]
             SYSTEM_PROMPT.format(lang_name=LANG_NAME[self.lang]),
             json.dumps(payload, ensure_ascii=False),
-            max_tokens=1500,
+            max_tokens=2500,  # room for extra_phrases
         )
 
 
@@ -223,6 +244,36 @@ def parse_items(reply: dict, n: int) -> list[SpanResult | None]:
             continue  # nothing usable
         out[i] = SpanResult(Explanation(**values), "live")
     return out
+
+
+SPAN_TYPES = {"slang", "idiom", "discourse_marker", "register", "non_literal", "wordplay"}
+MAX_EXTRAS = 3
+
+
+def parse_extras(reply: dict, line: str) -> list[Extra]:
+    """The model's own extra phrases. Kept only if copied exactly from the line."""
+    items = reply.get("extra_phrases") if isinstance(reply, dict) else None
+    if not isinstance(items, list):
+        return []
+    out: list[Extra] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        surface = str(item.get("surface") or "").strip()
+        if not surface or surface not in line or any(x.surface == surface for x in out):
+            continue  # not in the line: the model paraphrased or invented it
+        values = {k: str(item.get(k) or "").strip() for k in (*FIELDS, "chip", "meaning_in_translation")}
+        if not values["function"] and not values["chip"]:
+            continue
+        typ = str(item.get("type") or "").strip().lower()
+        out.append(Extra(surface, typ if typ in SPAN_TYPES else None, Explanation(**values)))
+        if len(out) == MAX_EXTRAS:
+            break
+    return out
+
+
+def _extra_from_cache(d: dict) -> Extra:
+    return Extra(d["surface"], d.get("type"), Explanation(**d["explanation"]))
 
 
 def _clause(s: str, seps: str, n: int) -> str:
