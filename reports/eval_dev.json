@@ -923,16 +923,6 @@
      "slang"
     ],
     [
-     3,
-     "찌든",
-     "non_literal"
-    ],
-    [
-     4,
-     "찌들었어요",
-     "non_literal"
-    ],
-    [
      7,
      "유행을 넘어서",
      "idiom"
@@ -941,16 +931,20 @@
      11,
      "자극적",
      "non_literal"
-    ],
-    [
-     16,
-     "음 뭐라고 해야하죠",
-     "discourse_marker"
     ]
    ],
-   "false_positives": [],
-   "precision": 0.0,
-   "recall": 0.0
+   "false_positives": [
+    [
+     15,
+     "있잖아요"
+    ],
+    [
+     17,
+     "오버"
+    ]
+   ],
+   "precision": 0.6,
+   "recall": 0.42857142857142855
   },
   "ko_02": {
    "misses": [
@@ -1013,16 +1007,6 @@
   "zh_01": {
    "misses": [
     [
-     0,
-     "夯爆",
-     "slang"
-    ],
-    [
-     4,
-     "老天",
-     "non_literal"
-    ],
-    [
      5,
      "电动",
      "slang"
@@ -1038,36 +1022,30 @@
      "discourse_marker"
     ],
     [
-     9,
-     "蹦出来",
-     "non_literal"
-    ],
-    [
      18,
      "开饭",
      "idiom"
     ]
    ],
-   "false_positives": [],
-   "precision": 0.0,
-   "recall": 0.0
+   "false_positives": [
+    [
+     4,
+     "还是比较好的了"
+    ],
+    [
+     18,
+     "喽"
+    ]
+   ],
+   "precision": 0.6,
+   "recall": 0.42857142857142855
   },
   "zh_02": {
    "misses": [
     [
-     1,
-     "出片",
-     "slang"
-    ],
-    [
      2,
      "就是",
      "discourse_marker"
-    ],
-    [
-     3,
-     "摸鱼",
-     "slang"
     ],
     [
      5,
@@ -1090,20 +1068,29 @@
      "wordplay"
     ]
    ],
-   "false_positives": [],
-   "precision": 1.0,
-   "recall": 0.36363636363636365
+   "false_positives": [
+    [
+     17,
+     "网络流行词"
+    ],
+    [
+     18,
+     "知名度"
+    ]
+   ],
+   "precision": 0.75,
+   "recall": 0.5454545454545454
   },
   "_ko_recall_by_type": {
    "slang": "1/5",
-   "non_literal": "0/5",
+   "non_literal": "2/5",
    "idiom": "0/2",
-   "discourse_marker": "0/1",
+   "discourse_marker": "1/1",
    "wordplay": "0/1"
   },
   "_zh_recall_by_type": {
-   "slang": "4/12",
-   "non_literal": "0/2",
+   "slang": "7/12",
+   "non_literal": "2/2",
    "discourse_marker": "0/2",
    "idiom": "0/1",
    "wordplay": "0/1"
@@ -1123,16 +1110,6 @@
      "slang"
     ],
     [
-     3,
-     "찌든",
-     "non_literal"
-    ],
-    [
-     4,
-     "찌들었어요",
-     "non_literal"
-    ],
-    [
      7,
      "유행을 넘어서",
      "idiom"
@@ -1141,11 +1118,6 @@
      11,
      "자극적",
      "non_literal"
-    ],
-    [
-     16,
-     "음 뭐라고 해야하죠",
-     "discourse_marker"
     ]
    ],
    "false_positives": [
@@ -1164,10 +1136,18 @@
     [
      13,
      "헬스장"
+    ],
+    [
+     15,
+     "있잖아요"
+    ],
+    [
+     17,
+     "오버"
     ]
    ],
-   "precision": 0.0,
-   "recall": 0.0
+   "precision": 0.3333333333333333,
+   "recall": 0.42857142857142855
   },
   "ko_02": {
    "misses": [
@@ -1237,16 +1217,6 @@
   "zh_01": {
    "misses": [
     [
-     0,
-     "夯爆",
-     "slang"
-    ],
-    [
-     4,
-     "老天",
-     "non_literal"
-    ],
-    [
      5,
      "电动",
      "slang"
@@ -1267,9 +1237,18 @@
      "idiom"
     ]
    ],
-   "false_positives": [],
-   "precision": 1.0,
-   "recall": 0.14285714285714285
+   "false_positives": [
+    [
+     4,
+     "还是比较好的了"
+    ],
+    [
+     18,
+     "喽"
+    ]
+   ],
+   "precision": 0.6,
+   "recall": 0.42857142857142855
   },
   "zh_02": {
    "misses": [
@@ -1277,11 +1256,6 @@
      2,
      "就是",
      "discourse_marker"
-    ],
-    [
-     3,
-     "摸鱼",
-     "slang"
     ],
     [
      5,
@@ -1297,21 +1271,29 @@
     [
      12,
      "缩写成"
+    ],
+    [
+     17,
+     "网络流行词"
+    ],
+    [
+     18,
+     "知名度"
     ]
    ],
-   "precision": 0.8,
-   "recall": 0.7272727272727273
+   "precision": 0.6923076923076923,
+   "recall": 0.8181818181818182
   },
   "_ko_recall_by_type": {
    "slang": "2/5",
-   "non_literal": "0/5",
+   "non_literal": "2/5",
    "idiom": "0/2",
-   "discourse_marker": "0/1",
+   "discourse_marker": "1/1",
    "wordplay": "0/1"
   },
   "_zh_recall_by_type": {
-   "slang": "7/12",
-   "non_literal": "1/2",
+   "slang": "9/12",
+   "non_literal": "2/2",
    "discourse_marker": "0/2",
    "idiom": "0/1",
    "wordplay": "1/1"
