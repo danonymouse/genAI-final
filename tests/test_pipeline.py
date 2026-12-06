@@ -207,6 +207,65 @@ def test_offline_lines_have_no_translation_but_cards_have_chips(settings, monkey
     assert all(sp.explanation.chip and "→" in sp.explanation.chip for sp in ln.spans)
 
 
+class SameVectorEmbedder:
+    """Every text gets the same vector, so any span matches every entry by meaning alone (cosine 1)."""
+    dim = 384
+    name = "same-vector-test"
+
+    def encode(self, texts):
+        import numpy as np
+        out = np.zeros((len(texts), self.dim), dtype=np.float32)
+        out[:, 0] = 1.0
+        return out
+
+
+def _meaning_only_pipeline(settings, tmp_path):
+    import dataclasses
+    import shutil
+    s = dataclasses.replace(settings, data_dir=tmp_path, detector="lexicon+novelty")
+    for d in ("lexicon", "wordlists"):
+        shutil.copytree(settings.data_dir / d, tmp_path / d)
+    return Pipeline(s, embedder=SameVectorEmbedder())  # tmp_path has no cache: offline
+
+
+def test_offline_meaning_only_match_is_uncertain(settings, tmp_path):
+    """L25: with no model output, an entry matched by meaning alone is not shown.
+
+    엽떡 (a tteokbokki brand) passes the similarity threshold for every entry here, as it passed
+    for 갑분싸 with MiniLM. Without fits_context to reject it, the card would be confidently wrong.
+    """
+    p = _meaning_only_pipeline(settings, tmp_path)
+    span = next(x for x in p.analyze("ko", ["엽떡 조져"]).lines[0].spans if x.surface == "엽떡")
+    assert span.matches and span.matches[0].similarity >= settings.retrieval_threshold
+    assert span.status == "uncertain" and span.explanation is None
+    assert span.explanation_source == "lexicon" and "by meaning" in span.uncertain_reason
+
+
+def test_offline_spelling_match_is_still_explained(settings, tmp_path):
+    p = _meaning_only_pipeline(settings, tmp_path)
+    ln = p.analyze("ko", ["아니 진짜 여기 분위기 대박이야."]).lines[0]
+    assert [(x.surface, x.status) for x in ln.spans] == [("아니 진짜", "explained"), ("대박이야", "explained")]
+
+
+def test_cached_line_without_a_note_for_the_span_follows_the_same_rule(settings, tmp_path, monkeypatch):
+    """The scoring-clip case (헬스장, 의중): the line's translation is cached but this span is not."""
+    p = _meaning_only_pipeline(settings, tmp_path)
+    ex = p.langs["ko"].explainer
+    monkeypatch.setattr(ex, "cache", {ex.line_key("ko", "엽떡 조져"): {
+        "literal_translation": "Yeop-tteok wreck", "natural_translation": "Let's devour some Yeopddeok!", "items": {}}})
+    ln = p.analyze("ko", ["엽떡 조져"]).lines[0]
+    span = next(x for x in ln.spans if x.surface == "엽떡")
+    assert ln.translation_source == "cache" and span.status == "uncertain" and span.explanation is None
+
+
+def test_card_line_uses_the_gloss(ko_lex):
+    """L26: a hand-written gloss reads as a translation; without one the first clause of meaning is used."""
+    from app.explain import lexicon_chip
+    e = next(x for x in ko_lex if x.headword == "인정")
+    assert lexicon_chip(e).endswith('→ "Agreed", "facts"')
+    assert lexicon_chip(e.model_copy(update={"gloss": ""})).endswith("→ Said alone")
+
+
 def test_every_line_is_translated_even_without_spans(settings, monkeypatch):
     p = Pipeline(settings)
     fake = FakeLLM({"literal_translation": "Hello everyone", "natural_translation": "Hi everyone!", "items": []})

@@ -20,7 +20,9 @@ Sources, in order (EXPLAIN_MODE=auto):
             range, so a later change of detector setting or lexicon edits only drops the
             spans that changed, never the line's translation.
   lexicon - no LLM output for this line: no translation, and each span's card is built from
-            its best lexicon entry (decision: option A, Nov 24).
+            its best lexicon entry (decision: option A, Nov 24). With no model to run the
+            fits_context check, only an entry spelled like the span is used; a match by meaning
+            alone leaves the span uncertain (decision L25).
 """
 from __future__ import annotations
 
@@ -77,7 +79,8 @@ class SpanJob:
 class SpanResult:
     explanation: Explanation | None
     source: str | None  # live | cache | lexicon
-    rejected: bool = False  # the LLM said no entry fits this context
+    rejected: bool = False  # the LLM said no entry fits this context, or no entry can be trusted offline
+    reason: str | None = None  # why it was rejected, when it was not the LLM's fits_context
 
 
 @dataclass
@@ -170,7 +173,7 @@ class Explainer:
             if item is not None:
                 res.spans[i] = _from_cache(item)
             else:
-                res.spans[i] = SpanResult(_from_entry(job.entries[0]), "lexicon")
+                res.spans[i] = _offline_result(job)
         return res
 
     def _store(self, line: str, res: LineResult, jobs: list[SpanJob]) -> None:
@@ -285,14 +288,46 @@ def _clause(s: str, seps: str, n: int) -> str:
 
 
 def lexicon_chip(e: LexiconEntry) -> str:
-    """A short card line from the entry alone (no LLM): literally X -> actually Y."""
-    meaning = _clause(e.meaning, r"[.;]\s|[.;]$|:\s|\s\(", 200)
-    if len(meaning) > 60:  # only cut at a comma when the first sentence is long
-        meaning = _clause(meaning, r",\s", 60)
+    """A short card line from the entry alone (no LLM): literally X -> actually Y.
+
+    Y is the entry's `gloss` when it has one (L26); otherwise the first clause of `meaning`,
+    which for some entries is a description ("Has two uses") rather than a meaning.
+    """
+    if e.gloss.strip():
+        meaning = e.gloss.strip()
+    else:
+        meaning = _clause(e.meaning, r"[.;]\s|[.;]$|:\s|\s\(", 200)
+        if len(meaning) > 60:  # only cut at a comma when the first sentence is long
+            meaning = _clause(meaning, r",\s", 60)
     if e.literal.strip().startswith("("):  # acronyms, sounds: no useful literal reading
         return f"→ {meaning}"
     literal = _clause(e.literal, r";\s|\s\(", 32).rstrip(" +")
     return f'literally "{literal}" → {meaning}'
+
+
+# With no model output, an entry is used only if its spelling overlaps the span this much
+# (Dice on character bigrams, best over the entry's forms: a listed form scores 1.0,
+# 대박이야 vs 대박 0.5, 엽떡 vs 갑분싸 0.0). See L25.
+OFFLINE_MIN_SPELLING = 0.5
+OFFLINE_MEANING_ONLY = ("Our lexicon only matches this by meaning, and with no AI model to check "
+                        "that the match fits, no explanation is shown.")
+
+
+def _offline_result(job: SpanJob) -> SpanResult:
+    """The card for a span that has no model output: the first entry spelled like it, or none.
+
+    The retriever also ranks entries by embedding similarity, and short words a learner has
+    never seen sit close to unrelated slang in MiniLM space: on the scoring clips 헬스장 (gym)
+    and 의중 (intention) came back as 갑분싸 and 먹방, and brand names like 엽떡 do the same.
+    Live and cached output reject such matches with fits_context; here nothing would, so a
+    match by meaning alone becomes uncertain instead of a confident wrong card.
+    """
+    from .retrieval import dice
+
+    for e in job.entries:
+        if max(dice(job.span.surface, f) for f in e.forms()) >= OFFLINE_MIN_SPELLING:
+            return SpanResult(_from_entry(e), "lexicon")
+    return SpanResult(None, "lexicon", rejected=True, reason=OFFLINE_MEANING_ONLY)
 
 
 def _from_entry(e: LexiconEntry) -> Explanation:

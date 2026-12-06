@@ -37,6 +37,7 @@ WRAP = Alignment(wrap_text=True, vertical="top")
 LEX_COLS = [  # (header, entry field, width)
     ("id", "id", 9), ("headword", "headword", 16), ("other forms (separate with | )", "variants", 22),
     ("type", "type", 15), ("literal meaning", "literal", 24), ("what it really means", "meaning", 42),
+    ("card line (short meaning)", "gloss", 24),
     ("who says it / how casual", "register", 26), ("textbook equivalent", "textbook_equivalent", 18),
     ("why translation gets it wrong", "mt_pitfall", 32), ("example sentence", "example", 30),
     ("only at sentence start? (yes/no)", "position", 12), ("source", "source", 14),

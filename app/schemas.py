@@ -47,6 +47,9 @@ class LexiconEntry(BaseModel):
     register: str  # who says it to whom
     textbook_equivalent: str  # what a textbook would say instead
     mt_pitfall: str  # why machine translation gets it wrong
+    # Short meaning for the card line, written to read as a translation ("Agreed", "facts").
+    # Empty = the first clause of `meaning` (decision L26).
+    gloss: str = ""
     position: Literal["any", "initial"] = "any"  # "initial" = only at the start of a sentence
     example: str = ""
     notes: str = ""
