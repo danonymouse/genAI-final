@@ -87,7 +87,7 @@
   .detail { margin-top: 10px; padding: 12px 14px; background: #f8f9fa; border-radius: 10px; font-size: 14px; display: none; }
   .detail.show { display: block; }
   .detail p { margin: 4px 0; display: grid; grid-template-columns: 170px 1fr; gap: 8px; }
-  .detail p.why { display: block; }
+  .detail p.why, .detail p.plain { display: block; }
   .detail .k { color: var(--muted); }
   .detail .why { color: #4b4499; }
   .empty { margin: 16px 0 12px; padding: 16px 20px; background: var(--card); border: 1px dashed var(--line); border-radius: 16px; color: var(--ink-2); font-size: 14px; }
@@ -145,7 +145,7 @@ function chipText(s) {
 }
 
 function detailHtml(s) {
-  if (s.status === "uncertain") return `<p>${esc(s.uncertain_reason)}</p>`;
+  if (s.status === "uncertain") return `<p class="plain">${esc(s.uncertain_reason)}</p>`;
   const e = s.explanation || {};
   // What a learner needs: what it means here, why an app gets it wrong, and whether they can use it.
   // Type and the literal reading stay out: the chip already shows the literal reading.
