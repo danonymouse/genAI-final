@@ -309,7 +309,7 @@ def lexicon_chip(e: LexiconEntry) -> str:
 # (Dice on character bigrams, best over the entry's forms: a listed form scores 1.0,
 # 대박이야 vs 대박 0.5, 엽떡 vs 갑분싸 0.0). See L25.
 OFFLINE_MIN_SPELLING = 0.5
-OFFLINE_MEANING_ONLY = ("Our phrase notes only match this by meaning, and with no AI model to check "
+OFFLINE_MEANING_ONLY = ("Our lexicon only matches this by meaning, and with no AI model to check "
                         "that the match fits, no explanation is shown.")
 
 
