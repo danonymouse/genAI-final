@@ -47,8 +47,8 @@
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; }
   .key { display: inline-flex; align-items: center; gap: 6px; }
   .sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
-  .sw.ex { background: var(--teal); border-bottom: 2px solid var(--teal-b); }
-  .sw.sg { background: var(--violet); outline: 1.5px dashed var(--violet-b); outline-offset: -1px; }
+  .sw.ex { background: #e9ecef; border-bottom: 2px solid var(--ink-2); }
+  .sw.sg { background: #e9ecef; outline: 1.5px dashed var(--ink-2); outline-offset: -1px; }
   .sw.un { border-bottom: 2px dashed var(--un-b); }
   .filter { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
@@ -86,13 +86,14 @@
   .chip[aria-expanded="true"] { border-color: var(--ink-2); box-shadow: 0 0 0 1px var(--ink-2); }
   .detail { margin-top: 10px; padding: 12px 14px; background: #f8f9fa; border-radius: 10px; font-size: 14px; display: none; }
   .detail.show { display: block; }
-  .detail p { margin: 4px 0; }
-  .detail .k { color: var(--muted); display: inline-block; min-width: 128px; }
+  .detail p { margin: 4px 0; display: grid; grid-template-columns: 170px 1fr; gap: 8px; }
+  .detail p.why { display: block; }
+  .detail .k { color: var(--muted); }
   .detail .why { color: #4b4499; }
   .empty { margin: 16px 0 12px; padding: 16px 20px; background: var(--card); border: 1px dashed var(--line); border-radius: 16px; color: var(--ink-2); font-size: 14px; }
   footer { margin-top: 36px; color: var(--muted); font-size: 12px; }
   footer a { color: inherit; }
-  @media (max-width: 560px) { main { padding-top: 24px; } .orig { font-size: 17px; } .chip { flex-wrap: wrap; } .filter { margin-left: 0; } }
+  @media (max-width: 560px) { .detail p { grid-template-columns: 1fr; gap: 0; } main { padding-top: 24px; } .orig { font-size: 17px; } .chip { flex-wrap: wrap; } .filter { margin-left: 0; } }
 </style>
 </head>
 <body>
