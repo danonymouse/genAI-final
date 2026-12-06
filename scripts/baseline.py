@@ -18,6 +18,8 @@ import argparse
 import csv
 import json
 import os
+
+os.environ["CORRECTIONS"] = "off"  # the numbers measure the AI before native-speaker correction (L28)
 import sys
 from pathlib import Path
 

@@ -28,6 +28,7 @@ class Settings:
     learner_level: dict  # {"ko": 3, "zh": 4}: contrast candidates known at this level are dropped
     retriever: str  # "auto" (hybrid if the embedding model is present, else keyword), "hybrid", "keyword"
     semantic_floor: dict  # per language: cosine mapped to similarity 0 in the hybrid retriever
+    corrections: bool = True  # show native-speaker corrections (L28); the scoring scripts turn this off
 
     @property
     def lexicon_dir(self) -> Path:
@@ -40,6 +41,10 @@ class Settings:
     @property
     def cache_dir(self) -> Path:
         return self.data_dir / "cache"
+
+    @property
+    def corrections_file(self) -> Path:
+        return self.data_dir / "corrections" / "corrections.csv"
 
     @property
     def wordlists_dir(self) -> Path:
@@ -73,4 +78,5 @@ class Settings:
             retriever=os.getenv("RETRIEVER", "keyword").lower(),
             semantic_floor={"ko": float(os.getenv("SEMANTIC_FLOOR_KO", "0.75")),
                             "zh": float(os.getenv("SEMANTIC_FLOOR_ZH", "0.5"))},
+            corrections=os.getenv("CORRECTIONS", "on").lower() not in ("off", "0", "false", "no"),
         )

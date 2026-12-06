@@ -94,7 +94,7 @@ class AnalyzedSpan(FlaggedSpan):
     status: Literal["explained", "uncertain", "suggested"]
     matches: list[RetrievalMatch] = Field(default_factory=list)
     explanation: Optional[Explanation] = None
-    explanation_source: Optional[Literal["live", "cache", "lexicon"]] = None
+    explanation_source: Optional[Literal["live", "cache", "lexicon", "corrected"]] = None
     uncertain_reason: Optional[str] = None
     # Character range of `explanation.meaning_in_translation` inside the line's natural
     # translation, so the page can colour-link the phrase across both. None if not found.
@@ -109,7 +109,10 @@ class AnalyzedLine(BaseModel):
     # Written by the LLM (live or cached); None when no model output exists for this line.
     literal_translation: Optional[str] = None  # word for word, what a translation app tends to give
     natural_translation: Optional[str] = None  # what the speaker actually meant
-    translation_source: Optional[Literal["live", "cache"]] = None
+    translation_source: Optional[Literal["live", "cache", "corrected"]] = None
+    # When a native speaker corrected this line (L28): the AI's original answer and why it was wrong.
+    ai_translation: Optional[str] = None
+    correction_note: Optional[str] = None
 
 
 # --------------------------------------------------------------------------- #
@@ -148,6 +151,7 @@ class Meta(BaseModel):
     n_flagged: int
     n_uncertain: int
     n_suggested: int = 0
+    n_corrected: int = 0  # lines whose translation a native speaker corrected
     warnings: list[str] = Field(default_factory=list)
 
 

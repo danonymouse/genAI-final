@@ -570,3 +570,57 @@ def test_llm_extras_ignored_without_the_signal_but_cached(settings, monkeypatch)
     ln = p2.analyze("ko", ["헐, 이 케이크 좀 보세요."]).lines[0]
     assert [s.status for s in ln.spans] == ["explained", "suggested"]
     assert ln.spans[1].explanation_source == "cache"
+
+
+# --------------------------------------------------------------------------- corrections (L28)
+def _with_corrections(settings, tmp_path, rows):
+    import csv
+    import dataclasses
+    import shutil
+
+    shutil.copytree(settings.data_dir, tmp_path / "data", ignore=shutil.ignore_patterns("corrections", "assets"))
+    (tmp_path / "data" / "corrections").mkdir()
+    with open(tmp_path / "data" / "corrections" / "corrections.csv", "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["lang", "text", "phrase", "correction", "note", "clip", "line"])
+        w.writerows(rows)
+    return dataclasses.replace(settings, data_dir=tmp_path / "data", corrections=True)
+
+
+def test_correction_replaces_translation_and_keeps_the_ai_original(settings, tmp_path, monkeypatch):
+    line = "아니 진짜 여기 분위기 대박이야."
+    s = _with_corrections(settings, tmp_path, [
+        ["ko", "아니  진짜 여기 분위기 대박이야. ", "", "Honestly, this place has an amazing vibe.", "native fix", "", ""],
+        ["ko", line, "대박이야", "jackpot → amazing (corrected)", "checked by Yunji", "", ""],
+    ])
+    p = Pipeline(s)
+    monkeypatch.setattr(p.langs["ko"].explainer, "llm", FakeLLM(EXTRA_REPLY | {"extra_phrases": []}))
+    monkeypatch.setattr(p.langs["ko"].explainer, "cache", {})
+    monkeypatch.setattr(p.langs["ko"].explainer, "save_cache", lambda: None)
+    r = p.analyze("ko", [line])
+    ln = r.lines[0]
+    assert ln.translation_source == "corrected" and ln.natural_translation.startswith("Honestly, this place")
+    assert ln.ai_translation == "Wow, take a look at this cake." and ln.correction_note == "native fix"
+    assert r.meta.n_corrected == 1
+    fixed = [x for x in ln.spans if x.explanation_source == "corrected"]
+    assert [x.surface for x in fixed] == ["대박이야"] and fixed[0].explanation.chip.startswith("jackpot")
+
+
+def test_corrections_off_shows_the_ai_answer(settings, tmp_path):
+    import dataclasses
+
+    s = _with_corrections(settings, tmp_path, [["ko", "헐 대박", "", "Whoa, amazing.", "", "", ""]])
+    on = Pipeline(s).analyze("ko", ["헐 대박"]).lines[0]
+    off = Pipeline(dataclasses.replace(s, corrections=False)).analyze("ko", ["헐 대박"]).lines[0]
+    assert on.natural_translation == "Whoa, amazing." and on.ai_translation is None  # no AI output offline
+    assert off.translation_source is None and off.natural_translation is None
+
+
+def test_shipped_corrections_match_real_clip_lines(settings):
+    from app.corrections import Corrections, norm
+
+    c = Corrections(settings.corrections_file)
+    assert len(c) >= 20
+    clip_lines = {(p.name[:2], norm(t)) for p in settings.data_dir.glob("clips/*.txt")
+                  for t in p.read_text(encoding="utf-8").splitlines()}
+    assert set(c.by_line) <= clip_lines  # every correction points at a line that was actually spoken

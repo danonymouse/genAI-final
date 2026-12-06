@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .config import Settings
+from .corrections import Corrections
 from .detector import ContrastTable, Detector
 from .explain import Explainer, SpanJob
 from .llm import OpenAICompatClient
@@ -33,6 +34,7 @@ class Pipeline:
         llm = (OpenAICompatClient(s.llm_base_url, s.llm_model, s.llm_api_key, s.llm_timeout, s.llm_api)
                if s.live_enabled and s.llm_base_url else None)
         self.warnings: list[str] = []
+        self.corrections = Corrections(s.corrections_file if s.corrections else None)
         embedder = self._embedder(s) if embedder is None else embedder
         for lang in LANGS:
             lex = load_lexicon(s.lexicon_dir / f"{lang}.jsonl")
@@ -141,11 +143,15 @@ class Pipeline:
                     spans.append(a)
                 spans.sort(key=lambda s: s.start)
 
-            out_lines.append(AnalyzedLine(
+            out = AnalyzedLine(
                 line_id=idx, text=line, spans=spans,
                 literal_translation=lr.literal_translation, natural_translation=lr.natural_translation,
                 translation_source=lr.translation_source,  # type: ignore[arg-type]
-            ))
+            )
+            fix = self.corrections.get(lang, line)
+            if fix:
+                _apply_correction(out, fix)
+            out_lines.append(out)
 
         all_spans = [s for ln in out_lines for s in ln.spans]
         mode = "live" if "live" in sources else "cache" if "cache" in sources else "offline"
@@ -161,9 +167,27 @@ class Pipeline:
                 n_flagged=len(all_spans),
                 n_uncertain=sum(s.status == "uncertain" for s in all_spans),
                 n_suggested=sum(s.status == "suggested" for s in all_spans),
+                n_corrected=sum(ln.translation_source == "corrected" for ln in out_lines),
                 warnings=list(c.explainer.warnings) + self.warnings,
             ),
         )
+
+
+def _apply_correction(out: AnalyzedLine, fix) -> None:
+    """Show a native speaker's correction instead of the AI's answer, keeping the original (L28)."""
+    if fix.translation:
+        out.ai_translation = out.natural_translation
+        out.natural_translation = fix.translation
+        out.translation_source = "corrected"
+        out.correction_note = fix.note or None
+        for s in out.spans:  # re-link each phrase to the words of the corrected sentence, if present
+            meaning = s.explanation.meaning_in_translation if s.explanation else ""
+            s.translation_start, s.translation_end = locate(out.natural_translation, meaning)
+    for s in out.spans:
+        if s.surface in fix.phrases and s.explanation is not None:
+            chip, note = fix.phrases[s.surface]
+            s.explanation = s.explanation.model_copy(update={"chip": chip, "function": note or s.explanation.function})
+            s.explanation_source = "corrected"
 
 
 def _free_position(line: str, surface: str, taken: list[AnalyzedSpan]) -> int | None:

@@ -83,6 +83,9 @@
   .tag { font-size: 11px; font-weight: 600; border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
   .tag.sg { background: var(--violet); color: #4b4499; }
   .tag.un { background: #eef1f4; color: #4f5b6d; }
+  .tag.fix { background: #e3f1e6; color: #2f6b3d; }
+  .aiorig { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+  .aiorig s { opacity: .8; }
   .chip[aria-expanded="true"] { border-color: var(--ink-2); box-shadow: 0 0 0 1px var(--ink-2); }
   .detail { margin-top: 10px; padding: 12px 14px; background: #f8f9fa; border-radius: 10px; font-size: 14px; display: none; }
   .detail.show { display: block; }
@@ -172,12 +175,17 @@ function renderLine(line, model) {
     }
     const mean = paint(line.natural_translation, spans.map((s, i) =>
       ({ start: s.translation_start, end: s.translation_end, cls: cls[i], i })));
-    html += `<div class="lab">What they meant</div><div class="mean">${mean}</div>`;
+    const fixed = line.translation_source === "corrected";
+    html += `<div class="lab">What they meant${fixed ? `<span class="tag fix">Corrected by a native speaker</span>` : ""}</div><div class="mean">${mean}</div>`;
+    if (fixed && line.ai_translation) {
+      html += `<div class="aiorig">AI said: <s>${esc(line.ai_translation)}</s>${line.correction_note ? ` · ${esc(line.correction_note)}` : ""}</div>`;
+    }
   }
 
   if (spans.length) {
     html += `<div class="chips">` + spans.map((s, i) => {
-      const tag = s.status === "suggested" ? `<span class="tag sg">AI-suggested</span>`
+      const tag = s.explanation_source === "corrected" ? `<span class="tag fix">Corrected</span>`
+                : s.status === "suggested" ? `<span class="tag sg">AI-suggested</span>`
                 : s.status === "uncertain" ? `<span class="tag un">Uncertain</span>` : "";
       const dot = s.status === "uncertain" ? "" : `<span class="dot d${cls[i].match(/c(\d)/)[1]}"></span>`;
       const st = s.status === "suggested" ? "sg" : s.status === "uncertain" ? "un" : "";
@@ -237,8 +245,9 @@ function summaryHtml(m, nLines, anyTranslation) {
     (m.n_suggested ? `<span class="key"><span class="sw sg"></span>AI-suggested: not in our lexicon, check with care</span>` : "") +
     (m.n_uncertain ? `<span class="key"><span class="sw un"></span>Uncertain: flagged, not explained</span>` : "") + `</span>`;
   const quiet = nLines > 1 ? `<label class="filter"><input type="checkbox" id="onlyflag"> Only lines with hard phrases</label>` : "";
+  const fixedNote = m.n_corrected ? `<span><span class="sw" style="background:#e3f1e6"></span>${m.n_corrected} line${m.n_corrected === 1 ? "" : "s"} corrected by a native speaker</span>` : "";
   const warn = m.warnings.length ? `<span>${esc(m.warnings.join(" · "))}</span>` : "";
-  return `<div class="summary">${count}${src}${legend}${quiet}${warn}</div>`;
+  return `<div class="summary">${count}${src}${legend}${fixedNote}${quiet}${warn}</div>`;
 }
 
 function emptyHtml(anyTranslation) {
