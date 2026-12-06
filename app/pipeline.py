@@ -12,7 +12,7 @@ from .vocab import GeneralFreq, LearnerVocab
 from .retrieval import HybridRetriever, KeywordRetriever, Retriever
 from .schemas import AnalyzedLine, AnalyzedSpan, AnalyzeResponse, Lang, LexiconEntry, Meta
 
-LLM_SUGGESTED = "Suggested by the AI model itself: not in our checked phrase notes, so treat the explanation with care."
+LLM_SUGGESTED = "Suggested by the AI model itself: not in our checked lexicon, so treat the explanation with care."
 
 LANGS: tuple[Lang, ...] = ("ko", "zh")
 CONTEXT_WINDOW = 2  # lines before and after sent as context
@@ -95,7 +95,7 @@ class Pipeline:
                     best = matches[0].similarity if matches else 0.0
                     analyzed[i] = AnalyzedSpan(
                         **span.model_dump(), status="uncertain", matches=matches,
-                        uncertain_reason=f"Nothing in our phrase notes matched closely enough "
+                        uncertain_reason=f"Nothing in our lexicon matched closely enough "
                                          f"(best similarity {best:.2f} < {thr:.2f}), "
                                          f"so no explanation was generated.",
                     )
