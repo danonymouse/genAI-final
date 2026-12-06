@@ -4,7 +4,7 @@ APANS5560 Applied Generative AI, final project. David Lai, Yunji Park.
 
 A learner watching a Korean vlog hears **아니 진짜** and reads "No, really" in the subtitles. The translation is accurate and still misleading: the speaker isn't disagreeing, they're opening with emphasis, closer to "honestly". This service reads a Korean or Mandarin transcript and shows, line by line, **what a word-for-word translation gives, what the speaker actually meant, and where the two part ways**. Each hard phrase is highlighted in the original and in the meaning with the same colour, with a one-line note on what translation gets wrong.
 
-Translations and notes are written by an open LLM (Qwen3.5-9B) grounded in retrieved phrase-list entries (RAG). Phrases the model finds on its own are shown as **AI-suggested**. When nothing in the phrase list fits, the phrase is marked **not sure** rather than guessed.
+Translations and notes are written by an open LLM (Qwen3.5-9B) grounded in retrieved phrase-list entries (RAG). Phrases the model finds on its own are shown as **AI-suggested**. When nothing in the phrase list fits, the phrase is marked **uncertain** rather than guessed.
 
 ## Run it (Docker)
 
@@ -79,7 +79,7 @@ Each span in the response looks like this:
 | 2 Flag | `app/detector.py` | Detection signals, chosen by `DETECTOR`. **lexicon**: the span matches a phrase-list form. **novelty**: the word is in no learner word list and is rare in general text (catches new slang). **contrast** (off): common in subtitles, rare in Wikipedia. **llm**: phrases the model flags in stage 4 |
 | 3 Retrieve | `app/retrieval.py`, `app/embed.py` | Finds the closest phrase-list entries: FAISS over multilingual MiniLM embeddings (ONNX, no PyTorch), combined with spelling overlap. Below `RETRIEVAL_THRESHOLD` the span is **uncertain**: it is translated, but not explained |
 | 4 Translate + explain | `app/explain.py`, `app/llm.py` | One LLM call per line (Qwen3.5-9B via Ollama, or any OpenAI-compatible server). The model gets the line, its neighbours, the flagged spans and their retrieved entries. It returns structured JSON: a word-for-word translation, a natural translation, and per span a chip, the words of the translation that carry it (for colour-linking) and the full explanation. It can reject an entry that doesn't fit the context (the span becomes uncertain). It also lists up to 3 other phrases a learner would misread (`suggested`) |
-| 5 Show | `app/static/index.html` | Colour-linked highlights, the struck-through word-for-word line, "what they meant", and expandable chips |
+| 5 Show | `app/static/index.html` | Colour-linked highlights, the word-for-word line, "what they meant", and expandable chips; a legend explains the styles (dashed box = AI-suggested, dashed underline = uncertain) |
 
 Explanation sources, in order (`EXPLAIN_MODE=auto`):
 
