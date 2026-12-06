@@ -77,7 +77,7 @@ Each span in the response looks like this:
 |---|---|---|
 | 1 Split | `app/detector.py` | Segments the line (kiwipiepy for Korean, jieba for Mandarin) into candidate n-grams with character offsets |
 | 2 Flag | `app/detector.py` | Detection signals, chosen by `DETECTOR`. **lexicon**: the span matches a phrase-list form. **novelty**: the word is in no learner word list and is rare in general text (catches new slang). **contrast** (off): common in subtitles, rare in Wikipedia. **llm**: phrases the model flags in stage 4 |
-| 3 Retrieve | `app/retrieval.py`, `app/embed.py` | Finds the closest phrase-list entries: FAISS over multilingual MiniLM embeddings (ONNX, no PyTorch), combined with spelling overlap. Below `RETRIEVAL_THRESHOLD` the span is **uncertain**: it is translated, but not explained |
+| 3 Retrieve | `app/retrieval.py`, `app/embed.py` | Finds the closest phrase-list entries by spelling overlap (default). A meaning-based search (FAISS over multilingual MiniLM, ONNX) is built and tested but off by default, because it matched unrelated short Korean words (의중 → 먹방); turn it on with RETRIEVER=hybrid Below `RETRIEVAL_THRESHOLD` the span is **uncertain**: it is translated, but not explained |
 | 4 Translate + explain | `app/explain.py`, `app/llm.py` | One LLM call per line (Qwen3.5-9B via Ollama, or any OpenAI-compatible server). The model gets the line, its neighbours, the flagged spans and their retrieved entries. It returns structured JSON: a word-for-word translation, a natural translation, and per span a chip, the words of the translation that carry it (for colour-linking) and the full explanation. It can reject an entry that doesn't fit the context (the span becomes uncertain). It also lists up to 3 other phrases a learner would misread (`suggested`) |
 | 5 Show | `app/static/index.html` | Colour-linked highlights, the word-for-word line, "what they meant", and expandable chips; a legend explains the styles (dashed box = AI-suggested, dashed underline = uncertain) |
 
@@ -144,7 +144,7 @@ A prediction matches a gold span on the same line if their character ranges over
 | `EXPLAIN_MODE` | `auto` | `auto`, `live`, `cache`, `offline` |
 | `DETECTOR` | `lexicon+novelty+llm` | Signals joined by `+`: `lexicon`, `contrast`, `novelty`, `llm`. Chosen on the tuning clips (`docs/decision_log.md`, L23) |
 | `RETRIEVAL_THRESHOLD` | `0.6` | Below this similarity a span is uncertain |
-| `RETRIEVER` | `auto` | `hybrid` (FAISS + spelling) when the embedding model is present, else `keyword` |
+| `RETRIEVER` | `keyword` | `keyword` (spelling overlap; the evaluated setting) or `hybrid` (FAISS + spelling; over-matches short Korean words, see L25) |
 | `SEMANTIC_FLOOR_KO` / `SEMANTIC_FLOOR_ZH` | `0.75` / `0.5` | Cosine similarity mapped to 0 in the hybrid score. Korean is stricter because unrelated short Korean phrases already reach cosine ≈ 0.73 in MiniLM (selftest: related 0.92 vs unrelated 0.73; Mandarin 0.88 vs 0.23) |
 | `NOVELTY_MAX_ZIPF_KO` / `_ZH` | `3.0` / `2.5` | A word at or above this wordfreq Zipf frequency is established, not novel |
 | `LEARNER_LEVEL_KO` / `LEARNER_LEVEL_ZH` | `3` / `4` | Contrast candidates known at this level are dropped |

@@ -458,7 +458,7 @@ def test_hybrid_index_cache_is_reused_and_invalidated(ko_lex, tmp_path, settings
 
 def test_pipeline_with_hybrid_retriever(settings, tmp_path):
     import dataclasses
-    s = dataclasses.replace(settings, data_dir=tmp_path)
+    s = dataclasses.replace(settings, data_dir=tmp_path, retriever="hybrid")    
     import shutil
     shutil.copytree(settings.lexicon_dir, tmp_path / "lexicon")
     p = Pipeline(s, embedder=CharGramEmbedder())

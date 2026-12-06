@@ -70,7 +70,7 @@ class Settings:
             contrast_threshold=float(os.getenv("CONTRAST_THRESHOLD", "2.0")),
             learner_level={"ko": int(os.getenv("LEARNER_LEVEL_KO", "3")),
                            "zh": int(os.getenv("LEARNER_LEVEL_ZH", "4"))},
-            retriever=os.getenv("RETRIEVER", "auto").lower(),
+            retriever=os.getenv("RETRIEVER", "keyword").lower(),
             semantic_floor={"ko": float(os.getenv("SEMANTIC_FLOOR_KO", "0.75")),
                             "zh": float(os.getenv("SEMANTIC_FLOOR_ZH", "0.5"))},
         )
