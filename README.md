@@ -85,7 +85,7 @@ Explanation sources, in order (`EXPLAIN_MODE=auto`):
 
 1. **live**: the LLM, if `LLM_BASE_URL` is set.
 2. **cache**: `data/cache/{lang}.json`, keyed by line. It is written by `scripts/generate_cache.py` on Colab with notebook 02.
-3. **phrase list only**: no translation; cards built from the best entry, and the page says so.
+3. **phrase list only**: no translation; cards built from the best entry, and the page says so. Only an entry spelled like the phrase is used here: with no model to check that a match by meaning fits, such a phrase is shown as uncertain instead (decision L25).
 
 If an LLM call fails, the request falls back to the next source and says so in `meta.warnings`.
 
@@ -160,6 +160,8 @@ uvicorn app.api:app --reload
 ```
 
 ## Layout
+
+Terms: the **lexicon** (`data/lexicon/`) is the phrase list, the RAG knowledge base; a **span** in the code is a flagged phrase; **gold** (`data/gold/`) is the native-speaker labels, the ground truth for scoring.
 
 ```
 app/        schemas.py · config.py · lexicon.py · vocab.py · detector.py · embed.py · retrieval.py · explain.py · llm.py · pipeline.py · api.py · static/

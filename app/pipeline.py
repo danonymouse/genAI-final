@@ -115,7 +115,7 @@ class Pipeline:
                 assert a is not None
                 if res.rejected:
                     a.status = "uncertain"
-                    a.uncertain_reason = "The matching notes don't fit how the phrase is used here."
+                    a.uncertain_reason = res.reason or "The matching notes don't fit how the phrase is used here."
                 else:
                     a.explanation = res.explanation
                     a.translation_start, a.translation_end = locate(
